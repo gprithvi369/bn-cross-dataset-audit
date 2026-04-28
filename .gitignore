@@ -3,9 +3,13 @@ data/raw/
 data/processed/
 data/synthetic/
 
-# Results — generated, not source
-results/
+# Logs (SLURM, run logs, intermediate)
 logs/
+
+# Results — gitignored by default, allow-list specific deliverables
+results/*
+!results/phase0/
+!results/phase0/audit.md
 
 # Python
 __pycache__/
