@@ -1,0 +1,32 @@
+# Data — too big and not source code
+data/raw/
+data/processed/
+data/synthetic/
+
+# Results — generated, not source
+results/
+logs/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+*.egg-info/
+
+# Conda env (we have configs/environment.yml as the spec)
+.conda/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# SLURM logs
+slurm-*.out
+slurm-*.err
