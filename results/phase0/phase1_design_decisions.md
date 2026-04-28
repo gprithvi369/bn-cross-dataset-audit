@@ -121,3 +121,111 @@ trigger reconsideration.
 
 All five decisions locked. Subject to the "reconsider if" triggers above. Phase 1
 implementation proceeds against this plan.
+
+---
+
+## D6. Throughput-feature outlier capping
+
+**Question:** Several throughput-related features in the data have values that are
+physically impossible (e.g., `SRC_TO_DST_SECOND_BYTES` reaches 8.889e+213 in
+NF-CSE-CIC-IDS2018-v2, far beyond any meaningful network throughput). These
+appear to be artifacts of `bytes / duration` divisions where duration is
+effectively zero. They cause numerical overflow when computing variance/skewness
+and would distort BN structure learning.
+
+**Audit findings:**
+- NF-CSE-CIC-IDS2018-v2: `SRC_TO_DST_SECOND_BYTES` max = 8.889e+213 (overflow), `DST_TO_SRC_SECOND_BYTES` max = 4.177e+15
+- NF-UNSW-NB15-v2: same features have max ≈ 2e+14 (less extreme but still nonsense)
+- The standard-deviation computation overflowed during preprocessing, producing `inf` for std and `NaN` for skewness on the worst-affected column.
+
+**Decision:** **Cap each of the four throughput features (`SRC_TO_DST_SECOND_BYTES`,
+`DST_TO_SRC_SECOND_BYTES`, `SRC_TO_DST_AVG_THROUGHPUT`, `DST_TO_SRC_AVG_THROUGHPUT`)
+at the 99.9th percentile of its own dataset's distribution.** Capping is
+applied independently per dataset (we do not share the cap value across
+datasets, since the underlying network environments differ).
+
+**Reasoning:**
+- Data-driven: the cap value comes from the distribution itself, not an
+  arbitrary external threshold.
+- Conservative: only ~0.1% of rows are affected per feature, preserving
+  > 99.9% of the data unchanged.
+- Reversible: if a result depends on the capped values, we can re-run with a
+  different percentile and check stability.
+- Avoids the alternative of dropping rows (loses data) or log-transforming
+  with extreme outliers (still distorted) or accepting overflow (broken
+  statistics propagate downstream).
+
+**Implementation:** in `phase1_preprocess.py`, after the stratified subsample
+is taken, compute the 99.9th percentile per dataset for each of the four
+features and clip values above it. Log the cap values and the count of capped
+rows to `preprocessing_log.md` for transparency.
+
+**Reconsider if:** the cap value falls in a range where capping a meaningful
+fraction of attack flows (e.g., legitimate DDoS bursts producing real high
+throughput) would distort the analysis. Mitigation: report the by-class
+breakdown of capped rows in the preprocessing log.
+
+---
+
+## D7. Drop `FTP_COMMAND_RET_CODE`
+
+**Question:** Should we keep a feature that is constant in one dataset?
+
+**Audit findings:**
+- NF-CSE-CIC-IDS2018-v2: `FTP_COMMAND_RET_CODE` is **identically zero in every row** (zeros_frac = 1.0, max = 0). The dataset contains no FTP traffic.
+- NF-UNSW-NB15-v2: same feature is non-trivial (skew ≈ 2, 82% zeros, range 0–350).
+
+**Decision:** **Drop `FTP_COMMAND_RET_CODE` from both datasets.** Effective
+feature count drops from 39 to 38.
+
+**Reasoning:**
+- A constant feature carries no information for structure learning.
+  Including it in CIC-IDS2018 would produce a trivial "no edges" result for
+  the wrong reason, confounding the cross-dataset structural comparison.
+- Asymmetric handling (keeping it in UNSW only) would break the
+  same-feature-set premise that motivated using Sarhan's datasets in the
+  first place.
+- The decision must be logged transparently because it actively changes
+  cross-dataset feature alignment.
+
+**Reconsider if:** subsequent re-extraction of CIC-IDS2018 (e.g., from PCAPs
+with different FTP-detection logic) recovers non-zero FTP return codes. Not
+expected, since the underlying CSE-CIC-IDS2018 dataset is what it is.
+
+---
+
+## Updated cross-decision implications
+
+After D6 and D7, the effective preprocessing pipeline is:
+
+1. Drop the 4 identifier columns (D4) → 41 cols remain
+2. Stratified subsample to 500K per dataset (D1) → 500K rows × 41 cols
+3. Cap the 4 throughput features at the 99.9th percentile per dataset (D6)
+4. Drop `FTP_COMMAND_RET_CODE` (D7) → **38 features** + Label + Attack columns
+5. Merge attack classes < 2K samples in subsample into "Other" (D5)
+
+Resulting feature space: **38 features** (was 39 before D7).
+Resulting feature groupings (project_brief.md Section 3): the **FTP-specific** group is empty. The brief should be updated to reflect 11 groups (was 12).
+
+---
+
+## D3 ↔ D5 interaction (clarification)
+
+**Discovered during Phase 1 implementation:** the D5 low-frequency-merge
+threshold (2,000 samples) interacts with the D1 subsample size (500K) such
+that NF-UNSW-NB15-v2's `DoS` class (~1,213 samples post-subsample) falls
+below the threshold and is merged into `Other`. This would have eliminated
+the only attack vocabulary overlap between the two datasets, breaking the
+D3 sub-analysis.
+
+**Resolution:** the preprocessing script preserves the un-merged column as
+`Attack_original` in both datasets. The D3 DoS sub-analysis uses
+`Attack_original`; all other downstream analyses (descriptive statistics,
+class-stratified BN structure if used, multi-class reporting) use the
+merged `Attack` column.
+
+**Methodological note for the report:** this dual-column approach is
+preferable to lowering the D5 threshold because it keeps each analysis
+working with the right granularity for its purpose — coarse-grained
+`Attack` for overall description, fine-grained `Attack_original` for
+specific-attack-type analyses.

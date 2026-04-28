@@ -6,10 +6,10 @@ data/synthetic/
 # Logs (SLURM, run logs, intermediate)
 logs/
 
-# Results — gitignored by default, allow-list specific deliverables
+# Results — gitignored by default, allow-list per-phase deliverables
 results/*
 !results/phase0/
-!results/phase0/audit.md
+!results/phase1/
 
 # Python
 __pycache__/

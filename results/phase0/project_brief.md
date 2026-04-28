@@ -42,7 +42,7 @@ simultaneously offers all four properties this project requires:
 ## 3. Feature Groupings
 
 After dropping the 4 identifier columns (D4 in `phase1_design_decisions.md`) we
-have **39 features** organized into **12 semantic groups**.
+have **38 features** organized into **11 semantic groups**.
 Groups are defined by *what aspect of network behavior* they measure, not by
 column-name proximity.
 
@@ -59,9 +59,9 @@ column-name proximity.
 | 9 | **Protocol** | `PROTOCOL`, `L7_PROTO` (2) | L3 + L7 protocol identifiers. High-cardinality categorical. |
 | 10 | **ICMP-specific** | `ICMP_TYPE`, `ICMP_IPV4_TYPE` (2) | Mostly zero for non-ICMP flows. See protocol-conditioning note below. |
 | 11 | **DNS-specific** | `DNS_QUERY_ID`, `DNS_QUERY_TYPE`, `DNS_TTL_ANSWER` (3) | Mostly zero for non-DNS flows. See protocol-conditioning note below. |
-| 12 | **FTP-specific** | `FTP_COMMAND_RET_CODE` (1) | Mostly zero for non-FTP flows. See protocol-conditioning note below. |
+| ~~12~~ | ~~**FTP-specific**~~ | _Initially included; removed by D7 (see `phase1_design_decisions.md`) because `FTP_COMMAND_RET_CODE` is constant zero in NF-CSE-CIC-IDS2018-v2 — no FTP traffic captured. Effective group count is 11._ | — |
 
-**Protocol-conditioning note:** groups 10–12 (ICMP, DNS, FTP) consist of features that are non-zero only for flows of the matching protocol — i.e., these features are *structurally conditional* on `L7_PROTO`. Rather than stratifying analysis by protocol family upfront, we let the BN structure learning *discover* this dependency: edges from `L7_PROTO` (or `PROTOCOL`) to features in groups 10–12 should appear strongly. Such edges serve as a sanity check on the structure-learning procedure (we know they should exist). If structure learning becomes unstable due to these features, fallback is to stratify by protocol family in Phase 2.
+**Protocol-conditioning note:** groups 10–11 (ICMP, DNS) consist of features that are non-zero only for flows of the matching protocol — i.e., these features are *structurally conditional* on `L7_PROTO`. Rather than stratifying analysis by protocol family upfront, we let the BN structure learning *discover* this dependency: edges from `L7_PROTO` (or `PROTOCOL`) to features in groups 10–11 should appear strongly. Such edges serve as a sanity check on the structure-learning procedure (we know they should exist). If structure learning becomes unstable due to these features, fallback is to stratify by protocol family in Phase 2.
 
 ---
 
