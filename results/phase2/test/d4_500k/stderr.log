@@ -1,0 +1,6 @@
+[load] /home/pg708/ml/data/processed/nf-unsw-nb15-v2_discretized.parquet
+[load done] 500,000 rows × 41 cols in 0.0s
+[subsample] using all 500,000 rows
+[fit input] 500,000 rows × 38 feature cols
+[fit start] PC-Stable (parallel), chi_square, alpha=0.01, max_cond_vars=4
+  0%|          | 0/4 [00:00<?, ?it/s]Working for n conditional variables: 0:   0%|          | 0/4 [00:00<?, ?it/s]Working for n conditional variables: 0:  25%|██▌       | 1/4 [00:03<00:11,  3.67s/it]Working for n conditional variables: 1:  25%|██▌       | 1/4 [00:03<00:11,  3.67s/it]Working for n conditional variables: 1:  50%|█████     | 2/4 [08:16<09:42, 291.36s/it]Working for n conditional variables: 2:  50%|█████     | 2/4 [08:16<09:42, 291.36s/it]Working for n conditional variables: 2:  75%|███████▌  | 3/4 [1:54:10<50:59, 3059.59s/it]Working for n conditional variables: 3:  75%|███████▌  | 3/4 [1:54:10<50:59, 3059.59s/it]Working for n conditional variables: 3: 100%|██████████| 4/4 [14:02:41<00:00, 19108.44s/it]Working for n conditional variables: 4: 100%|██████████| 4/4 [14:02:41<00:00, 19108.44s/it]slurmstepd-hal0393: error: *** JOB 51830955 ON hal0393 CANCELLED AT 2026-04-30T20:17:41 DUE TO TIME LIMIT ***

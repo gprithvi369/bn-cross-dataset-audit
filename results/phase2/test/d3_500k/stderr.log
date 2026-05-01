@@ -1,0 +1,11 @@
+[load] /home/pg708/ml/data/processed/nf-unsw-nb15-v2_discretized.parquet
+[load done] 500,000 rows × 41 cols in 0.4s
+[subsample] using all 500,000 rows
+[fit input] 500,000 rows × 38 feature cols
+[fit start] PC-Stable (parallel), chi_square, alpha=0.01, max_cond_vars=3
+  0%|          | 0/3 [00:00<?, ?it/s]Working for n conditional variables: 0:   0%|          | 0/3 [00:00<?, ?it/s]Working for n conditional variables: 0:  33%|███▎      | 1/3 [00:03<00:07,  3.67s/it]Working for n conditional variables: 1:  33%|███▎      | 1/3 [00:03<00:07,  3.67s/it]Working for n conditional variables: 1:  67%|██████▋   | 2/3 [08:14<04:50, 290.07s/it]Working for n conditional variables: 2:  67%|██████▋   | 2/3 [08:14<04:50, 290.07s/it]Working for n conditional variables: 2: 100%|██████████| 3/3 [1:55:36<00:00, 3099.44s/it]Working for n conditional variables: 3: 100%|██████████| 3/3 [1:55:36<00:00, 3099.44s/it]Working for n conditional variables: 3: 100%|██████████| 3/3 [14:09:11<00:00, 16983.91s/it]
+
+[fit done] 50951.9s (849.2 min)
+[result] 269 skeleton edges, 262 oriented, 7 undirected
+[density] 38.3% of max possible 703 edges
+[written] /home/pg708/ml/results/phase2/test/d3_500k/result.json

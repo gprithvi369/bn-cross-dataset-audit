@@ -149,3 +149,101 @@ References:
 All six decisions locked. Phase 2 implementation proceeds against this plan.
 The Phase 2 calibration script (`src/phase2_calibration.py`) will be the
 companion artifact, implementing each decision faithfully.
+
+---
+
+## D14. Zero-aware binning for zero-inflated features
+
+**Discovered during Phase 2 implementation.** D9's "K=5 equal-frequency" rule
+collapses to a single bin for heavily zero-inflated features because
+`pd.qcut` cannot produce 5 distinct quantile edges when >80% of values
+share the same scalar. On the first run of `phase2_discretize.py`, 6
+features in NF-UNSW-NB15-v2 and 9 features in NF-CSE-CIC-IDS2018-v2
+collapsed to a single bin (constant), making them useless for BN structure
+learning and breaking cross-dataset feature alignment (different features
+collapsed in each dataset).
+
+This triggers the D9 "reconsider if" clause: discretization is destroying
+signal.
+
+**Decision:** **For features with >50% zeros, use a zero-aware binning
+scheme:**
+- Bin 0 = feature value is exactly zero
+- Bins 1..K-1 = equal-frequency quantile bins over the strictly-positive
+  subset of the feature
+- Total bins remain ≤ K (= 5)
+
+For features with ≤50% zeros, the original D9 rule (equal-frequency K=5
+on the full distribution) applies unchanged.
+
+**Reasoning:**
+- *Preserves information.* Zero-vs-positive is a meaningful semantic
+  distinction in network flow data (zero = protocol-specific feature was
+  irrelevant for this flow).
+- *Maintains feature alignment across datasets.* No features are lost from
+  either dataset.
+- *Maintains uniform K.* All features still produce ≤5 categories, keeping
+  PC-Stable's chi-square test conditions consistent.
+- *Per-dataset bins still hold.* Each dataset computes its own positive-
+  subset quantiles.
+
+**Trade-off acknowledged:** treating zero as a distinct category injects a
+small structural prior into the BN. We expect (and hope) the BN structure
+learning will discover that protocol-specific features (DNS, ICMP, etc.)
+have edges from `L7_PROTO` because the zero-vs-positive split correlates
+strongly with protocol identity. This is methodologically clean — we are
+*not* hiding the zero-inflation, we are explicitly modeling it.
+
+**Reconsider if:** Phase 2 noise calibration shows the zero-bin dominates
+edge-finding to the point that all detected edges trivially route through
+zero-vs-positive distinctions. Mitigation: report zero-bin occupancy per
+feature and analyze whether high-confidence edges are predominantly
+zero-driven.
+
+**Implementation:** modify `phase2_discretize.py` to dispatch on
+zero-fraction: `>50%` → zero-aware binning, `≤50%` → original equal-
+frequency K=5.
+
+---
+
+## D8 reconsidered — empirical depth selection
+
+**Discovered during Phase 2 timing experiments.** D8 originally locked
+PC-Stable at `max_cond_vars=5`. Empirical timing on the production
+discretized data (N=500K, 38 features, NF-UNSW-NB15-v2) showed:
+
+| Depth | Result |
+|---|---|
+| 5 | Killed at ~1h17m, still in early CI tests (interactive run) |
+| 3 | **Completed in 14h 9m** (sbatch, 16 CPU, 64GB) — 269 skeleton edges, 38.3% density |
+| 4 | Killed by SLURM at 48h walltime; depth iteration completed in 14h but orientation/CPDAG-finalization phase ran for 32+h without completing |
+
+**Decision (D8 reconsidered):** **`max_cond_vars = 3`** for the production
+bootstrap. Locked.
+
+**Reasoning:**
+- *Empirically tractable:* depth=3 produces a complete result in ~14h per fit.
+  At B=50 fits per dataset run as a SLURM array, total wall time ~14h per
+  dataset with parallelism.
+- *Methodologically defensible:* depth=3 conditional independence tests catch
+  all dependencies that require conditioning on up to 3 other variables.
+  Most network-flow feature dependencies in published BN-NIDS literature
+  fall well within this range.
+- *Empirical evidence against deeper:* depth=4's orientation phase did not
+  complete in 32+ hours after the depth iteration finished, indicating
+  super-linear scaling that would make B=50 bootstrap infeasible at depth ≥ 4.
+
+**Trade-off acknowledged:** any conditional independencies that require
+conditioning sets of size ≥ 4 will be missed. The published BN-NIDS work
+on NetFlow features (Sarhan-related papers, Ammara 2024) does not report
+results requiring such depth, so this is unlikely to be a substantive limit.
+
+**Reconsider if:** within-dataset bootstrap edge agreement is unexpectedly
+unstable (< 70% on common edges) — could indicate that depth=3 is too
+shallow to detect genuine dependencies. Mitigation: the calibration noise
+floor would diagnose this, and we could fall back to a smaller subsample
+size at depth=4 (e.g., N=100K, depth=4) for a focused robustness check.
+
+**Pointer to evidence:** raw timing artifacts in
+`results/phase2/test/d3_500k/result.json` (succeeded) and
+`results/phase2/test/d4_500k/stderr.log` (timed out).
