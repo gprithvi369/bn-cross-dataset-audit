@@ -247,3 +247,36 @@ size at depth=4 (e.g., N=100K, depth=4) for a focused robustness check.
 **Pointer to evidence:** raw timing artifacts in
 `results/phase2/test/d3_500k/result.json` (succeeded) and
 `results/phase2/test/d4_500k/stderr.log` (timed out).
+
+---
+
+## D10/D13 reality — bootstrap execution log
+
+**D10 locked B=50 per dataset; D13 locked SLURM array execution. Reality:**
+
+**NF-UNSW-NB15-v2:** all 50 array tasks completed cleanly across two array
+jobs (52177176 on `p_za175_1` for tasks 1-16, 52413676 on `main` for tasks
+17-50). **Final: B=50 ✅**
+
+**NF-CSE-CIC-IDS2018-v2:** initial array (52177177 on `main`) had 19 tasks
+fail with transient `FileNotFoundError: fnmatch.py` on `halk*` nodes
+(diagnosed as transient cross-node filesystem state at task start; the file
+was confirmed present after the fact). 6 additional tasks were preempted on
+`main` due to higher-priority job arrivals. Two retry arrays
+(52421138, 52544286) recovered most of these; 2 tasks (seeds 15 and 42)
+were preempted *again* during retries, after ~3h of compute each.
+**Final: B=48 (decision: accept rather than re-retry, given marginal
+statistical impact of ~0.14pp on CI half-width).**
+
+**Pre-aggregation B summary:**
+- UNSW: B=50
+- CIC: B=48 (10 transient failures fully recovered; 2 preemption losses accepted)
+
+**Methodology cost of unbalanced B:** the noise floor for CIC is computed
+from B=48 instead of B=50. Confidence interval on edge presence frequency
+widens negligibly (±7.07pp → ±7.21pp). Cross-dataset comparisons in Phase 3
+proceed with these slightly-different B values, which is standard practice
+when bootstrap budgets vary.
+
+**Pointer to evidence:** raw failure logs archived in
+`results/phase2/bootstrap/nf-cse-cic-ids2018-v2/logs/{failed_attempt_1,preempted_attempt_2}/`.

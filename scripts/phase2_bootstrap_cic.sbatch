@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=p2_boot_cic
-#SBATCH --partition=p_za175_1
+#SBATCH --partition=main
 #SBATCH --array=1-50
 #SBATCH --nodes=1
 #SBATCH --ntasks=1

@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=p2_boot_unsw
-#SBATCH --partition=p_za175_1
-#SBATCH --array=1-50
+#SBATCH --partition=main
+#SBATCH --array=25-50
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=16
