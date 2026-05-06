@@ -1,0 +1,790 @@
+{
+  "nf-unsw-nb15-v2": [
+    {
+      "seed": 1,
+      "n_skeleton_edges": 263,
+      "n_oriented": 255,
+      "n_undirected": 8,
+      "density": 0.3741109530583215,
+      "fit_hours": 18.956760910087162
+    },
+    {
+      "seed": 2,
+      "n_skeleton_edges": 255,
+      "n_oriented": 245,
+      "n_undirected": 10,
+      "density": 0.3627311522048364,
+      "fit_hours": 18.12368487497171
+    },
+    {
+      "seed": 3,
+      "n_skeleton_edges": 273,
+      "n_oriented": 268,
+      "n_undirected": 5,
+      "density": 0.3883357041251778,
+      "fit_hours": 18.422975409295823
+    },
+    {
+      "seed": 4,
+      "n_skeleton_edges": 251,
+      "n_oriented": 246,
+      "n_undirected": 5,
+      "density": 0.35704125177809387,
+      "fit_hours": 17.898848860727416
+    },
+    {
+      "seed": 5,
+      "n_skeleton_edges": 288,
+      "n_oriented": 281,
+      "n_undirected": 7,
+      "density": 0.4096728307254623,
+      "fit_hours": 17.734986373119884
+    },
+    {
+      "seed": 6,
+      "n_skeleton_edges": 295,
+      "n_oriented": 287,
+      "n_undirected": 8,
+      "density": 0.41963015647226176,
+      "fit_hours": 18.477881389922565
+    },
+    {
+      "seed": 7,
+      "n_skeleton_edges": 300,
+      "n_oriented": 294,
+      "n_undirected": 6,
+      "density": 0.4267425320056899,
+      "fit_hours": 18.75987026757664
+    },
+    {
+      "seed": 8,
+      "n_skeleton_edges": 286,
+      "n_oriented": 281,
+      "n_undirected": 5,
+      "density": 0.406827880512091,
+      "fit_hours": 17.75011271562841
+    },
+    {
+      "seed": 9,
+      "n_skeleton_edges": 287,
+      "n_oriented": 277,
+      "n_undirected": 10,
+      "density": 0.40825035561877665,
+      "fit_hours": 18.322378842102157
+    },
+    {
+      "seed": 10,
+      "n_skeleton_edges": 254,
+      "n_oriented": 245,
+      "n_undirected": 9,
+      "density": 0.3613086770981508,
+      "fit_hours": 17.049696500168906
+    },
+    {
+      "seed": 11,
+      "n_skeleton_edges": 282,
+      "n_oriented": 271,
+      "n_undirected": 11,
+      "density": 0.4011379800853485,
+      "fit_hours": 17.764813117053773
+    },
+    {
+      "seed": 12,
+      "n_skeleton_edges": 264,
+      "n_oriented": 258,
+      "n_undirected": 6,
+      "density": 0.3755334281650071,
+      "fit_hours": 18.01672682172722
+    },
+    {
+      "seed": 13,
+      "n_skeleton_edges": 281,
+      "n_oriented": 267,
+      "n_undirected": 14,
+      "density": 0.39971550497866287,
+      "fit_hours": 18.369476275576485
+    },
+    {
+      "seed": 14,
+      "n_skeleton_edges": 264,
+      "n_oriented": 255,
+      "n_undirected": 9,
+      "density": 0.3755334281650071,
+      "fit_hours": 18.445616154273353
+    },
+    {
+      "seed": 15,
+      "n_skeleton_edges": 262,
+      "n_oriented": 252,
+      "n_undirected": 10,
+      "density": 0.37268847795163584,
+      "fit_hours": 18.157427615258428
+    },
+    {
+      "seed": 16,
+      "n_skeleton_edges": 315,
+      "n_oriented": 310,
+      "n_undirected": 5,
+      "density": 0.4480796586059744,
+      "fit_hours": 17.67470436771711
+    },
+    {
+      "seed": 17,
+      "n_skeleton_edges": 281,
+      "n_oriented": 272,
+      "n_undirected": 9,
+      "density": 0.39971550497866287,
+      "fit_hours": 19.120732695327863
+    },
+    {
+      "seed": 18,
+      "n_skeleton_edges": 282,
+      "n_oriented": 274,
+      "n_undirected": 8,
+      "density": 0.4011379800853485,
+      "fit_hours": 18.37203586306837
+    },
+    {
+      "seed": 19,
+      "n_skeleton_edges": 290,
+      "n_oriented": 284,
+      "n_undirected": 6,
+      "density": 0.41251778093883357,
+      "fit_hours": 18.86098699291547
+    },
+    {
+      "seed": 20,
+      "n_skeleton_edges": 313,
+      "n_oriented": 309,
+      "n_undirected": 4,
+      "density": 0.44523470839260315,
+      "fit_hours": 18.001615881787405
+    },
+    {
+      "seed": 21,
+      "n_skeleton_edges": 258,
+      "n_oriented": 253,
+      "n_undirected": 5,
+      "density": 0.3669985775248933,
+      "fit_hours": 18.248848219712574
+    },
+    {
+      "seed": 22,
+      "n_skeleton_edges": 240,
+      "n_oriented": 229,
+      "n_undirected": 11,
+      "density": 0.3413940256045519,
+      "fit_hours": 17.87148686773247
+    },
+    {
+      "seed": 23,
+      "n_skeleton_edges": 292,
+      "n_oriented": 285,
+      "n_undirected": 7,
+      "density": 0.41536273115220484,
+      "fit_hours": 17.394962996906706
+    },
+    {
+      "seed": 24,
+      "n_skeleton_edges": 276,
+      "n_oriented": 271,
+      "n_undirected": 5,
+      "density": 0.39260312944523473,
+      "fit_hours": 18.00307911488745
+    },
+    {
+      "seed": 25,
+      "n_skeleton_edges": 268,
+      "n_oriented": 260,
+      "n_undirected": 8,
+      "density": 0.3812233285917496,
+      "fit_hours": 20.628639321459666
+    },
+    {
+      "seed": 26,
+      "n_skeleton_edges": 256,
+      "n_oriented": 247,
+      "n_undirected": 9,
+      "density": 0.36415362731152207,
+      "fit_hours": 19.616453349259164
+    },
+    {
+      "seed": 27,
+      "n_skeleton_edges": 284,
+      "n_oriented": 276,
+      "n_undirected": 8,
+      "density": 0.4039829302987198,
+      "fit_hours": 18.592957084178924
+    },
+    {
+      "seed": 28,
+      "n_skeleton_edges": 289,
+      "n_oriented": 279,
+      "n_undirected": 10,
+      "density": 0.41109530583214793,
+      "fit_hours": 15.863221301105288
+    },
+    {
+      "seed": 29,
+      "n_skeleton_edges": 291,
+      "n_oriented": 283,
+      "n_undirected": 8,
+      "density": 0.4139402560455192,
+      "fit_hours": 20.618607208000288
+    },
+    {
+      "seed": 30,
+      "n_skeleton_edges": 289,
+      "n_oriented": 282,
+      "n_undirected": 7,
+      "density": 0.41109530583214793,
+      "fit_hours": 17.194481341375244
+    },
+    {
+      "seed": 31,
+      "n_skeleton_edges": 306,
+      "n_oriented": 300,
+      "n_undirected": 6,
+      "density": 0.4352773826458037,
+      "fit_hours": 16.55871684571107
+    },
+    {
+      "seed": 32,
+      "n_skeleton_edges": 281,
+      "n_oriented": 275,
+      "n_undirected": 6,
+      "density": 0.39971550497866287,
+      "fit_hours": 16.331809186140696
+    },
+    {
+      "seed": 33,
+      "n_skeleton_edges": 237,
+      "n_oriented": 229,
+      "n_undirected": 8,
+      "density": 0.33712660028449504,
+      "fit_hours": 20.373295948439175
+    },
+    {
+      "seed": 34,
+      "n_skeleton_edges": 301,
+      "n_oriented": 293,
+      "n_undirected": 8,
+      "density": 0.42816500711237554,
+      "fit_hours": 20.856428809430863
+    },
+    {
+      "seed": 35,
+      "n_skeleton_edges": 263,
+      "n_oriented": 253,
+      "n_undirected": 10,
+      "density": 0.3741109530583215,
+      "fit_hours": 15.361671137346162
+    },
+    {
+      "seed": 36,
+      "n_skeleton_edges": 283,
+      "n_oriented": 275,
+      "n_undirected": 8,
+      "density": 0.40256045519203415,
+      "fit_hours": 16.467640033364297
+    },
+    {
+      "seed": 37,
+      "n_skeleton_edges": 271,
+      "n_oriented": 264,
+      "n_undirected": 7,
+      "density": 0.38549075391180654,
+      "fit_hours": 16.22907728407118
+    },
+    {
+      "seed": 38,
+      "n_skeleton_edges": 310,
+      "n_oriented": 301,
+      "n_undirected": 9,
+      "density": 0.44096728307254623,
+      "fit_hours": 20.42023027188248
+    },
+    {
+      "seed": 39,
+      "n_skeleton_edges": 288,
+      "n_oriented": 281,
+      "n_undirected": 7,
+      "density": 0.4096728307254623,
+      "fit_hours": 19.28857824385166
+    },
+    {
+      "seed": 40,
+      "n_skeleton_edges": 270,
+      "n_oriented": 262,
+      "n_undirected": 8,
+      "density": 0.3840682788051209,
+      "fit_hours": 15.756682481567065
+    },
+    {
+      "seed": 41,
+      "n_skeleton_edges": 298,
+      "n_oriented": 288,
+      "n_undirected": 10,
+      "density": 0.4238975817923186,
+      "fit_hours": 15.51697061697642
+    },
+    {
+      "seed": 42,
+      "n_skeleton_edges": 313,
+      "n_oriented": 303,
+      "n_undirected": 10,
+      "density": 0.44523470839260315,
+      "fit_hours": 15.40749058286349
+    },
+    {
+      "seed": 43,
+      "n_skeleton_edges": 280,
+      "n_oriented": 273,
+      "n_undirected": 7,
+      "density": 0.39829302987197723,
+      "fit_hours": 15.94904417514801
+    },
+    {
+      "seed": 44,
+      "n_skeleton_edges": 260,
+      "n_oriented": 252,
+      "n_undirected": 8,
+      "density": 0.36984352773826457,
+      "fit_hours": 15.402941297822528
+    },
+    {
+      "seed": 45,
+      "n_skeleton_edges": 269,
+      "n_oriented": 260,
+      "n_undirected": 9,
+      "density": 0.38264580369843526,
+      "fit_hours": 21.014081162744098
+    },
+    {
+      "seed": 46,
+      "n_skeleton_edges": 278,
+      "n_oriented": 272,
+      "n_undirected": 6,
+      "density": 0.39544807965860596,
+      "fit_hours": 20.250796182751657
+    },
+    {
+      "seed": 47,
+      "n_skeleton_edges": 245,
+      "n_oriented": 238,
+      "n_undirected": 7,
+      "density": 0.3485064011379801,
+      "fit_hours": 20.32552005774445
+    },
+    {
+      "seed": 48,
+      "n_skeleton_edges": 281,
+      "n_oriented": 274,
+      "n_undirected": 7,
+      "density": 0.39971550497866287,
+      "fit_hours": 19.417727871669662
+    },
+    {
+      "seed": 49,
+      "n_skeleton_edges": 285,
+      "n_oriented": 280,
+      "n_undirected": 5,
+      "density": 0.40540540540540543,
+      "fit_hours": 15.88103813793924
+    },
+    {
+      "seed": 50,
+      "n_skeleton_edges": 283,
+      "n_oriented": 274,
+      "n_undirected": 9,
+      "density": 0.40256045519203415,
+      "fit_hours": 16.059991673231124
+    }
+  ],
+  "nf-cse-cic-ids2018-v2": [
+    {
+      "seed": 1,
+      "n_skeleton_edges": 352,
+      "n_oriented": 348,
+      "n_undirected": 4,
+      "density": 0.5007112375533428,
+      "fit_hours": 28.418443796634673
+    },
+    {
+      "seed": 2,
+      "n_skeleton_edges": 352,
+      "n_oriented": 344,
+      "n_undirected": 8,
+      "density": 0.5007112375533428,
+      "fit_hours": 29.301205817725922
+    },
+    {
+      "seed": 3,
+      "n_skeleton_edges": 333,
+      "n_oriented": 331,
+      "n_undirected": 2,
+      "density": 0.47368421052631576,
+      "fit_hours": 37.991878902183636
+    },
+    {
+      "seed": 4,
+      "n_skeleton_edges": 368,
+      "n_oriented": 362,
+      "n_undirected": 6,
+      "density": 0.5234708392603129,
+      "fit_hours": 38.710681616796386
+    },
+    {
+      "seed": 5,
+      "n_skeleton_edges": 370,
+      "n_oriented": 360,
+      "n_undirected": 10,
+      "density": 0.5263157894736842,
+      "fit_hours": 30.139891125890944
+    },
+    {
+      "seed": 6,
+      "n_skeleton_edges": 373,
+      "n_oriented": 368,
+      "n_undirected": 5,
+      "density": 0.5305832147937412,
+      "fit_hours": 29.45904316412078
+    },
+    {
+      "seed": 7,
+      "n_skeleton_edges": 321,
+      "n_oriented": 315,
+      "n_undirected": 6,
+      "density": 0.4566145092460882,
+      "fit_hours": 41.315307360291484
+    },
+    {
+      "seed": 8,
+      "n_skeleton_edges": 368,
+      "n_oriented": 361,
+      "n_undirected": 7,
+      "density": 0.5234708392603129,
+      "fit_hours": 39.152609931495455
+    },
+    {
+      "seed": 9,
+      "n_skeleton_edges": 342,
+      "n_oriented": 337,
+      "n_undirected": 5,
+      "density": 0.4864864864864865,
+      "fit_hours": 29.046440985070333
+    },
+    {
+      "seed": 10,
+      "n_skeleton_edges": 344,
+      "n_oriented": 340,
+      "n_undirected": 4,
+      "density": 0.48933143669985774,
+      "fit_hours": 29.1055549273226
+    },
+    {
+      "seed": 11,
+      "n_skeleton_edges": 349,
+      "n_oriented": 341,
+      "n_undirected": 8,
+      "density": 0.49644381223328593,
+      "fit_hours": 28.613666819797622
+    },
+    {
+      "seed": 12,
+      "n_skeleton_edges": 307,
+      "n_oriented": 303,
+      "n_undirected": 4,
+      "density": 0.4366998577524893,
+      "fit_hours": 31.232739180194006
+    },
+    {
+      "seed": 13,
+      "n_skeleton_edges": 344,
+      "n_oriented": 339,
+      "n_undirected": 5,
+      "density": 0.48933143669985774,
+      "fit_hours": 35.890216592881416
+    },
+    {
+      "seed": 14,
+      "n_skeleton_edges": 338,
+      "n_oriented": 332,
+      "n_undirected": 6,
+      "density": 0.48079658605974396,
+      "fit_hours": 36.34982514301936
+    },
+    {
+      "seed": 16,
+      "n_skeleton_edges": 266,
+      "n_oriented": 260,
+      "n_undirected": 6,
+      "density": 0.3783783783783784,
+      "fit_hours": 23.77189822435379
+    },
+    {
+      "seed": 17,
+      "n_skeleton_edges": 356,
+      "n_oriented": 348,
+      "n_undirected": 8,
+      "density": 0.5064011379800853,
+      "fit_hours": 23.68184680832757
+    },
+    {
+      "seed": 18,
+      "n_skeleton_edges": 324,
+      "n_oriented": 318,
+      "n_undirected": 6,
+      "density": 0.46088193456614507,
+      "fit_hours": 23.39316934850481
+    },
+    {
+      "seed": 19,
+      "n_skeleton_edges": 327,
+      "n_oriented": 322,
+      "n_undirected": 5,
+      "density": 0.465149359886202,
+      "fit_hours": 24.767185253103573
+    },
+    {
+      "seed": 20,
+      "n_skeleton_edges": 341,
+      "n_oriented": 336,
+      "n_undirected": 5,
+      "density": 0.4850640113798009,
+      "fit_hours": 23.049286511606642
+    },
+    {
+      "seed": 21,
+      "n_skeleton_edges": 381,
+      "n_oriented": 372,
+      "n_undirected": 9,
+      "density": 0.5419630156472262,
+      "fit_hours": 23.652251554926238
+    },
+    {
+      "seed": 22,
+      "n_skeleton_edges": 343,
+      "n_oriented": 337,
+      "n_undirected": 6,
+      "density": 0.4879089615931721,
+      "fit_hours": 28.934824398159982
+    },
+    {
+      "seed": 23,
+      "n_skeleton_edges": 348,
+      "n_oriented": 342,
+      "n_undirected": 6,
+      "density": 0.4950213371266003,
+      "fit_hours": 30.716553129023975
+    },
+    {
+      "seed": 24,
+      "n_skeleton_edges": 371,
+      "n_oriented": 368,
+      "n_undirected": 3,
+      "density": 0.5277382645803699,
+      "fit_hours": 30.700319696333672
+    },
+    {
+      "seed": 25,
+      "n_skeleton_edges": 370,
+      "n_oriented": 363,
+      "n_undirected": 7,
+      "density": 0.5263157894736842,
+      "fit_hours": 22.821716171767978
+    },
+    {
+      "seed": 26,
+      "n_skeleton_edges": 357,
+      "n_oriented": 349,
+      "n_undirected": 8,
+      "density": 0.5078236130867709,
+      "fit_hours": 23.024643668863508
+    },
+    {
+      "seed": 27,
+      "n_skeleton_edges": 334,
+      "n_oriented": 327,
+      "n_undirected": 7,
+      "density": 0.4751066856330014,
+      "fit_hours": 23.16061775041951
+    },
+    {
+      "seed": 28,
+      "n_skeleton_edges": 325,
+      "n_oriented": 321,
+      "n_undirected": 4,
+      "density": 0.4623044096728307,
+      "fit_hours": 23.01429345799817
+    },
+    {
+      "seed": 29,
+      "n_skeleton_edges": 348,
+      "n_oriented": 342,
+      "n_undirected": 6,
+      "density": 0.4950213371266003,
+      "fit_hours": 24.255265714526175
+    },
+    {
+      "seed": 30,
+      "n_skeleton_edges": 368,
+      "n_oriented": 363,
+      "n_undirected": 5,
+      "density": 0.5234708392603129,
+      "fit_hours": 31.909923281470935
+    },
+    {
+      "seed": 31,
+      "n_skeleton_edges": 356,
+      "n_oriented": 350,
+      "n_undirected": 6,
+      "density": 0.5064011379800853,
+      "fit_hours": 31.253449215425384
+    },
+    {
+      "seed": 32,
+      "n_skeleton_edges": 325,
+      "n_oriented": 321,
+      "n_undirected": 4,
+      "density": 0.4623044096728307,
+      "fit_hours": 31.394932680990962
+    },
+    {
+      "seed": 33,
+      "n_skeleton_edges": 308,
+      "n_oriented": 302,
+      "n_undirected": 6,
+      "density": 0.43812233285917496,
+      "fit_hours": 30.4344018137455
+    },
+    {
+      "seed": 34,
+      "n_skeleton_edges": 383,
+      "n_oriented": 371,
+      "n_undirected": 12,
+      "density": 0.5448079658605974,
+      "fit_hours": 31.959174693756633
+    },
+    {
+      "seed": 35,
+      "n_skeleton_edges": 321,
+      "n_oriented": 316,
+      "n_undirected": 5,
+      "density": 0.4566145092460882,
+      "fit_hours": 31.231713680624964
+    },
+    {
+      "seed": 36,
+      "n_skeleton_edges": 328,
+      "n_oriented": 324,
+      "n_undirected": 4,
+      "density": 0.4665718349928876,
+      "fit_hours": 32.190972312357694
+    },
+    {
+      "seed": 37,
+      "n_skeleton_edges": 340,
+      "n_oriented": 335,
+      "n_undirected": 5,
+      "density": 0.48364153627311524,
+      "fit_hours": 30.938782889445623
+    },
+    {
+      "seed": 38,
+      "n_skeleton_edges": 340,
+      "n_oriented": 331,
+      "n_undirected": 9,
+      "density": 0.48364153627311524,
+      "fit_hours": 30.963776444660294
+    },
+    {
+      "seed": 39,
+      "n_skeleton_edges": 357,
+      "n_oriented": 349,
+      "n_undirected": 8,
+      "density": 0.5078236130867709,
+      "fit_hours": 29.951608257426155
+    },
+    {
+      "seed": 40,
+      "n_skeleton_edges": 345,
+      "n_oriented": 338,
+      "n_undirected": 7,
+      "density": 0.4907539118065434,
+      "fit_hours": 29.885136841403114
+    },
+    {
+      "seed": 41,
+      "n_skeleton_edges": 375,
+      "n_oriented": 367,
+      "n_undirected": 8,
+      "density": 0.5334281650071123,
+      "fit_hours": 28.637371547751957
+    },
+    {
+      "seed": 43,
+      "n_skeleton_edges": 381,
+      "n_oriented": 369,
+      "n_undirected": 12,
+      "density": 0.5419630156472262,
+      "fit_hours": 27.162382393413118
+    },
+    {
+      "seed": 44,
+      "n_skeleton_edges": 346,
+      "n_oriented": 343,
+      "n_undirected": 3,
+      "density": 0.492176386913229,
+      "fit_hours": 33.22307502481672
+    },
+    {
+      "seed": 45,
+      "n_skeleton_edges": 386,
+      "n_oriented": 381,
+      "n_undirected": 5,
+      "density": 0.5490753911806543,
+      "fit_hours": 29.657168625858095
+    },
+    {
+      "seed": 46,
+      "n_skeleton_edges": 318,
+      "n_oriented": 311,
+      "n_undirected": 7,
+      "density": 0.4523470839260313,
+      "fit_hours": 20.74684739576446
+    },
+    {
+      "seed": 47,
+      "n_skeleton_edges": 373,
+      "n_oriented": 366,
+      "n_undirected": 7,
+      "density": 0.5305832147937412,
+      "fit_hours": 28.88404079510106
+    },
+    {
+      "seed": 48,
+      "n_skeleton_edges": 352,
+      "n_oriented": 348,
+      "n_undirected": 4,
+      "density": 0.5007112375533428,
+      "fit_hours": 28.726477786766157
+    },
+    {
+      "seed": 49,
+      "n_skeleton_edges": 355,
+      "n_oriented": 350,
+      "n_undirected": 5,
+      "density": 0.5049786628733998,
+      "fit_hours": 31.93557376868195
+    },
+    {
+      "seed": 50,
+      "n_skeleton_edges": 367,
+      "n_oriented": 363,
+      "n_undirected": 4,
+      "density": 0.5220483641536273,
+      "fit_hours": 28.399519995914567
+    }
+  ]
+}
