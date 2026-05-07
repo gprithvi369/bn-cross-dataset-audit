@@ -1,0 +1,33 @@
+{
+  "consensus_jaccard": 0.3063583815028902,
+  "consensus_shd": 240,
+  "consensus_size_unsw": 197,
+  "consensus_size_cic": 255,
+  "intersection_size": 106,
+  "only_unsw": 91,
+  "only_cic": 149,
+  "union_size": 346,
+  "within_dataset_floors": {
+    "nf-unsw-nb15-v2": {
+      "mean": 93.87836734693877,
+      "std": 16.56371438020886,
+      "min": 42,
+      "max": 143,
+      "n_pairs": 1225
+    },
+    "nf-cse-cic-ids2018-v2": {
+      "mean": 101.66843971631205,
+      "std": 22.969683929802308,
+      "min": 33,
+      "max": 173,
+      "n_pairs": 1128
+    }
+  },
+  "verdict": "Limited / dataset-specific structure",
+  "verdict_reasoning": "Jaccard=0.306 (vs threshold 0.40) OR SHD=240 is substantially above noise floor (97.8 +/- 19.8). Each dataset's stable BN structure is largely its own.",
+  "thresholds_applied": {
+    "JACCARD_STRONG": 0.7,
+    "JACCARD_MODERATE": 0.4,
+    "SHD_WITHIN_TOL_SIGMA": 2.0
+  }
+}
