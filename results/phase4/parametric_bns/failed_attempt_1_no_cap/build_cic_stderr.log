@@ -1,0 +1,38 @@
+[load] bootstrap fits from /home/pg708/ml/results/phase2/bootstrap/nf-cse-cic-ids2018-v2
+[load] B=48 bootstrap fits
+[build] consensus skeleton (>= 80% bootstrap freq)
+[build] consensus has 255 edges
+[build] majority-vote orientation across bootstraps
+[check] cycle detection
+[ok] no cycles
+[load] discretized data for CPD fitting
+[load] 500,000 rows x 38 features
+[fit] building pgmpy DiscreteBayesianNetwork
+[fit] estimating CPDs (BayesianEstimator, alpha=1 Laplace smoothing)
+Traceback (most recent call last):
+  File "/cache/home/pg708/ml/src/phase4_build_parametric_bn.py", line 331, in <module>
+    main()
+  File "/cache/home/pg708/ml/src/phase4_build_parametric_bn.py", line 253, in main
+    model.fit(df_features, estimator=BayesianEstimator, prior_type="dirichlet",
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/pgmpy/models/DiscreteBayesianNetwork.py", line 662, in fit
+    cpds_list = _estimator.get_parameters(n_jobs=n_jobs, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/pgmpy/estimators/BayesianEstimator.py", line 138, in get_parameters
+    parameters = Parallel(n_jobs=n_jobs)(delayed(_get_node_param)(node) for node in self.model.nodes())
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/joblib/parallel.py", line 1986, in __call__
+    return output if self.return_generator else list(output)
+                                                ^^^^^^^^^^^^
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/joblib/parallel.py", line 1914, in _get_sequential_output
+    res = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/pgmpy/estimators/BayesianEstimator.py", line 129, in _get_node_param
+    cpd = self.estimate_cpd(
+          ^^^^^^^^^^^^^^^^^^
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/pgmpy/estimators/BayesianEstimator.py", line 239, in estimate_cpd
+    pseudo_counts = np.ones(cpd_shape, dtype=int) * pseudo_counts
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/numpy/_core/numeric.py", line 232, in ones
+    a = empty(shape, dtype, order, device=device)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 1.96 TiB for an array with shape (4, 67184640000) and data type int64

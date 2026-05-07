@@ -217,3 +217,54 @@ D30 thresholds are locked. After computing performance numbers, the verdict
 is read off these thresholds without adjustment. If results are awkward
 (e.g., 6 pp gap — between thresholds), we report it as such. We do not
 refine the thresholds after seeing data.
+
+---
+
+## D32. Parent-set size cap (CPT explosion mitigation)
+
+**Discovered during Phase 4 implementation.** Initial parametric BN fitting
+on the consensus skeletons (D21) failed with NumPy memory errors:
+
+- UNSW: attempted to allocate 1.47 PiB for one node's CPT
+- CIC: attempted to allocate 1.96 TiB
+
+Diagnosis: the consensus skeletons (197 UNSW, 255 CIC edges over 38 nodes)
+contain hub nodes with very large in-degrees. With K=5 bins per feature, a
+node with k parents has a CPT of 5^(k+1) cells. Hubs with 15+ parents
+produce trillion-cell CPTs that are computationally intractable and have
+no statistical content (5^16 cells from 500K samples → most cells are
+empty/spurious).
+
+**Decision:** **Cap each node's parent set at max 5 parents.** For nodes
+exceeding the cap, retain the top-5 parents ranked by *bootstrap edge
+frequency* in the dataset (most consistently detected dependencies kept).
+Edges discarded by the cap are logged for the build report.
+
+**Reasoning:**
+- *Standard BN-learning practice.* Algorithms like K2, MMHC, GES use
+  `max_indegree` as a built-in parameter. We apply the same principle
+  post-hoc.
+- *Tractable.* 5^6 = 15,625 cells per CPT; total CPT memory across the
+  BN ≤ 38 × 15,625 ≈ 600K cells. Fits easily.
+- *Information-preserving.* The retained parents are by definition the
+  most reliably-detected dependencies in the bootstrap calibration.
+  Dropped edges are below the top-5 in confidence.
+- *Doesn't change the model class.* Still discrete BN with CPTs +
+  Laplace smoothing per D22.
+
+**Trade-off acknowledged:** for nodes where the cap binds (k > 5 parents
+in the consensus), some structural information is lost. This is reported
+in the Phase 4 build log per dataset (count of nodes affected, total edges
+dropped, max-degree node before capping). If the cap binds for many
+nodes, we report this as a finding ("BN structure inherently hub-like in
+this data, requiring parent-set restriction for tractable parametric
+estimation").
+
+**Reconsider if:** the cap binds for >50% of nodes — would suggest cap=5
+is too restrictive and we should reconsider the model class entirely
+(e.g., switch to noisy-OR or logistic-CPD parameterizations as in D32-
+alternative). Mitigation already documented as Option 2 in design notes.
+
+**Implementation:** edit `src/phase4_build_parametric_bn.py` to compute,
+per node, the bootstrap frequency of each incoming edge in the consensus,
+sort by frequency descending, keep top 5.
