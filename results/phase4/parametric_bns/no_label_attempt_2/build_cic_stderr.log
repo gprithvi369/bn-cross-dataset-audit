@@ -1,0 +1,23 @@
+[load] bootstrap fits from /home/pg708/ml/results/phase2/bootstrap/nf-cse-cic-ids2018-v2
+[load] B=48 bootstrap fits
+[build] consensus skeleton (>= 80% bootstrap freq)
+[build] consensus has 255 edges
+[build] majority-vote orientation across bootstraps
+[check] cycle detection
+[ok] no cycles
+[cap] applying D32 parent-set cap (max 5 parents)
+[cap] max in-degree before cap: 36
+[cap] nodes with capped parents: 13
+[cap] total edges dropped: 160
+[cap] post-cap edge count: 95
+[load] discretized data for CPD fitting
+[load] 500,000 rows x 38 features
+[fit] building pgmpy DiscreteBayesianNetwork
+[fit] 1 isolated feature(s): ['SHORTEST_FLOW_PKT']
+[fit] estimating CPDs (BayesianEstimator, Dirichlet prior, pseudo_counts=1)
+[check] validating CPDs
+[ok] 38 CPDs estimated
+[written] /home/pg708/ml/results/phase4/parametric_bns/nf-cse-cic-ids2018-v2_bn.pkl
+[written] /home/pg708/ml/results/phase4/parametric_bns/nf-cse-cic-ids2018-v2_structure.json
+[written] /home/pg708/ml/results/phase4/parametric_bns/nf-cse-cic-ids2018-v2_build_log.md
+[done] phase 4 step 1 complete for nf-cse-cic-ids2018-v2

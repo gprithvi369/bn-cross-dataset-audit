@@ -5,19 +5,18 @@
 [build] majority-vote orientation across bootstraps
 [check] cycle detection
 [ok] no cycles
-[cap] applying D32 parent-set cap (max 5 parents)
-[cap] max in-degree before cap: 24
-[cap] nodes with capped parents: 13
-[cap] total edges dropped: 100
-[cap] post-cap edge count: 97
-[load] discretized data for CPD fitting
-[load] 500,000 rows x 38 features
-[fit] building pgmpy DiscreteBayesianNetwork
+[cap] D32: capping parent sets (max 5)
+[cap] post-cap edges: 97, nodes capped: 13
+[load] discretized data
+[load] 500,000 rows x 38 features (+ Label)
+[D33] computing mutual_info_classif (sklearn, random_state=42)
+[D33] top-5 Label parents: ['MIN_TTL', 'MAX_TTL', 'SERVER_TCP_FLAGS', 'TCP_WIN_MAX_IN', 'TCP_WIN_MAX_OUT']
+[fit] building DiscreteBayesianNetwork (with Label)
 [fit] 1 isolated feature(s): ['NUM_PKTS_512_TO_1024_BYTES']
-[fit] estimating CPDs (BayesianEstimator, Dirichlet prior, pseudo_counts=1)
+[fit] estimating CPDs (BayesianEstimator, Dirichlet, pseudo_counts=1)
 [check] validating CPDs
-[ok] 38 CPDs estimated
+[ok] 39 CPDs estimated (incl. Label)
 [written] /home/pg708/ml/results/phase4/parametric_bns/nf-unsw-nb15-v2_bn.pkl
 [written] /home/pg708/ml/results/phase4/parametric_bns/nf-unsw-nb15-v2_structure.json
 [written] /home/pg708/ml/results/phase4/parametric_bns/nf-unsw-nb15-v2_build_log.md
-[done] phase 4 step 1 complete for nf-unsw-nb15-v2
+[done] phase 4 step 1 (D33-rev) complete for nf-unsw-nb15-v2

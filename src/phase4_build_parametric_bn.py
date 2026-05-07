@@ -1,23 +1,24 @@
 """
-Phase 4 step 1: Build parametric Bayesian network per dataset.
+Phase 4 step 1 (rev D33): Build parametric Bayesian network per dataset, with Label.
 
 Per locked design decisions (results/phase4/phase4_design_decisions.md):
   D21 - structure = consensus skeleton (>=80% bootstrap freq) + majority-vote
         orientation across bootstrap directed-edge sets
   D22 - CPDs estimated by maximum-likelihood + Laplace smoothing (alpha=1)
         on the full discretized 500K-row dataset
-  D32 - Parent-set size cap: max 5 parents per node. For nodes exceeding,
-        retain top-5 parents ranked by bootstrap edge frequency.
+  D32 - Parent-set size cap: max 5 parents per node (feature->feature edges).
+  D33 - Label added as child of top-5 features by sklearn mutual_info_classif.
 
 Inputs:
   --dataset      : 'nf-unsw-nb15-v2' or 'nf-cse-cic-ids2018-v2'
   --out-dir      : where to save results/phase4/parametric_bns/<dataset>/
   --hc-threshold : high-confidence threshold (default 0.80, locked in Phase 2 D16)
   --max-parents  : maximum parents per node (default 5, locked in D32)
+  --label-parents: number of Label parents (default 5, locked in D33)
 
 Outputs:
   - <out-dir>/<dataset>_bn.pkl       -- fitted pgmpy DiscreteBayesianNetwork (pickled)
-  - <out-dir>/<dataset>_structure.json -- structure summary (edges, orientation votes, capping)
+  - <out-dir>/<dataset>_structure.json -- structure summary
   - <out-dir>/<dataset>_build_log.md   -- human-readable build report
 """
 
@@ -38,11 +39,14 @@ import numpy as np
 import pandas as pd
 from pgmpy.models import DiscreteBayesianNetwork
 from pgmpy.estimators import BayesianEstimator
+from sklearn.feature_selection import mutual_info_classif
 
 ROOT = Path("/home/pg708/ml")
 PHASE2_BOOTSTRAP = ROOT / "results/phase2/bootstrap"
 PROCESSED_DIR = ROOT / "data/processed"
 LABEL_COLS = ["Label", "Attack", "Attack_original"]
+
+MI_RANDOM_STATE = 42  # locked in D33
 
 
 def load_bootstrap_fits(dataset_dir):
@@ -62,15 +66,13 @@ def build_consensus_skeleton(fits, threshold):
     for skel, _ in fits:
         for e in skel:
             counter[e] += 1
-    consensus = {e: c / B for e, c in counter.items() if c / B >= threshold}
-    # consensus is a dict: edge (frozenset) -> bootstrap frequency
-    return consensus
+    return {e: c / B for e, c in counter.items() if c / B >= threshold}
 
 
-def majority_vote_orientation(consensus_skeleton, fits):
+def majority_vote_orientation(consensus_set, fits):
     directed_edges = []
     log = {}
-    for edge in consensus_skeleton:
+    for edge in consensus_set:
         u, v = sorted(edge)
         forward = 0
         backward = 0
@@ -106,8 +108,7 @@ def has_cycle(edges):
     visited = {}
     nodes = set()
     for u, v in edges:
-        nodes.add(u)
-        nodes.add(v)
+        nodes.add(u); nodes.add(v)
 
     def dfs(n):
         if visited.get(n) == 1:
@@ -140,8 +141,7 @@ def break_cycles(directed_edges, log):
             b = entry.get("backward", 0)
             margin = abs(f - b)
             if min_margin is None or margin < min_margin:
-                min_margin = margin
-                min_idx = i
+                min_margin = margin; min_idx = i
         u, v = edges[min_idx]
         edges[min_idx] = (v, u)
         cycles_broken.append({"reversed_edge": [u, v], "margin": min_margin})
@@ -152,12 +152,6 @@ def break_cycles(directed_edges, log):
 
 
 def cap_parent_sets(directed_edges, consensus_freq, max_parents):
-    """D32: cap each node's parent set at max_parents.
-
-    For each child node, sort its incoming edges by their bootstrap
-    consensus frequency descending, keep the top max_parents, drop the rest.
-    Returns (capped_edges, capping_log).
-    """
     parents_by_child = defaultdict(list)
     for u, v in directed_edges:
         edge_key = frozenset({u, v})
@@ -173,26 +167,20 @@ def cap_parent_sets(directed_edges, consensus_freq, max_parents):
         "max_indegree_before_cap": 0,
         "max_indegree_after_cap": 0,
     }
-
     for child, parents in parents_by_child.items():
         in_degree = len(parents)
-        capping_log["max_indegree_before_cap"] = max(
-            capping_log["max_indegree_before_cap"], in_degree
-        )
+        capping_log["max_indegree_before_cap"] = max(capping_log["max_indegree_before_cap"], in_degree)
         if in_degree <= max_parents:
             for parent, _ in parents:
                 capped_edges.append((parent, child))
         else:
-            # Sort by frequency descending; keep top max_parents
             parents_sorted = sorted(parents, key=lambda x: -x[1])
             kept = parents_sorted[:max_parents]
             dropped = parents_sorted[max_parents:]
-            for parent, freq in kept:
+            for parent, _ in kept:
                 capped_edges.append((parent, child))
             for parent, freq in dropped:
-                capping_log["edges_dropped"].append({
-                    "parent": parent, "child": child, "bootstrap_freq": freq
-                })
+                capping_log["edges_dropped"].append({"parent": parent, "child": child, "bootstrap_freq": freq})
                 capping_log["total_dropped"] += 1
             capping_log["nodes_with_capped_parents"].append({
                 "child": child,
@@ -201,13 +189,28 @@ def cap_parent_sets(directed_edges, consensus_freq, max_parents):
                 "freq_kept": [{"parent": p, "freq": f} for p, f in kept],
                 "freq_dropped": [{"parent": p, "freq": f} for p, f in dropped],
             })
-
-    capping_log["max_indegree_after_cap"] = min(
-        capping_log["max_indegree_before_cap"], max_parents
-    )
+    capping_log["max_indegree_after_cap"] = min(capping_log["max_indegree_before_cap"], max_parents)
     capping_log["n_nodes_capped"] = len(capping_log["nodes_with_capped_parents"])
-
     return capped_edges, capping_log
+
+
+def select_label_parents(df_features, df_label, k):
+    """D33: top-k features by MI with Label."""
+    print(f"[D33] computing mutual_info_classif (sklearn, random_state={MI_RANDOM_STATE})", file=sys.stderr)
+    mi = mutual_info_classif(df_features, df_label, random_state=MI_RANDOM_STATE,
+                              discrete_features=True)
+    feature_names = list(df_features.columns)
+    ranked = sorted(zip(feature_names, mi), key=lambda x: -x[1])
+    label_parents = [name for name, _ in ranked[:k]]
+    log = {
+        "method": "sklearn.feature_selection.mutual_info_classif",
+        "random_state": MI_RANDOM_STATE,
+        "discrete_features": True,
+        "all_mi_scores": [{"feature": n, "mi": float(s)} for n, s in ranked],
+        "selected_top_k": label_parents,
+    }
+    print(f"[D33] top-{k} Label parents: {label_parents}", file=sys.stderr)
+    return label_parents, log
 
 
 def main():
@@ -217,6 +220,7 @@ def main():
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--hc-threshold", type=float, default=0.80)
     ap.add_argument("--max-parents", type=int, default=5)
+    ap.add_argument("--label-parents", type=int, default=5)
     args = ap.parse_args()
 
     out_dir = Path(args.out_dir)
@@ -226,66 +230,76 @@ def main():
     fits = load_bootstrap_fits(PHASE2_BOOTSTRAP / args.dataset)
     print(f"[load] B={len(fits)} bootstrap fits", file=sys.stderr)
 
-    # D21 step a: consensus skeleton (with frequencies)
     print(f"[build] consensus skeleton (>= {args.hc_threshold:.0%} bootstrap freq)", file=sys.stderr)
     consensus_freq = build_consensus_skeleton(fits, args.hc_threshold)
     consensus_set = set(consensus_freq.keys())
     print(f"[build] consensus has {len(consensus_set)} edges", file=sys.stderr)
 
-    # D21 step b: majority-vote orientation
     print(f"[build] majority-vote orientation across bootstraps", file=sys.stderr)
     directed_edges, orient_log = majority_vote_orientation(consensus_set, fits)
 
-    # Cycle check
     print(f"[check] cycle detection", file=sys.stderr)
     if has_cycle(directed_edges):
-        print(f"[warn] cycle detected; breaking via minimum-margin edge reversal", file=sys.stderr)
+        print(f"[warn] cycle detected; breaking", file=sys.stderr)
         directed_edges, broken = break_cycles(directed_edges, orient_log)
-        print(f"[fix] {len(broken)} edge(s) reversed to break cycles", file=sys.stderr)
+        print(f"[fix] {len(broken)} edge(s) reversed", file=sys.stderr)
     else:
         broken = []
         print(f"[ok] no cycles", file=sys.stderr)
 
-    # D32: cap parent sets
-    print(f"[cap] applying D32 parent-set cap (max {args.max_parents} parents)", file=sys.stderr)
+    # D32 cap
+    print(f"[cap] D32: capping parent sets (max {args.max_parents})", file=sys.stderr)
     directed_edges, cap_log = cap_parent_sets(directed_edges, consensus_freq, args.max_parents)
-    print(f"[cap] max in-degree before cap: {cap_log['max_indegree_before_cap']}", file=sys.stderr)
-    print(f"[cap] nodes with capped parents: {cap_log['n_nodes_capped']}", file=sys.stderr)
-    print(f"[cap] total edges dropped: {cap_log['total_dropped']}", file=sys.stderr)
-    print(f"[cap] post-cap edge count: {len(directed_edges)}", file=sys.stderr)
+    print(f"[cap] post-cap edges: {len(directed_edges)}, nodes capped: {cap_log['n_nodes_capped']}", file=sys.stderr)
 
-    # Re-check cycles (cap shouldn't introduce them, but defensive)
     if has_cycle(directed_edges):
         print(f"[warn] cycle introduced by cap, re-breaking", file=sys.stderr)
-        directed_edges, post_cap_broken = break_cycles(directed_edges, orient_log)
-        broken.extend(post_cap_broken)
+        directed_edges, post = break_cycles(directed_edges, orient_log)
+        broken.extend(post)
 
-    # Load discretized data for CPD fitting
-    print(f"[load] discretized data for CPD fitting", file=sys.stderr)
+    # Load discretized data
+    print(f"[load] discretized data", file=sys.stderr)
     data_path = PROCESSED_DIR / f"{args.dataset}_discretized.parquet"
     df = pd.read_parquet(data_path)
     feature_cols = [c for c in df.columns if c not in LABEL_COLS]
     df_features = df[feature_cols].copy().astype(int)
-    print(f"[load] {len(df_features):,} rows x {len(feature_cols)} features", file=sys.stderr)
+    df_label = df["Label"].astype(int)
+    print(f"[load] {len(df_features):,} rows x {len(feature_cols)} features (+ Label)", file=sys.stderr)
+
+    # D33: select Label parents by MI, add Label edges
+    label_parents, mi_log = select_label_parents(df_features, df_label, args.label_parents)
+    label_edges = [(p, "Label") for p in label_parents]
+    directed_edges_with_label = directed_edges + label_edges
+
+    # Sanity: cycles with Label?
+    if has_cycle(directed_edges_with_label):
+        print(f"[warn] adding Label edges introduced cycle (impossible if Label has no outgoing edges)", file=sys.stderr)
+        # Label has no outgoing edges, so no cycle should be possible. Defensive only.
 
     # Build pgmpy model
-    print(f"[fit] building pgmpy DiscreteBayesianNetwork", file=sys.stderr)
-    model = DiscreteBayesianNetwork(directed_edges)
+    print(f"[fit] building DiscreteBayesianNetwork (with Label)", file=sys.stderr)
+    model = DiscreteBayesianNetwork(directed_edges_with_label)
 
-    # Add isolated nodes
-    consensus_nodes = set()
-    for u, v in directed_edges:
-        consensus_nodes.add(u)
-        consensus_nodes.add(v)
-    isolated = set(feature_cols) - consensus_nodes
+    # Add isolated feature nodes
+    nodes_in_edges = set()
+    for u, v in directed_edges_with_label:
+        nodes_in_edges.add(u); nodes_in_edges.add(v)
+    isolated = set(feature_cols) - nodes_in_edges
     if isolated:
         print(f"[fit] {len(isolated)} isolated feature(s): {sorted(isolated)}", file=sys.stderr)
         for n in isolated:
             model.add_node(n)
 
+    # Make sure 'Label' is in the model (will be if it has parents from D33)
+    if "Label" not in model.nodes():
+        model.add_node("Label")
+
+    # Combine features + Label for fitting
+    df_full = df[feature_cols + ["Label"]].astype(int)
+
     # D22: fit with Laplace smoothing
-    print(f"[fit] estimating CPDs (BayesianEstimator, Dirichlet prior, pseudo_counts=1)", file=sys.stderr)
-    model.fit(df_features, estimator=BayesianEstimator,
+    print(f"[fit] estimating CPDs (BayesianEstimator, Dirichlet, pseudo_counts=1)", file=sys.stderr)
+    model.fit(df_full, estimator=BayesianEstimator,
               prior_type="dirichlet", pseudo_counts=1)
 
     # Validate
@@ -293,9 +307,9 @@ def main():
     for cpd in model.get_cpds():
         if not np.allclose(cpd.values.sum(axis=0), 1.0, atol=1e-6):
             print(f"[warn] CPD for {cpd.variable} does not normalize correctly!", file=sys.stderr)
-    print(f"[ok] {len(model.get_cpds())} CPDs estimated", file=sys.stderr)
+    print(f"[ok] {len(model.get_cpds())} CPDs estimated (incl. Label)", file=sys.stderr)
 
-    # Save
+    # Save model
     model_path = out_dir / f"{args.dataset}_bn.pkl"
     with open(model_path, "wb") as f:
         pickle.dump(model, f)
@@ -304,15 +318,20 @@ def main():
     structure_summary = {
         "dataset": args.dataset,
         "n_nodes": len(model.nodes()),
-        "n_edges": len(directed_edges),
+        "n_feature_edges": len(directed_edges),
+        "n_label_edges": len(label_edges),
+        "n_total_edges": len(directed_edges_with_label),
         "hc_threshold": args.hc_threshold,
         "max_parents": args.max_parents,
+        "label_parents_count": args.label_parents,
+        "label_parents": label_parents,
         "B_bootstrap_fits_used": len(fits),
         "consensus_skeleton_size": len(consensus_set),
         "isolated_nodes": sorted(isolated),
         "cycles_broken": broken,
         "capping_log": cap_log,
-        "directed_edges": [list(e) for e in directed_edges],
+        "label_mi_log": mi_log,
+        "directed_edges": [list(e) for e in directed_edges_with_label],
         "orientation_votes": orient_log,
     }
     structure_path = out_dir / f"{args.dataset}_structure.json"
@@ -320,7 +339,7 @@ def main():
         json.dump(structure_summary, f, indent=2)
     print(f"[written] {structure_path}", file=sys.stderr)
 
-    # Build log
+    # Build log markdown
     lines = [
         f"# Phase 4 Step 1 — Parametric BN Build Log: {args.dataset}",
         "",
@@ -329,53 +348,52 @@ def main():
         f"## Configuration",
         f"- Dataset: `{args.dataset}`",
         f"- HC threshold (D16): {args.hc_threshold}",
-        f"- Max parents (D32): {args.max_parents}",
+        f"- Max feature parents (D32): {args.max_parents}",
+        f"- Label parents (D33): {args.label_parents}",
         f"- Bootstrap fits used: {len(fits)}",
-        f"- CPD estimator: BayesianEstimator, Dirichlet prior, pseudo_counts=1 (Laplace, D22)",
         "",
         f"## Structure summary",
-        f"- Consensus skeleton size (>=80% freq): {len(consensus_set)}",
-        f"- Edges after orientation: {len(consensus_set)}",
-        f"- Edges after D32 cap: {len(directed_edges)}",
-        f"- Total edges dropped by cap: {cap_log['total_dropped']}",
-        f"- Nodes with capped parent sets: {cap_log['n_nodes_capped']}",
-        f"- Max in-degree before cap: {cap_log['max_indegree_before_cap']}",
-        f"- Max in-degree after cap: {cap_log['max_indegree_after_cap']}",
-        f"- Isolated nodes (no consensus edges): {len(isolated)}",
-        f"- Cycles broken (orientation + cap): {len(broken)}",
+        f"- Consensus skeleton size: {len(consensus_set)}",
+        f"- Feature->feature edges after D32 cap: {len(directed_edges)}",
+        f"- Label edges (D33): {len(label_edges)}",
+        f"- Total directed edges in BN: {len(directed_edges_with_label)}",
+        f"- Total nodes (features + Label): {len(model.nodes())}",
+        f"- Isolated feature nodes: {len(isolated)}",
+        f"- Cycles broken: {len(broken)}",
         "",
+        f"## D33: Label parents (by sklearn mutual_info_classif)",
+        f"",
+        f"| Rank | Feature | MI score |",
+        f"|---|---|---|",
     ]
+    for i, entry in enumerate(mi_log["all_mi_scores"][:10], 1):
+        marker = " (Label parent)" if entry["feature"] in label_parents else ""
+        lines.append(f"| {i} | `{entry['feature']}` | {entry['mi']:.4f}{marker} |")
+    lines.append("")
     if cap_log['n_nodes_capped'] > 0:
-        lines.append("### Nodes with capped parent sets")
+        lines.append("## D32: capped feature nodes")
         lines.append(f"")
-        lines.append(f"| Child node | In-degree before | In-degree after | Top-{args.max_parents} kept | Lowest dropped |")
-        lines.append(f"|---|---|---|---|---|")
+        lines.append(f"| Child | In-degree (before / after) |")
+        lines.append(f"|---|---|")
         for entry in cap_log['nodes_with_capped_parents']:
-            kept_str = ", ".join(f"{p['parent']}({p['freq']:.2f})" for p in entry['freq_kept'][:3]) + ("..." if len(entry['freq_kept']) > 3 else "")
-            dropped_str = f"{entry['freq_dropped'][0]['parent']}({entry['freq_dropped'][0]['freq']:.2f})" if entry['freq_dropped'] else "-"
-            lines.append(f"| `{entry['child']}` | {entry['in_degree_before']} | {entry['in_degree_after']} | {kept_str} | {dropped_str} |")
-        lines.append("")
-    if broken:
-        lines.append("### Cycles broken")
-        for b in broken:
-            lines.append(f"- Reversed `{b['reversed_edge'][0]} -> {b['reversed_edge'][1]}` (margin: {b['margin']})")
+            lines.append(f"| `{entry['child']}` | {entry['in_degree_before']} / {entry['in_degree_after']} |")
         lines.append("")
     if isolated:
-        lines.append(f"### Isolated nodes")
+        lines.append(f"## Isolated nodes")
         for n in sorted(isolated):
             lines.append(f"- `{n}`")
         lines.append("")
     lines.append(f"## Validation")
     lines.append(f"- All {len(model.get_cpds())} CPDs estimated and pass normalization check")
-    lines.append(f"")
+    lines.append("")
     lines.append(f"## Outputs")
-    lines.append(f"- `{model_path}` — pickled pgmpy DiscreteBayesianNetwork")
+    lines.append(f"- `{model_path}` — pickled pgmpy DiscreteBayesianNetwork (with Label)")
     lines.append(f"- `{structure_path}` — structure summary JSON")
 
     log_path = out_dir / f"{args.dataset}_build_log.md"
     log_path.write_text("\n".join(lines))
     print(f"[written] {log_path}", file=sys.stderr)
-    print(f"[done] phase 4 step 1 complete for {args.dataset}", file=sys.stderr)
+    print(f"[done] phase 4 step 1 (D33-rev) complete for {args.dataset}", file=sys.stderr)
 
 
 if __name__ == "__main__":
