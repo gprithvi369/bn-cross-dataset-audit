@@ -12,6 +12,7 @@ results/*
 !results/phase1/
 !results/phase2/
 !results/phase3/
+!results/phase4/
 
 # Python
 __pycache__/
