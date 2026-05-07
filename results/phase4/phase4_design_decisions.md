@@ -268,3 +268,60 @@ alternative). Mitigation already documented as Option 2 in design notes.
 **Implementation:** edit `src/phase4_build_parametric_bn.py` to compute,
 per node, the bootstrap frequency of each incoming edge in the consensus,
 sort by frequency descending, keep top 5.
+
+---
+
+## D33. Label inclusion in parametric BN
+
+**Discovered during Phase 4 implementation.** Phase 2 bootstrap fits dropped
+the `Label` column before structure learning (per `phase2_fit_one_bootstrap.py`,
+`LABEL_COLS = ["Label", "Attack", "Attack_original"]` excluded). This means
+the consensus skeletons (Phase 3) and the parametric BN built per D21-D32
+do not contain Label as a node.
+
+For Phase 4 Line 2 classifier-transfer experiments (D26, D27), synthetic
+data must include Label correlated with features. Labels drawn independently
+of features would produce trivially-failing classifiers (synthetic = noise).
+
+**Decision:** Add `Label` to the parametric BN as a *child* of the **top-5
+features most strongly associated with Label** by **`sklearn.feature_selection.mutual_info_classif`**.
+
+Specifications:
+- Same procedure per dataset (each dataset selects its own top-5 Label parents)
+- All 500K discretized rows used for MI estimation
+- Default sklearn parameters (`random_state=42` for reproducibility)
+- Top-5 chosen to match D32's parent cap (consistency)
+- Label CPD then estimated by Laplace-smoothed Bayesian estimation per D22
+
+**Reasoning:**
+- *Necessary for Line 2.* Without Label in the BN, classifier transfer
+  cannot be tested — synthetic Labels would be uncorrelated with synthetic
+  features.
+- *Standard, non-tunable default.* sklearn's `mutual_info_classif` is the
+  canonical method for feature-Label association in sklearn, with
+  well-defined behavior. No hyperparameter tuning involved.
+- *Symmetric across datasets.* Each dataset selects its own top-5, but the
+  selection method is identical — no asymmetry in methodology.
+- *Limit to 5 parents.* Matches D32 cap; keeps Label CPD tractable
+  (5^6 = 15,625 cells).
+
+**Trade-off acknowledged:** if a dataset has features that strongly predict
+Label but were *not* in the consensus structural skeleton, those features
+become Label-parents in the BN even though they have no other structural
+context. This is intended — Label-prediction is a separate question from
+feature-feature dependency.
+
+**Reconsider if:** the top-5 Label-parents are nearly identical between
+datasets — would suggest Label is determined by a small set of shared
+features. We would still proceed with D33 but flag this as a finding for
+the report ("classifier-relevant features are mostly shared across
+datasets even though full BN structure is largely dataset-specific").
+
+**Implementation:** modify `src/phase4_build_parametric_bn.py` to:
+1. Compute MI(feature, Label) for each feature using sklearn
+2. Select top-5 Label parents per dataset
+3. Add Label as a node with those 5 parents, then fit Label's CPD
+
+This ALSO requires re-fitting the BNs (one extra node, one extra CPD).
+The structural part (consensus + cap) is unchanged; only Label and its
+incoming edges are added.
