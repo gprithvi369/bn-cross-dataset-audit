@@ -1,0 +1,12 @@
+[bootstrap] dataset=nf-cse-cic-ids2018-v2 seed=40 n=500000 depth=3
+[bootstrap] out=/home/pg708/ml/results/phase2/bootstrap/nf-cse-cic-ids2018-v2/bootstrap_040.json
+[load] /home/pg708/ml/data/processed/nf-cse-cic-ids2018-v2_discretized.parquet
+[load done] 500,000 rows × 41 cols in 0.7s
+[resample] bootstrap n=500000 with replacement, seed=40
+[fit input] 500,000 rows × 38 feature cols (18,631 unique row patterns)
+[fit start] PC-Stable, chi_square, alpha=0.01, max_cond_vars=3, n_jobs=-1
+  0%|          | 0/3 [00:00<?, ?it/s]Working for n conditional variables: 0:   0%|          | 0/3 [00:00<?, ?it/s]Working for n conditional variables: 0:  33%|███▎      | 1/3 [00:04<00:09,  4.96s/it]Working for n conditional variables: 1:  33%|███▎      | 1/3 [00:04<00:09,  4.96s/it]Working for n conditional variables: 1:  67%|██████▋   | 2/3 [11:46<06:54, 414.56s/it]Working for n conditional variables: 2:  67%|██████▋   | 2/3 [11:46<06:54, 414.56s/it]Working for n conditional variables: 2: 100%|██████████| 3/3 [3:04:10<00:00, 4948.48s/it]Working for n conditional variables: 3: 100%|██████████| 3/3 [3:04:10<00:00, 4948.48s/it]Working for n conditional variables: 3: 100%|██████████| 3/3 [29:53:06<00:00, 35862.12s/it]
+
+[fit done] 107586.5s (1793.1 min)
+[result] 345 skeleton, 338 oriented, 7 undirected, density=49.1%
+[written] /home/pg708/ml/results/phase2/bootstrap/nf-cse-cic-ids2018-v2/bootstrap_040.json

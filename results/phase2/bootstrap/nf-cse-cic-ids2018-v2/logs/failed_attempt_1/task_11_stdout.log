@@ -1,0 +1,2 @@
+[sbatch] task=11 on halk0063.amarel.rutgers.edu at Fri May  1 15:15:35 EDT 2026
+[sbatch] job=52177222 array=52177177 cpus=16

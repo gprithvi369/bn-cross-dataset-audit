@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/cache/home/pg708/ml/src/phase2_fit_one_bootstrap.py", line 35, in <module>
+    import pandas as pd
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/pandas/__init__.py", line 34, in <module>
+    from pandas._config import (
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/pandas/_config/__init__.py", line 19, in <module>
+    from pandas._config import config
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/pandas/_config/config.py", line 63, in <module>
+    from pandas._typing import F
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/pandas/_typing.py", line 200, in <module>
+    | np.random.Generator
+      ^^^^^^^^^
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/numpy/__init__.py", line 718, in __getattr__
+    import numpy.random as random
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/numpy/random/__init__.py", line 180, in <module>
+    from . import _bounded_integers, _common, _pickle
+ImportError: Failed to import 'zlib.decompress' - cannot initialise module strings. String compression was configured with the C macro 'CYTHON_COMPRESS_STRINGS=1'.

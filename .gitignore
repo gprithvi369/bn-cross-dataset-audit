@@ -1,18 +1,8 @@
-# Data — too big and not source code
+# Raw data — symlinks to 4.5 GB scratch directory, would explode GitHub
 data/raw/
-data/processed/
+
+# Empty/stale synthetic dir at top level (real synth lives in results/phase4/)
 data/synthetic/
-
-# Logs (SLURM, run logs, intermediate)
-logs/
-
-# Results — gitignored by default, allow-list per-phase deliverables
-results/*
-!results/phase0/
-!results/phase1/
-!results/phase2/
-!results/phase3/
-!results/phase4/
 
 # Python
 __pycache__/
@@ -21,7 +11,7 @@ __pycache__/
 .ipynb_checkpoints/
 *.egg-info/
 
-# Conda env (we have configs/environment.yml as the spec)
+# Conda env
 .conda/
 
 # Editors
@@ -34,6 +24,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# SLURM logs
+# SLURM stdout/stderr from interactive runs (committed *_stderr.log files inside results/ are kept)
 slurm-*.out
 slurm-*.err

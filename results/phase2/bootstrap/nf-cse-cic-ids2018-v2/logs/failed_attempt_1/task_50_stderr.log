@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/cache/home/pg708/ml/src/phase2_fit_one_bootstrap.py", line 36, in <module>
+    from pgmpy.estimators import PC
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/pgmpy/__init__.py", line 1, in <module>
+    from importlib.metadata import version
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/importlib/metadata/__init__.py", line 17, in <module>
+    from . import _adapters, _meta
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/importlib/metadata/_adapters.py", line 3, in <module>
+    import email.message
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/email/message.py", line 15, in <module>
+    from email import utils
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/email/utils.py", line 40, in <module>
+    from email.charset import Charset
+ModuleNotFoundError: No module named 'email.charset'

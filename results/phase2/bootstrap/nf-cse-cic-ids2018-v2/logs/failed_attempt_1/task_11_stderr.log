@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/cache/home/pg708/ml/src/phase2_fit_one_bootstrap.py", line 36, in <module>
+    from pgmpy.estimators import PC
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/pgmpy/__init__.py", line 3, in <module>
+    from .global_vars import config, logger
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/pgmpy/global_vars.py", line 6, in <module>
+    from skbase.utils.dependencies import _check_soft_dependencies
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/skbase/utils/dependencies/__init__.py", line 11, in <module>
+    from skbase.utils.dependencies._import import _safe_import
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/skbase/utils/dependencies/_import.py", line 4, in <module>
+    from unittest.mock import MagicMock
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/unittest/mock.py", line 26, in <module>
+    import asyncio
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/asyncio/__init__.py", line 8, in <module>
+    from .base_events import *
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/asyncio/base_events.py", line 45, in <module>
+    from . import sslproto
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/asyncio/sslproto.py", line 17, in <module>
+    from .log import logger
+ModuleNotFoundError: No module named 'asyncio.log'

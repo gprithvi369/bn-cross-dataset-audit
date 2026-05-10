@@ -1,0 +1,37 @@
+Traceback (most recent call last):
+  File "/cache/home/pg708/ml/src/phase2_fit_one_bootstrap.py", line 36, in <module>
+    from pgmpy.estimators import PC
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/pgmpy/estimators/__init__.py", line 1, in <module>
+    from .base import BaseEstimator, MarginalEstimator, ParameterEstimator, StructureEstimator
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/pgmpy/estimators/base.py", line 7, in <module>
+    from pgmpy.factors import FactorDict
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/pgmpy/factors/__init__.py", line 2, in <module>
+    from .FactorDict import FactorDict
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/pgmpy/factors/FactorDict.py", line 7, in <module>
+    from sklearn.preprocessing import OrdinalEncoder
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/sklearn/__init__.py", line 70, in <module>
+    from sklearn.base import clone  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/sklearn/base.py", line 19, in <module>
+    from sklearn.utils._metadata_requests import _MetadataRequester, _routing_enabled
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/sklearn/utils/__init__.py", line 9, in <module>
+    from sklearn.utils._chunking import gen_batches, gen_even_slices
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/sklearn/utils/_chunking.py", line 11, in <module>
+    from sklearn.utils._param_validation import Interval, validate_params
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/sklearn/utils/_param_validation.py", line 17, in <module>
+    from sklearn.utils.validation import _is_arraylike_not_scalar
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/sklearn/utils/validation.py", line 14, in <module>
+    import joblib
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/joblib/__init__.py", line 115, in <module>
+    from ._parallel_backends import ParallelBackendBase
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/joblib/_parallel_backends.py", line 21, in <module>
+    from .executor import get_memmapping_executor
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/joblib/executor.py", line 11, in <module>
+    from ._memmapping_reducer import TemporaryResourcesManager, get_memmapping_reducers
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/joblib/_memmapping_reducer.py", line 35, in <module>
+    from .externals.loky.backend import resource_tracker
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/site-packages/joblib/externals/loky/backend/resource_tracker.py", line 47, in <module>
+    from multiprocessing.resource_tracker import (
+  File "/home/pg708/.conda/envs/nids-bn/lib/python3.11/multiprocessing/resource_tracker.py", line 38, in <module>
+    import _posixshmem
+ImportError: /home/pg708/.conda/envs/nids-bn/lib/python3.11/lib-dynload/_posixshmem.cpython-311-x86_64-linux-gnu.so: cannot open shared object file: No such file or directory
