@@ -1,0 +1,59 @@
+# Phase 4 Step 1 — Parametric BN Build Log: nf-unsw-nb15-v2
+
+Generated 2026-05-10T15:16:56.051055Z by `src/phase4_build_parametric_bn.py`.
+
+## Configuration
+- Dataset: `nf-unsw-nb15-v2`
+- HC threshold (D16): 0.8
+- Max feature parents (D32): 7
+- Label parents (D33): 5
+- Bootstrap fits used: 50
+
+## Structure summary
+- Consensus skeleton size: 197
+- Feature->feature edges after D32 cap: 123
+- Label edges (D33): 5
+- Total directed edges in BN: 128
+- Total nodes (features + Label): 39
+- Isolated feature nodes: 0
+- Cycles broken: 0
+
+## D33: Label parents (by sklearn mutual_info_classif)
+
+| Rank | Feature | MI score |
+|---|---|---|
+| 1 | `MIN_TTL` | 0.1449 (Label parent) |
+| 2 | `MAX_TTL` | 0.1449 (Label parent) |
+| 3 | `SERVER_TCP_FLAGS` | 0.0316 (Label parent) |
+| 4 | `TCP_WIN_MAX_IN` | 0.0267 (Label parent) |
+| 5 | `TCP_WIN_MAX_OUT` | 0.0265 (Label parent) |
+| 6 | `OUT_PKTS` | 0.0204 |
+| 7 | `NUM_PKTS_UP_TO_128_BYTES` | 0.0182 |
+| 8 | `DST_TO_SRC_AVG_THROUGHPUT` | 0.0169 |
+| 9 | `DST_TO_SRC_SECOND_BYTES` | 0.0169 |
+| 10 | `OUT_BYTES` | 0.0167 |
+
+## D32: capped feature nodes
+
+| Child | In-degree (before / after) |
+|---|---|
+| `L7_PROTO` | 9 / 7 |
+| `SRC_TO_DST_SECOND_BYTES` | 11 / 7 |
+| `SRC_TO_DST_AVG_THROUGHPUT` | 20 / 7 |
+| `DST_TO_SRC_AVG_THROUGHPUT` | 10 / 7 |
+| `TCP_WIN_MAX_OUT` | 8 / 7 |
+| `MAX_IP_PKT_LEN` | 24 / 7 |
+| `IN_BYTES` | 10 / 7 |
+| `NUM_PKTS_UP_TO_128_BYTES` | 10 / 7 |
+| `IN_PKTS` | 9 / 7 |
+| `NUM_PKTS_128_TO_256_BYTES` | 8 / 7 |
+| `LONGEST_FLOW_PKT` | 24 / 7 |
+| `NUM_PKTS_256_TO_512_BYTES` | 8 / 7 |
+| `TCP_WIN_MAX_IN` | 14 / 7 |
+
+## Validation
+- All 39 CPDs estimated and pass normalization check
+
+## Outputs
+- `/home/pg708/ml/results/phase4/ablations/54_cap7/parametric_bns/nf-unsw-nb15-v2_bn.pkl` — pickled pgmpy DiscreteBayesianNetwork (with Label)
+- `/home/pg708/ml/results/phase4/ablations/54_cap7/parametric_bns/nf-unsw-nb15-v2_structure.json` — structure summary JSON

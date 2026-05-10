@@ -1,0 +1,17 @@
+[plan] 40 continuous-feature classifier trainings
+[plan] using n_jobs=8
+[run] starting at 2026-05-10T15:05:07.279211Z
+[Parallel(n_jobs=8)]: Using backend LokyBackend with 8 concurrent workers.
+[Parallel(n_jobs=8)]: Done   2 tasks      | elapsed:   22.2s
+[Parallel(n_jobs=8)]: Done   9 tasks      | elapsed:   30.4s
+[Parallel(n_jobs=8)]: Done  16 tasks      | elapsed:   39.2s
+[Parallel(n_jobs=8)]: Done  25 tasks      | elapsed:  1.6min
+[Parallel(n_jobs=8)]: Done  30 out of  40 | elapsed:  1.8min remaining:   36.7s
+[Parallel(n_jobs=8)]: Done  35 out of  40 | elapsed:  2.0min remaining:   17.3s
+[Parallel(n_jobs=8)]: Done  40 out of  40 | elapsed:  2.4min finished
+[done] 40 trainings in 144.5s (2.4 min)
+[compare] loading discretized baselines
+[written] /home/pg708/ml/results/phase4/ablations/53_continuous_baseline.json
+[written] /home/pg708/ml/results/phase4/ablations/53_continuous_baseline_log.md
+
+[done] ablation 5.3

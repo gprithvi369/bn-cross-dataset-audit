@@ -1,0 +1,100 @@
+[load] bootstrap fits from /home/pg708/ml/results/phase2/bootstrap/nf-unsw-nb15-v2
+[load] B=50 bootstrap fits
+[build] consensus skeleton (>= 80% bootstrap freq)
+[build] consensus has 197 edges
+[build] majority-vote orientation across bootstraps
+[check] cycle detection
+[ok] no cycles
+[cap] D32: capping parent sets (max 5)
+[cap] post-cap edges: 97, nodes capped: 13
+[load] discretized data
+[load] 500,000 rows x 38 features (+ Label)
+[D33] computing mutual_info_classif (sklearn, random_state=42)
+[D33] top-10 Label parents: ['MIN_TTL', 'MAX_TTL', 'SERVER_TCP_FLAGS', 'TCP_WIN_MAX_IN', 'TCP_WIN_MAX_OUT', 'OUT_PKTS', 'NUM_PKTS_UP_TO_128_BYTES', 'DST_TO_SRC_AVG_THROUGHPUT', 'DST_TO_SRC_SECOND_BYTES', 'OUT_BYTES']
+[fit] building DiscreteBayesianNetwork (with Label)
+[fit] 1 isolated feature(s): ['NUM_PKTS_512_TO_1024_BYTES']
+[fit] estimating CPDs (BayesianEstimator, Dirichlet, pseudo_counts=1)
+[check] validating CPDs
+[ok] 39 CPDs estimated (incl. Label)
+[written] /home/pg708/ml/results/phase4/ablations/55_labelp10/parametric_bns/nf-unsw-nb15-v2_bn.pkl
+[written] /home/pg708/ml/results/phase4/ablations/55_labelp10/parametric_bns/nf-unsw-nb15-v2_structure.json
+[written] /home/pg708/ml/results/phase4/ablations/55_labelp10/parametric_bns/nf-unsw-nb15-v2_build_log.md
+[done] phase 4 step 1 (D33-rev) complete for nf-unsw-nb15-v2
+[load] bootstrap fits from /home/pg708/ml/results/phase2/bootstrap/nf-cse-cic-ids2018-v2
+[load] B=48 bootstrap fits
+[build] consensus skeleton (>= 80% bootstrap freq)
+[build] consensus has 255 edges
+[build] majority-vote orientation across bootstraps
+[check] cycle detection
+[ok] no cycles
+[cap] D32: capping parent sets (max 5)
+[cap] post-cap edges: 95, nodes capped: 13
+[load] discretized data
+[load] 500,000 rows x 38 features (+ Label)
+[D33] computing mutual_info_classif (sklearn, random_state=42)
+[D33] top-10 Label parents: ['FLOW_DURATION_MILLISECONDS', 'DURATION_IN', 'DURATION_OUT', 'SERVER_TCP_FLAGS', 'L7_PROTO', 'LONGEST_FLOW_PKT', 'MAX_IP_PKT_LEN', 'TCP_WIN_MAX_IN', 'NUM_PKTS_UP_TO_128_BYTES', 'OUT_PKTS']
+[fit] building DiscreteBayesianNetwork (with Label)
+[fit] 1 isolated feature(s): ['SHORTEST_FLOW_PKT']
+[fit] estimating CPDs (BayesianEstimator, Dirichlet, pseudo_counts=1)
+[check] validating CPDs
+[ok] 39 CPDs estimated (incl. Label)
+[written] /home/pg708/ml/results/phase4/ablations/55_labelp10/parametric_bns/nf-cse-cic-ids2018-v2_bn.pkl
+[written] /home/pg708/ml/results/phase4/ablations/55_labelp10/parametric_bns/nf-cse-cic-ids2018-v2_structure.json
+[written] /home/pg708/ml/results/phase4/ablations/55_labelp10/parametric_bns/nf-cse-cic-ids2018-v2_build_log.md
+[done] phase 4 step 1 (D33-rev) complete for nf-cse-cic-ids2018-v2
+[load] BN from /home/pg708/ml/results/phase4/ablations/55_labelp10/parametric_bns/nf-unsw-nb15-v2_bn.pkl
+[load] 39 nodes, 107 edges
+[sample] forward_sample n=500,000 (ancestral sampling, seed=42)
+  0%|          | 0/39 [00:00<?, ?it/s]Generating for node: SHORTEST_FLOW_PKT:   0%|          | 0/39 [00:00<?, ?it/s]Generating for node: SHORTEST_FLOW_PKT:   3%|▎         | 1/39 [00:00<00:11,  3.32it/s]Generating for node: TCP_FLAGS:   3%|▎         | 1/39 [00:00<00:11,  3.32it/s]        Generating for node: FLOW_DURATION_MILLISECONDS:   3%|▎         | 1/39 [00:00<00:11,  3.32it/s]Generating for node: DNS_QUERY_ID:   3%|▎         | 1/39 [00:00<00:11,  3.32it/s]              Generating for node: ICMP_IPV4_TYPE:   3%|▎         | 1/39 [00:00<00:11,  3.32it/s]Generating for node: DNS_TTL_ANSWER:   3%|▎         | 1/39 [00:00<00:11,  3.32it/s]Generating for node: NUM_PKTS_512_TO_1024_BYTES:   3%|▎         | 1/39 [00:00<00:11,  3.32it/s]Generating for node: SERVER_TCP_FLAGS:   3%|▎         | 1/39 [00:00<00:11,  3.32it/s]          Generating for node: SERVER_TCP_FLAGS:  21%|██        | 8/39 [00:00<00:02, 12.47it/s]Generating for node: CLIENT_TCP_FLAGS:  21%|██        | 8/39 [00:00<00:02, 12.47it/s]Generating for node: DURATION_OUT:  21%|██        | 8/39 [00:01<00:02, 12.47it/s]    Generating for node: DURATION_OUT:  26%|██▌       | 10/39 [00:01<00:04,  6.70it/s]Generating for node: DURATION_IN:  26%|██▌       | 10/39 [00:01<00:04,  6.70it/s] Generating for node: DURATION_IN:  28%|██▊       | 11/39 [00:01<00:04,  5.63it/s]Generating for node: DNS_QUERY_TYPE:  28%|██▊       | 11/39 [00:01<00:04,  5.63it/s]Generating for node: DNS_QUERY_TYPE:  31%|███       | 12/39 [00:02<00:05,  4.84it/s]Generating for node: PROTOCOL:  31%|███       | 12/39 [00:02<00:05,  4.84it/s]      Generating for node: PROTOCOL:  33%|███▎      | 13/39 [00:02<00:07,  3.52it/s]Generating for node: ICMP_TYPE:  33%|███▎      | 13/39 [00:02<00:07,  3.52it/s]Generating for node: ICMP_TYPE:  36%|███▌      | 14/39 [00:02<00:07,  3.36it/s]Generating for node: MIN_IP_PKT_LEN:  36%|███▌      | 14/39 [00:02<00:07,  3.36it/s]Generating for node: MIN_IP_PKT_LEN:  38%|███▊      | 15/39 [00:03<00:07,  3.26it/s]Generating for node: OUT_BYTES:  38%|███▊      | 15/39 [00:03<00:07,  3.26it/s]     Generating for node: OUT_BYTES:  41%|████      | 16/39 [00:03<00:07,  3.21it/s]Generating for node: DST_TO_SRC_SECOND_BYTES:  41%|████      | 16/39 [00:03<00:07,  3.21it/s]Generating for node: DST_TO_SRC_SECOND_BYTES:  44%|████▎     | 17/39 [00:03<00:07,  3.11it/s]Generating for node: RETRANSMITTED_OUT_BYTES:  44%|████▎     | 17/39 [00:03<00:07,  3.11it/s]Generating for node: RETRANSMITTED_OUT_BYTES:  46%|████▌     | 18/39 [00:04<00:06,  3.03it/s]Generating for node: MAX_TTL:  46%|████▌     | 18/39 [00:04<00:06,  3.03it/s]                Generating for node: MAX_TTL:  49%|████▊     | 19/39 [00:05<00:09,  2.12it/s]Generating for node: RETRANSMITTED_OUT_PKTS:  49%|████▊     | 19/39 [00:05<00:09,  2.12it/s]Generating for node: RETRANSMITTED_OUT_PKTS:  51%|█████▏    | 20/39 [00:05<00:08,  2.29it/s]Generating for node: MIN_TTL:  51%|█████▏    | 20/39 [00:05<00:08,  2.29it/s]               Generating for node: MIN_TTL:  54%|█████▍    | 21/39 [00:06<00:11,  1.59it/s]Generating for node: NUM_PKTS_UP_TO_128_BYTES:  54%|█████▍    | 21/39 [00:06<00:11,  1.59it/s]Generating for node: NUM_PKTS_UP_TO_128_BYTES:  56%|█████▋    | 22/39 [00:07<00:13,  1.22it/s]Generating for node: IN_BYTES:  56%|█████▋    | 22/39 [00:07<00:13,  1.22it/s]                Generating for node: IN_BYTES:  59%|█████▉    | 23/39 [00:09<00:15,  1.05it/s]Generating for node: RETRANSMITTED_IN_BYTES:  59%|█████▉    | 23/39 [00:09<00:15,  1.05it/s]Generating for node: RETRANSMITTED_IN_BYTES:  62%|██████▏   | 24/39 [00:09<00:11,  1.30it/s]Generating for node: DST_TO_SRC_AVG_THROUGHPUT:  62%|██████▏   | 24/39 [00:09<00:11,  1.30it/s]Generating for node: DST_TO_SRC_AVG_THROUGHPUT:  64%|██████▍   | 25/39 [00:10<00:13,  1.07it/s]Generating for node: RETRANSMITTED_IN_PKTS:  64%|██████▍   | 25/39 [00:10<00:13,  1.07it/s]    Generating for node: RETRANSMITTED_IN_PKTS:  67%|██████▋   | 26/39 [00:11<00:10,  1.21it/s]Generating for node: MAX_IP_PKT_LEN:  67%|██████▋   | 26/39 [00:11<00:10,  1.21it/s]       Generating for node: MAX_IP_PKT_LEN:  69%|██████▉   | 27/39 [00:12<00:11,  1.04it/s]Generating for node: SRC_TO_DST_AVG_THROUGHPUT:  69%|██████▉   | 27/39 [00:12<00:11,  1.04it/s]Generating for node: SRC_TO_DST_AVG_THROUGHPUT:  72%|███████▏  | 28/39 [00:13<00:11,  1.06s/it]Generating for node: TCP_WIN_MAX_OUT:  72%|███████▏  | 28/39 [00:13<00:11,  1.06s/it]          Generating for node: TCP_WIN_MAX_OUT:  74%|███████▍  | 29/39 [00:15<00:11,  1.13s/it]Generating for node: OUT_PKTS:  74%|███████▍  | 29/39 [00:15<00:11,  1.13s/it]       Generating for node: OUT_PKTS:  77%|███████▋  | 30/39 [00:16<00:10,  1.16s/it]Generating for node: NUM_PKTS_128_TO_256_BYTES:  77%|███████▋  | 30/39 [00:16<00:10,  1.16s/it]Generating for node: NUM_PKTS_128_TO_256_BYTES:  79%|███████▉  | 31/39 [00:17<00:09,  1.21s/it]Generating for node: NUM_PKTS_1024_TO_1514_BYTES:  79%|███████▉  | 31/39 [00:17<00:09,  1.21s/it]Generating for node: NUM_PKTS_1024_TO_1514_BYTES:  82%|████████▏ | 32/39 [00:18<00:08,  1.16s/it]Generating for node: TCP_WIN_MAX_IN:  82%|████████▏ | 32/39 [00:18<00:08,  1.16s/it]             Generating for node: TCP_WIN_MAX_IN:  85%|████████▍ | 33/39 [00:20<00:07,  1.20s/it]Generating for node: IN_PKTS:  85%|████████▍ | 33/39 [00:20<00:07,  1.20s/it]       Generating for node: IN_PKTS:  87%|████████▋ | 34/39 [00:21<00:06,  1.23s/it]Generating for node: LONGEST_FLOW_PKT:  87%|████████▋ | 34/39 [00:21<00:06,  1.23s/it]Generating for node: LONGEST_FLOW_PKT:  90%|████████▉ | 35/39 [00:22<00:04,  1.25s/it]Generating for node: NUM_PKTS_256_TO_512_BYTES:  90%|████████▉ | 35/39 [00:22<00:04,  1.25s/it]Generating for node: NUM_PKTS_256_TO_512_BYTES:  92%|█████████▏| 36/39 [00:23<00:03,  1.26s/it]Generating for node: Label:  92%|█████████▏| 36/39 [00:23<00:03,  1.26s/it]                    Generating for node: Label:  95%|█████████▍| 37/39 [00:26<00:03,  1.78s/it]Generating for node: SRC_TO_DST_SECOND_BYTES:  95%|█████████▍| 37/39 [00:26<00:03,  1.78s/it]Generating for node: SRC_TO_DST_SECOND_BYTES:  97%|█████████▋| 38/39 [00:28<00:01,  1.66s/it]Generating for node: L7_PROTO:  97%|█████████▋| 38/39 [00:28<00:01,  1.66s/it]               Generating for node: L7_PROTO: 100%|██████████| 39/39 [00:29<00:00,  1.57s/it]Generating for node: L7_PROTO: 100%|██████████| 39/39 [00:29<00:00,  1.31it/s]
+[sample] done in 29.9s (0.5 min)
+[sample] synthetic shape: (500000, 39)
+[sample] columns: ['MIN_IP_PKT_LEN', 'MAX_IP_PKT_LEN', 'SERVER_TCP_FLAGS', 'RETRANSMITTED_IN_BYTES', 'RETRANSMITTED_OUT_PKTS', 'RETRANSMITTED_IN_PKTS', 'CLIENT_TCP_FLAGS', 'SRC_TO_DST_AVG_THROUGHPUT', 'DURATION_IN', 'SHORTEST_FLOW_PKT', 'TCP_FLAGS', 'L7_PROTO', 'DST_TO_SRC_SECOND_BYTES', 'DURATION_OUT', 'NUM_PKTS_256_TO_512_BYTES', 'TCP_WIN_MAX_OUT', 'OUT_BYTES', 'OUT_PKTS', 'NUM_PKTS_128_TO_256_BYTES', 'DST_TO_SRC_AVG_THROUGHPUT', 'FLOW_DURATION_MILLISECONDS', 'NUM_PKTS_1024_TO_1514_BYTES', 'IN_BYTES', 'SRC_TO_DST_SECOND_BYTES', 'IN_PKTS', 'NUM_PKTS_UP_TO_128_BYTES', 'TCP_WIN_MAX_IN', 'DNS_QUERY_ID', 'MAX_TTL', 'LONGEST_FLOW_PKT', 'DNS_QUERY_TYPE', 'MIN_TTL', 'PROTOCOL', 'ICMP_IPV4_TYPE', 'ICMP_TYPE', 'DNS_TTL_ANSWER', 'RETRANSMITTED_OUT_BYTES', 'Label', 'NUM_PKTS_512_TO_1024_BYTES']
+[written] /home/pg708/ml/results/phase4/ablations/55_labelp10/synthetic_data/nf-unsw-nb15-v2_synthetic.parquet (5.2 MB)
+[check] loading real data for distribution comparison
+[check] real Label distribution: {0: np.float64(0.9602), 1: np.float64(0.0398)}
+[check] synthetic Label distribution: {0: np.float64(0.6383), 1: np.float64(0.3617)}
+
+[check] top-5 features by L1 marginal distance (real vs syn):
+  TCP_WIN_MAX_OUT: L1 = 0.4692
+  SRC_TO_DST_AVG_THROUGHPUT: L1 = 0.3941
+  NUM_PKTS_UP_TO_128_BYTES: L1 = 0.3538
+  IN_PKTS: L1 = 0.3447
+  OUT_PKTS: L1 = 0.3387
+[check] mean L1 marginal distance across features: 0.1219
+[written] /home/pg708/ml/results/phase4/ablations/55_labelp10/synthetic_data/nf-unsw-nb15-v2_sample_log.md
+[done] phase 4 step 2 complete for nf-unsw-nb15-v2
+[load] BN from /home/pg708/ml/results/phase4/ablations/55_labelp10/parametric_bns/nf-cse-cic-ids2018-v2_bn.pkl
+[load] 39 nodes, 105 edges
+[sample] forward_sample n=500,000 (ancestral sampling, seed=42)
+  0%|          | 0/39 [00:00<?, ?it/s]Generating for node: NUM_PKTS_512_TO_1024_BYTES:   0%|          | 0/39 [00:00<?, ?it/s]Generating for node: NUM_PKTS_512_TO_1024_BYTES:   3%|▎         | 1/39 [00:00<00:10,  3.59it/s]Generating for node: DURATION_OUT:   3%|▎         | 1/39 [00:00<00:10,  3.59it/s]              Generating for node: MAX_TTL:   3%|▎         | 1/39 [00:00<00:10,  3.59it/s]     Generating for node: PROTOCOL:   3%|▎         | 1/39 [00:00<00:10,  3.59it/s]Generating for node: RETRANSMITTED_IN_PKTS:   3%|▎         | 1/39 [00:00<00:10,  3.59it/s]Generating for node: NUM_PKTS_1024_TO_1514_BYTES:   3%|▎         | 1/39 [00:00<00:10,  3.59it/s]Generating for node: DNS_TTL_ANSWER:   3%|▎         | 1/39 [00:00<00:10,  3.59it/s]             Generating for node: DNS_QUERY_ID:   3%|▎         | 1/39 [00:00<00:10,  3.59it/s]  Generating for node: SHORTEST_FLOW_PKT:   3%|▎         | 1/39 [00:00<00:10,  3.59it/s]Generating for node: FLOW_DURATION_MILLISECONDS:   3%|▎         | 1/39 [00:00<00:10,  3.59it/s]Generating for node: FLOW_DURATION_MILLISECONDS:  26%|██▌       | 10/39 [00:00<00:01, 15.68it/s]Generating for node: DURATION_IN:  26%|██▌       | 10/39 [00:00<00:01, 15.68it/s]               Generating for node: MIN_TTL:  26%|██▌       | 10/39 [00:01<00:01, 15.68it/s]    Generating for node: MIN_TTL:  31%|███       | 12/39 [00:01<00:03,  7.98it/s]Generating for node: ICMP_IPV4_TYPE:  31%|███       | 12/39 [00:01<00:03,  7.98it/s]Generating for node: ICMP_IPV4_TYPE:  33%|███▎      | 13/39 [00:01<00:03,  6.52it/s]Generating for node: DNS_QUERY_TYPE:  33%|███▎      | 13/39 [00:01<00:03,  6.52it/s]Generating for node: DNS_QUERY_TYPE:  36%|███▌      | 14/39 [00:02<00:04,  5.41it/s]Generating for node: OUT_BYTES:  36%|███▌      | 14/39 [00:02<00:04,  5.41it/s]     Generating for node: OUT_BYTES:  38%|███▊      | 15/39 [00:02<00:06,  3.86it/s]Generating for node: NUM_PKTS_256_TO_512_BYTES:  38%|███▊      | 15/39 [00:02<00:06,  3.86it/s]Generating for node: NUM_PKTS_256_TO_512_BYTES:  41%|████      | 16/39 [00:03<00:11,  2.03it/s]Generating for node: RETRANSMITTED_IN_BYTES:  41%|████      | 16/39 [00:03<00:11,  2.03it/s]   Generating for node: RETRANSMITTED_IN_BYTES:  44%|████▎     | 17/39 [00:04<00:11,  1.96it/s]Generating for node: RETRANSMITTED_OUT_BYTES:  44%|████▎     | 17/39 [00:04<00:11,  1.96it/s]Generating for node: RETRANSMITTED_OUT_BYTES:  46%|████▌     | 18/39 [00:04<00:09,  2.14it/s]Generating for node: ICMP_TYPE:  46%|████▌     | 18/39 [00:04<00:09,  2.14it/s]              Generating for node: ICMP_TYPE:  49%|████▊     | 19/39 [00:05<00:09,  2.03it/s]Generating for node: MIN_IP_PKT_LEN:  49%|████▊     | 19/39 [00:05<00:09,  2.03it/s]Generating for node: MIN_IP_PKT_LEN:  51%|█████▏    | 20/39 [00:05<00:08,  2.22it/s]Generating for node: DST_TO_SRC_SECOND_BYTES:  51%|█████▏    | 20/39 [00:05<00:08,  2.22it/s]Generating for node: DST_TO_SRC_SECOND_BYTES:  54%|█████▍    | 21/39 [00:06<00:07,  2.38it/s]Generating for node: TCP_WIN_MAX_OUT:  54%|█████▍    | 21/39 [00:06<00:07,  2.38it/s]        Generating for node: TCP_WIN_MAX_OUT:  56%|█████▋    | 22/39 [00:07<00:11,  1.48it/s]Generating for node: TCP_WIN_MAX_IN:  56%|█████▋    | 22/39 [00:07<00:11,  1.48it/s] Generating for node: TCP_WIN_MAX_IN:  59%|█████▉    | 23/39 [00:08<00:12,  1.28it/s]Generating for node: RETRANSMITTED_OUT_PKTS:  59%|█████▉    | 23/39 [00:08<00:12,  1.28it/s]Generating for node: RETRANSMITTED_OUT_PKTS:  62%|██████▏   | 24/39 [00:08<00:09,  1.54it/s]Generating for node: IN_BYTES:  62%|██████▏   | 24/39 [00:08<00:09,  1.54it/s]              Generating for node: IN_BYTES:  64%|██████▍   | 25/39 [00:10<00:11,  1.18it/s]Generating for node: SERVER_TCP_FLAGS:  64%|██████▍   | 25/39 [00:10<00:11,  1.18it/s]Generating for node: SERVER_TCP_FLAGS:  67%|██████▋   | 26/39 [00:11<00:12,  1.02it/s]Generating for node: IN_PKTS:  67%|██████▋   | 26/39 [00:11<00:12,  1.02it/s]         Generating for node: IN_PKTS:  69%|██████▉   | 27/39 [00:12<00:12,  1.07s/it]Generating for node: SRC_TO_DST_AVG_THROUGHPUT:  69%|██████▉   | 27/39 [00:12<00:12,  1.07s/it]Generating for node: SRC_TO_DST_AVG_THROUGHPUT:  72%|███████▏  | 28/39 [00:13<00:12,  1.12s/it]Generating for node: TCP_FLAGS:  72%|███████▏  | 28/39 [00:13<00:12,  1.12s/it]                Generating for node: TCP_FLAGS:  74%|███████▍  | 29/39 [00:14<00:10,  1.02s/it]Generating for node: SRC_TO_DST_SECOND_BYTES:  74%|███████▍  | 29/39 [00:14<00:10,  1.02s/it]Generating for node: SRC_TO_DST_SECOND_BYTES:  77%|███████▋  | 30/39 [00:15<00:08,  1.04it/s]Generating for node: CLIENT_TCP_FLAGS:  77%|███████▋  | 30/39 [00:15<00:08,  1.04it/s]       Generating for node: CLIENT_TCP_FLAGS:  79%|███████▉  | 31/39 [00:16<00:08,  1.07s/it]Generating for node: L7_PROTO:  79%|███████▉  | 31/39 [00:16<00:08,  1.07s/it]        Generating for node: L7_PROTO:  82%|████████▏ | 32/39 [00:18<00:07,  1.14s/it]Generating for node: NUM_PKTS_128_TO_256_BYTES:  82%|████████▏ | 32/39 [00:18<00:07,  1.14s/it]Generating for node: NUM_PKTS_128_TO_256_BYTES:  85%|████████▍ | 33/39 [00:19<00:07,  1.20s/it]Generating for node: NUM_PKTS_UP_TO_128_BYTES:  85%|████████▍ | 33/39 [00:19<00:07,  1.20s/it] Generating for node: NUM_PKTS_UP_TO_128_BYTES:  87%|████████▋ | 34/39 [00:20<00:06,  1.24s/it]Generating for node: DST_TO_SRC_AVG_THROUGHPUT:  87%|████████▋ | 34/39 [00:20<00:06,  1.24s/it]Generating for node: DST_TO_SRC_AVG_THROUGHPUT:  90%|████████▉ | 35/39 [00:22<00:05,  1.27s/it]Generating for node: OUT_PKTS:  90%|████████▉ | 35/39 [00:22<00:05,  1.27s/it]                 Generating for node: OUT_PKTS:  92%|█████████▏| 36/39 [00:23<00:03,  1.31s/it]Generating for node: LONGEST_FLOW_PKT:  92%|█████████▏| 36/39 [00:23<00:03,  1.31s/it]Generating for node: LONGEST_FLOW_PKT:  95%|█████████▍| 37/39 [00:25<00:02,  1.36s/it]Generating for node: MAX_IP_PKT_LEN:  95%|█████████▍| 37/39 [00:25<00:02,  1.36s/it]  Generating for node: MAX_IP_PKT_LEN:  97%|█████████▋| 38/39 [00:26<00:01,  1.35s/it]Generating for node: Label:  97%|█████████▋| 38/39 [00:26<00:01,  1.35s/it]         Generating for node: Label: 100%|██████████| 39/39 [00:29<00:00,  1.98s/it]Generating for node: Label: 100%|██████████| 39/39 [00:29<00:00,  1.31it/s]
+[sample] done in 30.0s (0.5 min)
+[sample] synthetic shape: (500000, 39)
+[sample] columns: ['CLIENT_TCP_FLAGS', 'L7_PROTO', 'MIN_TTL', 'NUM_PKTS_512_TO_1024_BYTES', 'TCP_FLAGS', 'ICMP_TYPE', 'DURATION_OUT', 'TCP_WIN_MAX_IN', 'RETRANSMITTED_OUT_BYTES', 'MAX_TTL', 'PROTOCOL', 'NUM_PKTS_128_TO_256_BYTES', 'RETRANSMITTED_IN_PKTS', 'NUM_PKTS_1024_TO_1514_BYTES', 'DURATION_IN', 'DST_TO_SRC_AVG_THROUGHPUT', 'OUT_PKTS', 'DST_TO_SRC_SECOND_BYTES', 'RETRANSMITTED_OUT_PKTS', 'SERVER_TCP_FLAGS', 'ICMP_IPV4_TYPE', 'IN_PKTS', 'NUM_PKTS_256_TO_512_BYTES', 'FLOW_DURATION_MILLISECONDS', 'SRC_TO_DST_AVG_THROUGHPUT', 'DNS_TTL_ANSWER', 'NUM_PKTS_UP_TO_128_BYTES', 'LONGEST_FLOW_PKT', 'MAX_IP_PKT_LEN', 'SRC_TO_DST_SECOND_BYTES', 'IN_BYTES', 'MIN_IP_PKT_LEN', 'RETRANSMITTED_IN_BYTES', 'TCP_WIN_MAX_OUT', 'OUT_BYTES', 'DNS_QUERY_ID', 'DNS_QUERY_TYPE', 'Label', 'SHORTEST_FLOW_PKT']
+[written] /home/pg708/ml/results/phase4/ablations/55_labelp10/synthetic_data/nf-cse-cic-ids2018-v2_synthetic.parquet (5.1 MB)
+[check] loading real data for distribution comparison
+[check] real Label distribution: {0: np.float64(0.8805), 1: np.float64(0.1195)}
+[check] synthetic Label distribution: {0: np.float64(0.6717), 1: np.float64(0.3283)}
+
+[check] top-5 features by L1 marginal distance (real vs syn):
+  MAX_IP_PKT_LEN: L1 = 0.5537
+  LONGEST_FLOW_PKT: L1 = 0.4865
+  L7_PROTO: L1 = 0.3305
+  SERVER_TCP_FLAGS: L1 = 0.3026
+  NUM_PKTS_UP_TO_128_BYTES: L1 = 0.2984
+[check] mean L1 marginal distance across features: 0.0998
+[written] /home/pg708/ml/results/phase4/ablations/55_labelp10/synthetic_data/nf-cse-cic-ids2018-v2_sample_log.md
+[done] phase 4 step 2 complete for nf-cse-cic-ids2018-v2
+[plan] 40 within-fidelity trainings (label=labelp10)
+[Parallel(n_jobs=8)]: Using backend LokyBackend with 8 concurrent workers.
+[Parallel(n_jobs=8)]: Done   2 tasks      | elapsed:   16.8s
+[Parallel(n_jobs=8)]: Done   9 tasks      | elapsed:   26.0s
+[Parallel(n_jobs=8)]: Done  16 tasks      | elapsed:   31.0s
+[Parallel(n_jobs=8)]: Done  25 tasks      | elapsed:  1.1min
+[Parallel(n_jobs=8)]: Done  30 out of  40 | elapsed:  1.3min remaining:   25.3s
+[Parallel(n_jobs=8)]: Done  35 out of  40 | elapsed:  1.5min remaining:   12.5s
+[Parallel(n_jobs=8)]: Done  40 out of  40 | elapsed:  1.5min finished
+[done] 40 trainings in 91.4s
+[compare] loading cap=5 production within-fidelity baselines
+[written] /home/pg708/ml/results/phase4/ablations/55_labelp10/within_fidelity_results.json
+[written] /home/pg708/ml/results/phase4/ablations/55_labelp10/within_fidelity_log.md
+[done] ablation training

@@ -1,0 +1,3726 @@
+{
+  "dataset": "nf-cse-cic-ids2018-v2",
+  "n_nodes": 39,
+  "n_feature_edges": 95,
+  "n_label_edges": 10,
+  "n_total_edges": 105,
+  "hc_threshold": 0.8,
+  "max_parents": 5,
+  "label_parents_count": 10,
+  "label_parents": [
+    "FLOW_DURATION_MILLISECONDS",
+    "DURATION_IN",
+    "DURATION_OUT",
+    "SERVER_TCP_FLAGS",
+    "L7_PROTO",
+    "LONGEST_FLOW_PKT",
+    "MAX_IP_PKT_LEN",
+    "TCP_WIN_MAX_IN",
+    "NUM_PKTS_UP_TO_128_BYTES",
+    "OUT_PKTS"
+  ],
+  "B_bootstrap_fits_used": 48,
+  "consensus_skeleton_size": 255,
+  "isolated_nodes": [
+    "SHORTEST_FLOW_PKT"
+  ],
+  "cycles_broken": [],
+  "capping_log": {
+    "max_parents": 5,
+    "nodes_with_capped_parents": [
+      {
+        "child": "L7_PROTO",
+        "in_degree_before": 27,
+        "in_degree_after": 5,
+        "freq_kept": [
+          {
+            "parent": "CLIENT_TCP_FLAGS",
+            "freq": 1.0
+          },
+          {
+            "parent": "MIN_TTL",
+            "freq": 1.0
+          },
+          {
+            "parent": "NUM_PKTS_512_TO_1024_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "TCP_FLAGS",
+            "freq": 1.0
+          },
+          {
+            "parent": "ICMP_TYPE",
+            "freq": 1.0
+          }
+        ],
+        "freq_dropped": [
+          {
+            "parent": "SERVER_TCP_FLAGS",
+            "freq": 1.0
+          },
+          {
+            "parent": "RETRANSMITTED_IN_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "DST_TO_SRC_SECOND_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "RETRANSMITTED_IN_PKTS",
+            "freq": 1.0
+          },
+          {
+            "parent": "TCP_WIN_MAX_OUT",
+            "freq": 1.0
+          },
+          {
+            "parent": "NUM_PKTS_256_TO_512_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "MAX_TTL",
+            "freq": 1.0
+          },
+          {
+            "parent": "DURATION_IN",
+            "freq": 1.0
+          },
+          {
+            "parent": "RETRANSMITTED_OUT_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "RETRANSMITTED_OUT_PKTS",
+            "freq": 1.0
+          },
+          {
+            "parent": "ICMP_IPV4_TYPE",
+            "freq": 1.0
+          },
+          {
+            "parent": "DURATION_OUT",
+            "freq": 1.0
+          },
+          {
+            "parent": "NUM_PKTS_1024_TO_1514_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "IN_PKTS",
+            "freq": 1.0
+          },
+          {
+            "parent": "NUM_PKTS_128_TO_256_BYTES",
+            "freq": 0.9791666666666666
+          },
+          {
+            "parent": "FLOW_DURATION_MILLISECONDS",
+            "freq": 0.9791666666666666
+          },
+          {
+            "parent": "NUM_PKTS_UP_TO_128_BYTES",
+            "freq": 0.9583333333333334
+          },
+          {
+            "parent": "OUT_BYTES",
+            "freq": 0.9583333333333334
+          },
+          {
+            "parent": "DST_TO_SRC_AVG_THROUGHPUT",
+            "freq": 0.9375
+          },
+          {
+            "parent": "TCP_WIN_MAX_IN",
+            "freq": 0.8541666666666666
+          },
+          {
+            "parent": "PROTOCOL",
+            "freq": 0.8333333333333334
+          },
+          {
+            "parent": "MIN_IP_PKT_LEN",
+            "freq": 0.8125
+          }
+        ]
+      },
+      {
+        "child": "NUM_PKTS_128_TO_256_BYTES",
+        "in_degree_before": 16,
+        "in_degree_after": 5,
+        "freq_kept": [
+          {
+            "parent": "DURATION_OUT",
+            "freq": 1.0
+          },
+          {
+            "parent": "RETRANSMITTED_IN_PKTS",
+            "freq": 1.0
+          },
+          {
+            "parent": "NUM_PKTS_1024_TO_1514_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "DURATION_IN",
+            "freq": 1.0
+          },
+          {
+            "parent": "CLIENT_TCP_FLAGS",
+            "freq": 1.0
+          }
+        ],
+        "freq_dropped": [
+          {
+            "parent": "RETRANSMITTED_OUT_PKTS",
+            "freq": 1.0
+          },
+          {
+            "parent": "MIN_TTL",
+            "freq": 1.0
+          },
+          {
+            "parent": "MAX_TTL",
+            "freq": 0.9791666666666666
+          },
+          {
+            "parent": "TCP_FLAGS",
+            "freq": 0.9791666666666666
+          },
+          {
+            "parent": "RETRANSMITTED_IN_BYTES",
+            "freq": 0.9791666666666666
+          },
+          {
+            "parent": "DST_TO_SRC_AVG_THROUGHPUT",
+            "freq": 0.9791666666666666
+          },
+          {
+            "parent": "DST_TO_SRC_SECOND_BYTES",
+            "freq": 0.9791666666666666
+          },
+          {
+            "parent": "RETRANSMITTED_OUT_BYTES",
+            "freq": 0.9791666666666666
+          },
+          {
+            "parent": "FLOW_DURATION_MILLISECONDS",
+            "freq": 0.9583333333333334
+          },
+          {
+            "parent": "OUT_BYTES",
+            "freq": 0.9583333333333334
+          },
+          {
+            "parent": "NUM_PKTS_512_TO_1024_BYTES",
+            "freq": 0.9583333333333334
+          }
+        ]
+      },
+      {
+        "child": "OUT_PKTS",
+        "in_degree_before": 17,
+        "in_degree_after": 5,
+        "freq_kept": [
+          {
+            "parent": "DST_TO_SRC_AVG_THROUGHPUT",
+            "freq": 1.0
+          },
+          {
+            "parent": "L7_PROTO",
+            "freq": 1.0
+          },
+          {
+            "parent": "RETRANSMITTED_IN_PKTS",
+            "freq": 1.0
+          },
+          {
+            "parent": "MAX_TTL",
+            "freq": 1.0
+          },
+          {
+            "parent": "DST_TO_SRC_SECOND_BYTES",
+            "freq": 0.9583333333333334
+          }
+        ],
+        "freq_dropped": [
+          {
+            "parent": "DURATION_OUT",
+            "freq": 0.9583333333333334
+          },
+          {
+            "parent": "ICMP_TYPE",
+            "freq": 0.9375
+          },
+          {
+            "parent": "ICMP_IPV4_TYPE",
+            "freq": 0.9375
+          },
+          {
+            "parent": "NUM_PKTS_512_TO_1024_BYTES",
+            "freq": 0.9375
+          },
+          {
+            "parent": "NUM_PKTS_UP_TO_128_BYTES",
+            "freq": 0.8958333333333334
+          },
+          {
+            "parent": "NUM_PKTS_1024_TO_1514_BYTES",
+            "freq": 0.875
+          },
+          {
+            "parent": "FLOW_DURATION_MILLISECONDS",
+            "freq": 0.875
+          },
+          {
+            "parent": "PROTOCOL",
+            "freq": 0.8333333333333334
+          },
+          {
+            "parent": "RETRANSMITTED_IN_BYTES",
+            "freq": 0.8333333333333334
+          },
+          {
+            "parent": "DURATION_IN",
+            "freq": 0.8333333333333334
+          },
+          {
+            "parent": "OUT_BYTES",
+            "freq": 0.8125
+          },
+          {
+            "parent": "RETRANSMITTED_OUT_PKTS",
+            "freq": 0.8125
+          }
+        ]
+      },
+      {
+        "child": "SERVER_TCP_FLAGS",
+        "in_degree_before": 7,
+        "in_degree_after": 5,
+        "freq_kept": [
+          {
+            "parent": "RETRANSMITTED_OUT_PKTS",
+            "freq": 1.0
+          },
+          {
+            "parent": "MIN_TTL",
+            "freq": 1.0
+          },
+          {
+            "parent": "NUM_PKTS_1024_TO_1514_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "NUM_PKTS_512_TO_1024_BYTES",
+            "freq": 0.9791666666666666
+          },
+          {
+            "parent": "DURATION_OUT",
+            "freq": 0.9166666666666666
+          }
+        ],
+        "freq_dropped": [
+          {
+            "parent": "RETRANSMITTED_IN_BYTES",
+            "freq": 0.875
+          },
+          {
+            "parent": "RETRANSMITTED_IN_PKTS",
+            "freq": 0.8541666666666666
+          }
+        ]
+      },
+      {
+        "child": "IN_PKTS",
+        "in_degree_before": 16,
+        "in_degree_after": 5,
+        "freq_kept": [
+          {
+            "parent": "NUM_PKTS_512_TO_1024_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "RETRANSMITTED_OUT_PKTS",
+            "freq": 1.0
+          },
+          {
+            "parent": "MIN_TTL",
+            "freq": 1.0
+          },
+          {
+            "parent": "ICMP_IPV4_TYPE",
+            "freq": 1.0
+          },
+          {
+            "parent": "ICMP_TYPE",
+            "freq": 1.0
+          }
+        ],
+        "freq_dropped": [
+          {
+            "parent": "NUM_PKTS_1024_TO_1514_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "DURATION_OUT",
+            "freq": 0.9791666666666666
+          },
+          {
+            "parent": "RETRANSMITTED_IN_PKTS",
+            "freq": 0.9583333333333334
+          },
+          {
+            "parent": "RETRANSMITTED_IN_BYTES",
+            "freq": 0.9166666666666666
+          },
+          {
+            "parent": "DURATION_IN",
+            "freq": 0.8958333333333334
+          },
+          {
+            "parent": "SERVER_TCP_FLAGS",
+            "freq": 0.875
+          },
+          {
+            "parent": "RETRANSMITTED_OUT_BYTES",
+            "freq": 0.875
+          },
+          {
+            "parent": "FLOW_DURATION_MILLISECONDS",
+            "freq": 0.875
+          },
+          {
+            "parent": "CLIENT_TCP_FLAGS",
+            "freq": 0.8333333333333334
+          },
+          {
+            "parent": "TCP_FLAGS",
+            "freq": 0.8333333333333334
+          },
+          {
+            "parent": "MAX_TTL",
+            "freq": 0.8333333333333334
+          }
+        ]
+      },
+      {
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "in_degree_before": 36,
+        "in_degree_after": 5,
+        "freq_kept": [
+          {
+            "parent": "RETRANSMITTED_OUT_PKTS",
+            "freq": 1.0
+          },
+          {
+            "parent": "ICMP_TYPE",
+            "freq": 1.0
+          },
+          {
+            "parent": "MIN_TTL",
+            "freq": 1.0
+          },
+          {
+            "parent": "DNS_TTL_ANSWER",
+            "freq": 1.0
+          },
+          {
+            "parent": "DST_TO_SRC_SECOND_BYTES",
+            "freq": 1.0
+          }
+        ],
+        "freq_dropped": [
+          {
+            "parent": "IN_PKTS",
+            "freq": 1.0
+          },
+          {
+            "parent": "L7_PROTO",
+            "freq": 1.0
+          },
+          {
+            "parent": "DNS_QUERY_TYPE",
+            "freq": 1.0
+          },
+          {
+            "parent": "DURATION_IN",
+            "freq": 1.0
+          },
+          {
+            "parent": "DURATION_OUT",
+            "freq": 1.0
+          },
+          {
+            "parent": "MAX_TTL",
+            "freq": 1.0
+          },
+          {
+            "parent": "ICMP_IPV4_TYPE",
+            "freq": 1.0
+          },
+          {
+            "parent": "TCP_WIN_MAX_OUT",
+            "freq": 1.0
+          },
+          {
+            "parent": "RETRANSMITTED_IN_PKTS",
+            "freq": 1.0
+          },
+          {
+            "parent": "NUM_PKTS_512_TO_1024_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "OUT_PKTS",
+            "freq": 1.0
+          },
+          {
+            "parent": "TCP_FLAGS",
+            "freq": 1.0
+          },
+          {
+            "parent": "NUM_PKTS_256_TO_512_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "RETRANSMITTED_OUT_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "OUT_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "NUM_PKTS_1024_TO_1514_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "CLIENT_TCP_FLAGS",
+            "freq": 1.0
+          },
+          {
+            "parent": "RETRANSMITTED_IN_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "MIN_IP_PKT_LEN",
+            "freq": 1.0
+          },
+          {
+            "parent": "SERVER_TCP_FLAGS",
+            "freq": 1.0
+          },
+          {
+            "parent": "NUM_PKTS_128_TO_256_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "DST_TO_SRC_AVG_THROUGHPUT",
+            "freq": 0.9791666666666666
+          },
+          {
+            "parent": "TCP_WIN_MAX_IN",
+            "freq": 0.9791666666666666
+          },
+          {
+            "parent": "MAX_IP_PKT_LEN",
+            "freq": 0.9791666666666666
+          },
+          {
+            "parent": "FLOW_DURATION_MILLISECONDS",
+            "freq": 0.9791666666666666
+          },
+          {
+            "parent": "LONGEST_FLOW_PKT",
+            "freq": 0.9791666666666666
+          },
+          {
+            "parent": "PROTOCOL",
+            "freq": 0.9791666666666666
+          },
+          {
+            "parent": "IN_BYTES",
+            "freq": 0.9791666666666666
+          },
+          {
+            "parent": "SRC_TO_DST_SECOND_BYTES",
+            "freq": 0.9791666666666666
+          },
+          {
+            "parent": "NUM_PKTS_UP_TO_128_BYTES",
+            "freq": 0.9583333333333334
+          },
+          {
+            "parent": "SHORTEST_FLOW_PKT",
+            "freq": 0.9375
+          }
+        ]
+      },
+      {
+        "child": "NUM_PKTS_UP_TO_128_BYTES",
+        "in_degree_before": 20,
+        "in_degree_after": 5,
+        "freq_kept": [
+          {
+            "parent": "RETRANSMITTED_IN_PKTS",
+            "freq": 1.0
+          },
+          {
+            "parent": "ICMP_TYPE",
+            "freq": 1.0
+          },
+          {
+            "parent": "SERVER_TCP_FLAGS",
+            "freq": 1.0
+          },
+          {
+            "parent": "MIN_TTL",
+            "freq": 1.0
+          },
+          {
+            "parent": "CLIENT_TCP_FLAGS",
+            "freq": 1.0
+          }
+        ],
+        "freq_dropped": [
+          {
+            "parent": "TCP_FLAGS",
+            "freq": 1.0
+          },
+          {
+            "parent": "RETRANSMITTED_OUT_PKTS",
+            "freq": 1.0
+          },
+          {
+            "parent": "IN_PKTS",
+            "freq": 1.0
+          },
+          {
+            "parent": "RETRANSMITTED_OUT_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "NUM_PKTS_1024_TO_1514_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "DURATION_IN",
+            "freq": 1.0
+          },
+          {
+            "parent": "NUM_PKTS_512_TO_1024_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "DURATION_OUT",
+            "freq": 1.0
+          },
+          {
+            "parent": "MAX_TTL",
+            "freq": 1.0
+          },
+          {
+            "parent": "TCP_WIN_MAX_OUT",
+            "freq": 1.0
+          },
+          {
+            "parent": "ICMP_IPV4_TYPE",
+            "freq": 1.0
+          },
+          {
+            "parent": "RETRANSMITTED_IN_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "FLOW_DURATION_MILLISECONDS",
+            "freq": 0.9583333333333334
+          },
+          {
+            "parent": "TCP_WIN_MAX_IN",
+            "freq": 0.8541666666666666
+          },
+          {
+            "parent": "PROTOCOL",
+            "freq": 0.8333333333333334
+          }
+        ]
+      },
+      {
+        "child": "LONGEST_FLOW_PKT",
+        "in_degree_before": 18,
+        "in_degree_after": 5,
+        "freq_kept": [
+          {
+            "parent": "NUM_PKTS_256_TO_512_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "OUT_PKTS",
+            "freq": 1.0
+          },
+          {
+            "parent": "NUM_PKTS_1024_TO_1514_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "DURATION_IN",
+            "freq": 1.0
+          },
+          {
+            "parent": "ICMP_IPV4_TYPE",
+            "freq": 1.0
+          }
+        ],
+        "freq_dropped": [
+          {
+            "parent": "DURATION_OUT",
+            "freq": 1.0
+          },
+          {
+            "parent": "MIN_TTL",
+            "freq": 1.0
+          },
+          {
+            "parent": "ICMP_TYPE",
+            "freq": 1.0
+          },
+          {
+            "parent": "NUM_PKTS_512_TO_1024_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "L7_PROTO",
+            "freq": 0.9791666666666666
+          },
+          {
+            "parent": "RETRANSMITTED_OUT_PKTS",
+            "freq": 0.9791666666666666
+          },
+          {
+            "parent": "FLOW_DURATION_MILLISECONDS",
+            "freq": 0.9583333333333334
+          },
+          {
+            "parent": "NUM_PKTS_128_TO_256_BYTES",
+            "freq": 0.9583333333333334
+          },
+          {
+            "parent": "DST_TO_SRC_AVG_THROUGHPUT",
+            "freq": 0.9583333333333334
+          },
+          {
+            "parent": "RETRANSMITTED_IN_BYTES",
+            "freq": 0.9166666666666666
+          },
+          {
+            "parent": "NUM_PKTS_UP_TO_128_BYTES",
+            "freq": 0.9166666666666666
+          },
+          {
+            "parent": "RETRANSMITTED_IN_PKTS",
+            "freq": 0.8541666666666666
+          },
+          {
+            "parent": "PROTOCOL",
+            "freq": 0.8333333333333334
+          }
+        ]
+      },
+      {
+        "child": "MAX_IP_PKT_LEN",
+        "in_degree_before": 20,
+        "in_degree_after": 5,
+        "freq_kept": [
+          {
+            "parent": "NUM_PKTS_1024_TO_1514_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "DURATION_IN",
+            "freq": 1.0
+          },
+          {
+            "parent": "NUM_PKTS_256_TO_512_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "NUM_PKTS_512_TO_1024_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "LONGEST_FLOW_PKT",
+            "freq": 1.0
+          }
+        ],
+        "freq_dropped": [
+          {
+            "parent": "ICMP_TYPE",
+            "freq": 1.0
+          },
+          {
+            "parent": "OUT_PKTS",
+            "freq": 1.0
+          },
+          {
+            "parent": "DURATION_OUT",
+            "freq": 1.0
+          },
+          {
+            "parent": "ICMP_IPV4_TYPE",
+            "freq": 1.0
+          },
+          {
+            "parent": "MIN_TTL",
+            "freq": 1.0
+          },
+          {
+            "parent": "RETRANSMITTED_OUT_PKTS",
+            "freq": 0.9791666666666666
+          },
+          {
+            "parent": "L7_PROTO",
+            "freq": 0.9791666666666666
+          },
+          {
+            "parent": "FLOW_DURATION_MILLISECONDS",
+            "freq": 0.9583333333333334
+          },
+          {
+            "parent": "DST_TO_SRC_AVG_THROUGHPUT",
+            "freq": 0.9375
+          },
+          {
+            "parent": "RETRANSMITTED_IN_BYTES",
+            "freq": 0.9166666666666666
+          },
+          {
+            "parent": "NUM_PKTS_UP_TO_128_BYTES",
+            "freq": 0.9166666666666666
+          },
+          {
+            "parent": "RETRANSMITTED_IN_PKTS",
+            "freq": 0.8541666666666666
+          },
+          {
+            "parent": "PROTOCOL",
+            "freq": 0.8333333333333334
+          },
+          {
+            "parent": "IN_PKTS",
+            "freq": 0.8125
+          },
+          {
+            "parent": "DST_TO_SRC_SECOND_BYTES",
+            "freq": 0.8125
+          }
+        ]
+      },
+      {
+        "child": "TCP_WIN_MAX_OUT",
+        "in_degree_before": 15,
+        "in_degree_after": 5,
+        "freq_kept": [
+          {
+            "parent": "RETRANSMITTED_IN_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "RETRANSMITTED_IN_PKTS",
+            "freq": 1.0
+          },
+          {
+            "parent": "NUM_PKTS_1024_TO_1514_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "DURATION_OUT",
+            "freq": 1.0
+          },
+          {
+            "parent": "MAX_TTL",
+            "freq": 1.0
+          }
+        ],
+        "freq_dropped": [
+          {
+            "parent": "NUM_PKTS_512_TO_1024_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "CLIENT_TCP_FLAGS",
+            "freq": 1.0
+          },
+          {
+            "parent": "RETRANSMITTED_OUT_PKTS",
+            "freq": 1.0
+          },
+          {
+            "parent": "TCP_FLAGS",
+            "freq": 1.0
+          },
+          {
+            "parent": "MIN_TTL",
+            "freq": 1.0
+          },
+          {
+            "parent": "RETRANSMITTED_OUT_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "DURATION_IN",
+            "freq": 0.9791666666666666
+          },
+          {
+            "parent": "FLOW_DURATION_MILLISECONDS",
+            "freq": 0.9583333333333334
+          },
+          {
+            "parent": "SERVER_TCP_FLAGS",
+            "freq": 0.9583333333333334
+          },
+          {
+            "parent": "IN_PKTS",
+            "freq": 0.9375
+          }
+        ]
+      },
+      {
+        "child": "DST_TO_SRC_AVG_THROUGHPUT",
+        "in_degree_before": 16,
+        "in_degree_after": 5,
+        "freq_kept": [
+          {
+            "parent": "DST_TO_SRC_SECOND_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "RETRANSMITTED_OUT_PKTS",
+            "freq": 1.0
+          },
+          {
+            "parent": "CLIENT_TCP_FLAGS",
+            "freq": 1.0
+          },
+          {
+            "parent": "MIN_TTL",
+            "freq": 1.0
+          },
+          {
+            "parent": "MIN_IP_PKT_LEN",
+            "freq": 1.0
+          }
+        ],
+        "freq_dropped": [
+          {
+            "parent": "RETRANSMITTED_IN_PKTS",
+            "freq": 1.0
+          },
+          {
+            "parent": "NUM_PKTS_1024_TO_1514_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "RETRANSMITTED_OUT_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "RETRANSMITTED_IN_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "TCP_FLAGS",
+            "freq": 1.0
+          },
+          {
+            "parent": "MAX_TTL",
+            "freq": 1.0
+          },
+          {
+            "parent": "DURATION_OUT",
+            "freq": 1.0
+          },
+          {
+            "parent": "DURATION_IN",
+            "freq": 1.0
+          },
+          {
+            "parent": "OUT_BYTES",
+            "freq": 0.9791666666666666
+          },
+          {
+            "parent": "FLOW_DURATION_MILLISECONDS",
+            "freq": 0.9791666666666666
+          },
+          {
+            "parent": "NUM_PKTS_512_TO_1024_BYTES",
+            "freq": 0.9583333333333334
+          }
+        ]
+      },
+      {
+        "child": "IN_BYTES",
+        "in_degree_before": 8,
+        "in_degree_after": 5,
+        "freq_kept": [
+          {
+            "parent": "MIN_IP_PKT_LEN",
+            "freq": 1.0
+          },
+          {
+            "parent": "DST_TO_SRC_SECOND_BYTES",
+            "freq": 0.9583333333333334
+          },
+          {
+            "parent": "FLOW_DURATION_MILLISECONDS",
+            "freq": 0.9583333333333334
+          },
+          {
+            "parent": "DURATION_OUT",
+            "freq": 0.9166666666666666
+          },
+          {
+            "parent": "OUT_BYTES",
+            "freq": 0.8958333333333334
+          }
+        ],
+        "freq_dropped": [
+          {
+            "parent": "RETRANSMITTED_OUT_BYTES",
+            "freq": 0.8958333333333334
+          },
+          {
+            "parent": "MAX_TTL",
+            "freq": 0.8541666666666666
+          },
+          {
+            "parent": "PROTOCOL",
+            "freq": 0.8333333333333334
+          }
+        ]
+      },
+      {
+        "child": "CLIENT_TCP_FLAGS",
+        "in_degree_before": 9,
+        "in_degree_after": 5,
+        "freq_kept": [
+          {
+            "parent": "RETRANSMITTED_IN_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "RETRANSMITTED_OUT_PKTS",
+            "freq": 1.0
+          },
+          {
+            "parent": "TCP_FLAGS",
+            "freq": 1.0
+          },
+          {
+            "parent": "RETRANSMITTED_OUT_BYTES",
+            "freq": 1.0
+          },
+          {
+            "parent": "MIN_TTL",
+            "freq": 1.0
+          }
+        ],
+        "freq_dropped": [
+          {
+            "parent": "RETRANSMITTED_IN_PKTS",
+            "freq": 1.0
+          },
+          {
+            "parent": "NUM_PKTS_1024_TO_1514_BYTES",
+            "freq": 0.9791666666666666
+          },
+          {
+            "parent": "NUM_PKTS_512_TO_1024_BYTES",
+            "freq": 0.9583333333333334
+          },
+          {
+            "parent": "DURATION_OUT",
+            "freq": 0.8958333333333334
+          }
+        ]
+      }
+    ],
+    "edges_dropped": [
+      {
+        "parent": "SERVER_TCP_FLAGS",
+        "child": "L7_PROTO",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "RETRANSMITTED_IN_BYTES",
+        "child": "L7_PROTO",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "DST_TO_SRC_SECOND_BYTES",
+        "child": "L7_PROTO",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "RETRANSMITTED_IN_PKTS",
+        "child": "L7_PROTO",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "TCP_WIN_MAX_OUT",
+        "child": "L7_PROTO",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "NUM_PKTS_256_TO_512_BYTES",
+        "child": "L7_PROTO",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "MAX_TTL",
+        "child": "L7_PROTO",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "DURATION_IN",
+        "child": "L7_PROTO",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "RETRANSMITTED_OUT_BYTES",
+        "child": "L7_PROTO",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "RETRANSMITTED_OUT_PKTS",
+        "child": "L7_PROTO",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "ICMP_IPV4_TYPE",
+        "child": "L7_PROTO",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "DURATION_OUT",
+        "child": "L7_PROTO",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "NUM_PKTS_1024_TO_1514_BYTES",
+        "child": "L7_PROTO",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "IN_PKTS",
+        "child": "L7_PROTO",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "NUM_PKTS_128_TO_256_BYTES",
+        "child": "L7_PROTO",
+        "bootstrap_freq": 0.9791666666666666
+      },
+      {
+        "parent": "FLOW_DURATION_MILLISECONDS",
+        "child": "L7_PROTO",
+        "bootstrap_freq": 0.9791666666666666
+      },
+      {
+        "parent": "NUM_PKTS_UP_TO_128_BYTES",
+        "child": "L7_PROTO",
+        "bootstrap_freq": 0.9583333333333334
+      },
+      {
+        "parent": "OUT_BYTES",
+        "child": "L7_PROTO",
+        "bootstrap_freq": 0.9583333333333334
+      },
+      {
+        "parent": "DST_TO_SRC_AVG_THROUGHPUT",
+        "child": "L7_PROTO",
+        "bootstrap_freq": 0.9375
+      },
+      {
+        "parent": "TCP_WIN_MAX_IN",
+        "child": "L7_PROTO",
+        "bootstrap_freq": 0.8541666666666666
+      },
+      {
+        "parent": "PROTOCOL",
+        "child": "L7_PROTO",
+        "bootstrap_freq": 0.8333333333333334
+      },
+      {
+        "parent": "MIN_IP_PKT_LEN",
+        "child": "L7_PROTO",
+        "bootstrap_freq": 0.8125
+      },
+      {
+        "parent": "RETRANSMITTED_OUT_PKTS",
+        "child": "NUM_PKTS_128_TO_256_BYTES",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "MIN_TTL",
+        "child": "NUM_PKTS_128_TO_256_BYTES",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "MAX_TTL",
+        "child": "NUM_PKTS_128_TO_256_BYTES",
+        "bootstrap_freq": 0.9791666666666666
+      },
+      {
+        "parent": "TCP_FLAGS",
+        "child": "NUM_PKTS_128_TO_256_BYTES",
+        "bootstrap_freq": 0.9791666666666666
+      },
+      {
+        "parent": "RETRANSMITTED_IN_BYTES",
+        "child": "NUM_PKTS_128_TO_256_BYTES",
+        "bootstrap_freq": 0.9791666666666666
+      },
+      {
+        "parent": "DST_TO_SRC_AVG_THROUGHPUT",
+        "child": "NUM_PKTS_128_TO_256_BYTES",
+        "bootstrap_freq": 0.9791666666666666
+      },
+      {
+        "parent": "DST_TO_SRC_SECOND_BYTES",
+        "child": "NUM_PKTS_128_TO_256_BYTES",
+        "bootstrap_freq": 0.9791666666666666
+      },
+      {
+        "parent": "RETRANSMITTED_OUT_BYTES",
+        "child": "NUM_PKTS_128_TO_256_BYTES",
+        "bootstrap_freq": 0.9791666666666666
+      },
+      {
+        "parent": "FLOW_DURATION_MILLISECONDS",
+        "child": "NUM_PKTS_128_TO_256_BYTES",
+        "bootstrap_freq": 0.9583333333333334
+      },
+      {
+        "parent": "OUT_BYTES",
+        "child": "NUM_PKTS_128_TO_256_BYTES",
+        "bootstrap_freq": 0.9583333333333334
+      },
+      {
+        "parent": "NUM_PKTS_512_TO_1024_BYTES",
+        "child": "NUM_PKTS_128_TO_256_BYTES",
+        "bootstrap_freq": 0.9583333333333334
+      },
+      {
+        "parent": "DURATION_OUT",
+        "child": "OUT_PKTS",
+        "bootstrap_freq": 0.9583333333333334
+      },
+      {
+        "parent": "ICMP_TYPE",
+        "child": "OUT_PKTS",
+        "bootstrap_freq": 0.9375
+      },
+      {
+        "parent": "ICMP_IPV4_TYPE",
+        "child": "OUT_PKTS",
+        "bootstrap_freq": 0.9375
+      },
+      {
+        "parent": "NUM_PKTS_512_TO_1024_BYTES",
+        "child": "OUT_PKTS",
+        "bootstrap_freq": 0.9375
+      },
+      {
+        "parent": "NUM_PKTS_UP_TO_128_BYTES",
+        "child": "OUT_PKTS",
+        "bootstrap_freq": 0.8958333333333334
+      },
+      {
+        "parent": "NUM_PKTS_1024_TO_1514_BYTES",
+        "child": "OUT_PKTS",
+        "bootstrap_freq": 0.875
+      },
+      {
+        "parent": "FLOW_DURATION_MILLISECONDS",
+        "child": "OUT_PKTS",
+        "bootstrap_freq": 0.875
+      },
+      {
+        "parent": "PROTOCOL",
+        "child": "OUT_PKTS",
+        "bootstrap_freq": 0.8333333333333334
+      },
+      {
+        "parent": "RETRANSMITTED_IN_BYTES",
+        "child": "OUT_PKTS",
+        "bootstrap_freq": 0.8333333333333334
+      },
+      {
+        "parent": "DURATION_IN",
+        "child": "OUT_PKTS",
+        "bootstrap_freq": 0.8333333333333334
+      },
+      {
+        "parent": "OUT_BYTES",
+        "child": "OUT_PKTS",
+        "bootstrap_freq": 0.8125
+      },
+      {
+        "parent": "RETRANSMITTED_OUT_PKTS",
+        "child": "OUT_PKTS",
+        "bootstrap_freq": 0.8125
+      },
+      {
+        "parent": "RETRANSMITTED_IN_BYTES",
+        "child": "SERVER_TCP_FLAGS",
+        "bootstrap_freq": 0.875
+      },
+      {
+        "parent": "RETRANSMITTED_IN_PKTS",
+        "child": "SERVER_TCP_FLAGS",
+        "bootstrap_freq": 0.8541666666666666
+      },
+      {
+        "parent": "NUM_PKTS_1024_TO_1514_BYTES",
+        "child": "IN_PKTS",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "DURATION_OUT",
+        "child": "IN_PKTS",
+        "bootstrap_freq": 0.9791666666666666
+      },
+      {
+        "parent": "RETRANSMITTED_IN_PKTS",
+        "child": "IN_PKTS",
+        "bootstrap_freq": 0.9583333333333334
+      },
+      {
+        "parent": "RETRANSMITTED_IN_BYTES",
+        "child": "IN_PKTS",
+        "bootstrap_freq": 0.9166666666666666
+      },
+      {
+        "parent": "DURATION_IN",
+        "child": "IN_PKTS",
+        "bootstrap_freq": 0.8958333333333334
+      },
+      {
+        "parent": "SERVER_TCP_FLAGS",
+        "child": "IN_PKTS",
+        "bootstrap_freq": 0.875
+      },
+      {
+        "parent": "RETRANSMITTED_OUT_BYTES",
+        "child": "IN_PKTS",
+        "bootstrap_freq": 0.875
+      },
+      {
+        "parent": "FLOW_DURATION_MILLISECONDS",
+        "child": "IN_PKTS",
+        "bootstrap_freq": 0.875
+      },
+      {
+        "parent": "CLIENT_TCP_FLAGS",
+        "child": "IN_PKTS",
+        "bootstrap_freq": 0.8333333333333334
+      },
+      {
+        "parent": "TCP_FLAGS",
+        "child": "IN_PKTS",
+        "bootstrap_freq": 0.8333333333333334
+      },
+      {
+        "parent": "MAX_TTL",
+        "child": "IN_PKTS",
+        "bootstrap_freq": 0.8333333333333334
+      },
+      {
+        "parent": "IN_PKTS",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "L7_PROTO",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "DNS_QUERY_TYPE",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "DURATION_IN",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "DURATION_OUT",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "MAX_TTL",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "ICMP_IPV4_TYPE",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "TCP_WIN_MAX_OUT",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "RETRANSMITTED_IN_PKTS",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "NUM_PKTS_512_TO_1024_BYTES",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "OUT_PKTS",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "TCP_FLAGS",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "NUM_PKTS_256_TO_512_BYTES",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "RETRANSMITTED_OUT_BYTES",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "OUT_BYTES",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "NUM_PKTS_1024_TO_1514_BYTES",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "CLIENT_TCP_FLAGS",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "RETRANSMITTED_IN_BYTES",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "MIN_IP_PKT_LEN",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "SERVER_TCP_FLAGS",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "NUM_PKTS_128_TO_256_BYTES",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "DST_TO_SRC_AVG_THROUGHPUT",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 0.9791666666666666
+      },
+      {
+        "parent": "TCP_WIN_MAX_IN",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 0.9791666666666666
+      },
+      {
+        "parent": "MAX_IP_PKT_LEN",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 0.9791666666666666
+      },
+      {
+        "parent": "FLOW_DURATION_MILLISECONDS",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 0.9791666666666666
+      },
+      {
+        "parent": "LONGEST_FLOW_PKT",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 0.9791666666666666
+      },
+      {
+        "parent": "PROTOCOL",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 0.9791666666666666
+      },
+      {
+        "parent": "IN_BYTES",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 0.9791666666666666
+      },
+      {
+        "parent": "SRC_TO_DST_SECOND_BYTES",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 0.9791666666666666
+      },
+      {
+        "parent": "NUM_PKTS_UP_TO_128_BYTES",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 0.9583333333333334
+      },
+      {
+        "parent": "SHORTEST_FLOW_PKT",
+        "child": "SRC_TO_DST_AVG_THROUGHPUT",
+        "bootstrap_freq": 0.9375
+      },
+      {
+        "parent": "TCP_FLAGS",
+        "child": "NUM_PKTS_UP_TO_128_BYTES",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "RETRANSMITTED_OUT_PKTS",
+        "child": "NUM_PKTS_UP_TO_128_BYTES",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "IN_PKTS",
+        "child": "NUM_PKTS_UP_TO_128_BYTES",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "RETRANSMITTED_OUT_BYTES",
+        "child": "NUM_PKTS_UP_TO_128_BYTES",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "NUM_PKTS_1024_TO_1514_BYTES",
+        "child": "NUM_PKTS_UP_TO_128_BYTES",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "DURATION_IN",
+        "child": "NUM_PKTS_UP_TO_128_BYTES",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "NUM_PKTS_512_TO_1024_BYTES",
+        "child": "NUM_PKTS_UP_TO_128_BYTES",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "DURATION_OUT",
+        "child": "NUM_PKTS_UP_TO_128_BYTES",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "MAX_TTL",
+        "child": "NUM_PKTS_UP_TO_128_BYTES",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "TCP_WIN_MAX_OUT",
+        "child": "NUM_PKTS_UP_TO_128_BYTES",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "ICMP_IPV4_TYPE",
+        "child": "NUM_PKTS_UP_TO_128_BYTES",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "RETRANSMITTED_IN_BYTES",
+        "child": "NUM_PKTS_UP_TO_128_BYTES",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "FLOW_DURATION_MILLISECONDS",
+        "child": "NUM_PKTS_UP_TO_128_BYTES",
+        "bootstrap_freq": 0.9583333333333334
+      },
+      {
+        "parent": "TCP_WIN_MAX_IN",
+        "child": "NUM_PKTS_UP_TO_128_BYTES",
+        "bootstrap_freq": 0.8541666666666666
+      },
+      {
+        "parent": "PROTOCOL",
+        "child": "NUM_PKTS_UP_TO_128_BYTES",
+        "bootstrap_freq": 0.8333333333333334
+      },
+      {
+        "parent": "DURATION_OUT",
+        "child": "LONGEST_FLOW_PKT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "MIN_TTL",
+        "child": "LONGEST_FLOW_PKT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "ICMP_TYPE",
+        "child": "LONGEST_FLOW_PKT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "NUM_PKTS_512_TO_1024_BYTES",
+        "child": "LONGEST_FLOW_PKT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "L7_PROTO",
+        "child": "LONGEST_FLOW_PKT",
+        "bootstrap_freq": 0.9791666666666666
+      },
+      {
+        "parent": "RETRANSMITTED_OUT_PKTS",
+        "child": "LONGEST_FLOW_PKT",
+        "bootstrap_freq": 0.9791666666666666
+      },
+      {
+        "parent": "FLOW_DURATION_MILLISECONDS",
+        "child": "LONGEST_FLOW_PKT",
+        "bootstrap_freq": 0.9583333333333334
+      },
+      {
+        "parent": "NUM_PKTS_128_TO_256_BYTES",
+        "child": "LONGEST_FLOW_PKT",
+        "bootstrap_freq": 0.9583333333333334
+      },
+      {
+        "parent": "DST_TO_SRC_AVG_THROUGHPUT",
+        "child": "LONGEST_FLOW_PKT",
+        "bootstrap_freq": 0.9583333333333334
+      },
+      {
+        "parent": "RETRANSMITTED_IN_BYTES",
+        "child": "LONGEST_FLOW_PKT",
+        "bootstrap_freq": 0.9166666666666666
+      },
+      {
+        "parent": "NUM_PKTS_UP_TO_128_BYTES",
+        "child": "LONGEST_FLOW_PKT",
+        "bootstrap_freq": 0.9166666666666666
+      },
+      {
+        "parent": "RETRANSMITTED_IN_PKTS",
+        "child": "LONGEST_FLOW_PKT",
+        "bootstrap_freq": 0.8541666666666666
+      },
+      {
+        "parent": "PROTOCOL",
+        "child": "LONGEST_FLOW_PKT",
+        "bootstrap_freq": 0.8333333333333334
+      },
+      {
+        "parent": "ICMP_TYPE",
+        "child": "MAX_IP_PKT_LEN",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "OUT_PKTS",
+        "child": "MAX_IP_PKT_LEN",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "DURATION_OUT",
+        "child": "MAX_IP_PKT_LEN",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "ICMP_IPV4_TYPE",
+        "child": "MAX_IP_PKT_LEN",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "MIN_TTL",
+        "child": "MAX_IP_PKT_LEN",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "RETRANSMITTED_OUT_PKTS",
+        "child": "MAX_IP_PKT_LEN",
+        "bootstrap_freq": 0.9791666666666666
+      },
+      {
+        "parent": "L7_PROTO",
+        "child": "MAX_IP_PKT_LEN",
+        "bootstrap_freq": 0.9791666666666666
+      },
+      {
+        "parent": "FLOW_DURATION_MILLISECONDS",
+        "child": "MAX_IP_PKT_LEN",
+        "bootstrap_freq": 0.9583333333333334
+      },
+      {
+        "parent": "DST_TO_SRC_AVG_THROUGHPUT",
+        "child": "MAX_IP_PKT_LEN",
+        "bootstrap_freq": 0.9375
+      },
+      {
+        "parent": "RETRANSMITTED_IN_BYTES",
+        "child": "MAX_IP_PKT_LEN",
+        "bootstrap_freq": 0.9166666666666666
+      },
+      {
+        "parent": "NUM_PKTS_UP_TO_128_BYTES",
+        "child": "MAX_IP_PKT_LEN",
+        "bootstrap_freq": 0.9166666666666666
+      },
+      {
+        "parent": "RETRANSMITTED_IN_PKTS",
+        "child": "MAX_IP_PKT_LEN",
+        "bootstrap_freq": 0.8541666666666666
+      },
+      {
+        "parent": "PROTOCOL",
+        "child": "MAX_IP_PKT_LEN",
+        "bootstrap_freq": 0.8333333333333334
+      },
+      {
+        "parent": "IN_PKTS",
+        "child": "MAX_IP_PKT_LEN",
+        "bootstrap_freq": 0.8125
+      },
+      {
+        "parent": "DST_TO_SRC_SECOND_BYTES",
+        "child": "MAX_IP_PKT_LEN",
+        "bootstrap_freq": 0.8125
+      },
+      {
+        "parent": "NUM_PKTS_512_TO_1024_BYTES",
+        "child": "TCP_WIN_MAX_OUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "CLIENT_TCP_FLAGS",
+        "child": "TCP_WIN_MAX_OUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "RETRANSMITTED_OUT_PKTS",
+        "child": "TCP_WIN_MAX_OUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "TCP_FLAGS",
+        "child": "TCP_WIN_MAX_OUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "MIN_TTL",
+        "child": "TCP_WIN_MAX_OUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "RETRANSMITTED_OUT_BYTES",
+        "child": "TCP_WIN_MAX_OUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "DURATION_IN",
+        "child": "TCP_WIN_MAX_OUT",
+        "bootstrap_freq": 0.9791666666666666
+      },
+      {
+        "parent": "FLOW_DURATION_MILLISECONDS",
+        "child": "TCP_WIN_MAX_OUT",
+        "bootstrap_freq": 0.9583333333333334
+      },
+      {
+        "parent": "SERVER_TCP_FLAGS",
+        "child": "TCP_WIN_MAX_OUT",
+        "bootstrap_freq": 0.9583333333333334
+      },
+      {
+        "parent": "IN_PKTS",
+        "child": "TCP_WIN_MAX_OUT",
+        "bootstrap_freq": 0.9375
+      },
+      {
+        "parent": "RETRANSMITTED_IN_PKTS",
+        "child": "DST_TO_SRC_AVG_THROUGHPUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "NUM_PKTS_1024_TO_1514_BYTES",
+        "child": "DST_TO_SRC_AVG_THROUGHPUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "RETRANSMITTED_OUT_BYTES",
+        "child": "DST_TO_SRC_AVG_THROUGHPUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "RETRANSMITTED_IN_BYTES",
+        "child": "DST_TO_SRC_AVG_THROUGHPUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "TCP_FLAGS",
+        "child": "DST_TO_SRC_AVG_THROUGHPUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "MAX_TTL",
+        "child": "DST_TO_SRC_AVG_THROUGHPUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "DURATION_OUT",
+        "child": "DST_TO_SRC_AVG_THROUGHPUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "DURATION_IN",
+        "child": "DST_TO_SRC_AVG_THROUGHPUT",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "OUT_BYTES",
+        "child": "DST_TO_SRC_AVG_THROUGHPUT",
+        "bootstrap_freq": 0.9791666666666666
+      },
+      {
+        "parent": "FLOW_DURATION_MILLISECONDS",
+        "child": "DST_TO_SRC_AVG_THROUGHPUT",
+        "bootstrap_freq": 0.9791666666666666
+      },
+      {
+        "parent": "NUM_PKTS_512_TO_1024_BYTES",
+        "child": "DST_TO_SRC_AVG_THROUGHPUT",
+        "bootstrap_freq": 0.9583333333333334
+      },
+      {
+        "parent": "RETRANSMITTED_OUT_BYTES",
+        "child": "IN_BYTES",
+        "bootstrap_freq": 0.8958333333333334
+      },
+      {
+        "parent": "MAX_TTL",
+        "child": "IN_BYTES",
+        "bootstrap_freq": 0.8541666666666666
+      },
+      {
+        "parent": "PROTOCOL",
+        "child": "IN_BYTES",
+        "bootstrap_freq": 0.8333333333333334
+      },
+      {
+        "parent": "RETRANSMITTED_IN_PKTS",
+        "child": "CLIENT_TCP_FLAGS",
+        "bootstrap_freq": 1.0
+      },
+      {
+        "parent": "NUM_PKTS_1024_TO_1514_BYTES",
+        "child": "CLIENT_TCP_FLAGS",
+        "bootstrap_freq": 0.9791666666666666
+      },
+      {
+        "parent": "NUM_PKTS_512_TO_1024_BYTES",
+        "child": "CLIENT_TCP_FLAGS",
+        "bootstrap_freq": 0.9583333333333334
+      },
+      {
+        "parent": "DURATION_OUT",
+        "child": "CLIENT_TCP_FLAGS",
+        "bootstrap_freq": 0.8958333333333334
+      }
+    ],
+    "total_dropped": 160,
+    "max_indegree_before_cap": 36,
+    "max_indegree_after_cap": 5,
+    "n_nodes_capped": 13
+  },
+  "label_mi_log": {
+    "method": "sklearn.feature_selection.mutual_info_classif",
+    "random_state": 42,
+    "discrete_features": true,
+    "all_mi_scores": [
+      {
+        "feature": "FLOW_DURATION_MILLISECONDS",
+        "mi": 0.21993409486970664
+      },
+      {
+        "feature": "DURATION_IN",
+        "mi": 0.2082615812309169
+      },
+      {
+        "feature": "DURATION_OUT",
+        "mi": 0.1742099826915122
+      },
+      {
+        "feature": "SERVER_TCP_FLAGS",
+        "mi": 0.15316933941344574
+      },
+      {
+        "feature": "L7_PROTO",
+        "mi": 0.15265705274993352
+      },
+      {
+        "feature": "LONGEST_FLOW_PKT",
+        "mi": 0.10762906082536525
+      },
+      {
+        "feature": "MAX_IP_PKT_LEN",
+        "mi": 0.10762906082536525
+      },
+      {
+        "feature": "TCP_WIN_MAX_IN",
+        "mi": 0.10483334748339847
+      },
+      {
+        "feature": "NUM_PKTS_UP_TO_128_BYTES",
+        "mi": 0.09961749097613165
+      },
+      {
+        "feature": "OUT_PKTS",
+        "mi": 0.09753082597871897
+      },
+      {
+        "feature": "MIN_IP_PKT_LEN",
+        "mi": 0.09034871029687315
+      },
+      {
+        "feature": "OUT_BYTES",
+        "mi": 0.07920810068532491
+      },
+      {
+        "feature": "SRC_TO_DST_AVG_THROUGHPUT",
+        "mi": 0.07847626678385845
+      },
+      {
+        "feature": "DST_TO_SRC_SECOND_BYTES",
+        "mi": 0.07537480274440748
+      },
+      {
+        "feature": "NUM_PKTS_512_TO_1024_BYTES",
+        "mi": 0.0650453757968576
+      },
+      {
+        "feature": "TCP_FLAGS",
+        "mi": 0.062475837253012007
+      },
+      {
+        "feature": "SRC_TO_DST_SECOND_BYTES",
+        "mi": 0.058516691542229674
+      },
+      {
+        "feature": "IN_BYTES",
+        "mi": 0.05791999690616731
+      },
+      {
+        "feature": "SHORTEST_FLOW_PKT",
+        "mi": 0.05695423179607242
+      },
+      {
+        "feature": "DNS_QUERY_TYPE",
+        "mi": 0.052324023162873545
+      },
+      {
+        "feature": "DNS_QUERY_ID",
+        "mi": 0.05230824559342201
+      },
+      {
+        "feature": "NUM_PKTS_256_TO_512_BYTES",
+        "mi": 0.051460799770149016
+      },
+      {
+        "feature": "DNS_TTL_ANSWER",
+        "mi": 0.05076174334831328
+      },
+      {
+        "feature": "PROTOCOL",
+        "mi": 0.0500986815926251
+      },
+      {
+        "feature": "DST_TO_SRC_AVG_THROUGHPUT",
+        "mi": 0.04813240542199938
+      },
+      {
+        "feature": "MIN_TTL",
+        "mi": 0.037935316646363196
+      },
+      {
+        "feature": "MAX_TTL",
+        "mi": 0.03780826290640426
+      },
+      {
+        "feature": "NUM_PKTS_128_TO_256_BYTES",
+        "mi": 0.03179254029888918
+      },
+      {
+        "feature": "CLIENT_TCP_FLAGS",
+        "mi": 0.030539016476122387
+      },
+      {
+        "feature": "TCP_WIN_MAX_OUT",
+        "mi": 0.02478079466897052
+      },
+      {
+        "feature": "NUM_PKTS_1024_TO_1514_BYTES",
+        "mi": 0.02237263411005013
+      },
+      {
+        "feature": "IN_PKTS",
+        "mi": 0.015368895404762347
+      },
+      {
+        "feature": "RETRANSMITTED_IN_BYTES",
+        "mi": 0.005034844163067826
+      },
+      {
+        "feature": "RETRANSMITTED_OUT_BYTES",
+        "mi": 0.004918843552138244
+      },
+      {
+        "feature": "RETRANSMITTED_IN_PKTS",
+        "mi": 0.004270708890013698
+      },
+      {
+        "feature": "ICMP_TYPE",
+        "mi": 0.0010634943305541274
+      },
+      {
+        "feature": "ICMP_IPV4_TYPE",
+        "mi": 0.0010634943305541274
+      },
+      {
+        "feature": "RETRANSMITTED_OUT_PKTS",
+        "mi": 0.0003628885281233597
+      }
+    ],
+    "selected_top_k": [
+      "FLOW_DURATION_MILLISECONDS",
+      "DURATION_IN",
+      "DURATION_OUT",
+      "SERVER_TCP_FLAGS",
+      "L7_PROTO",
+      "LONGEST_FLOW_PKT",
+      "MAX_IP_PKT_LEN",
+      "TCP_WIN_MAX_IN",
+      "NUM_PKTS_UP_TO_128_BYTES",
+      "OUT_PKTS"
+    ]
+  },
+  "directed_edges": [
+    [
+      "CLIENT_TCP_FLAGS",
+      "L7_PROTO"
+    ],
+    [
+      "MIN_TTL",
+      "L7_PROTO"
+    ],
+    [
+      "NUM_PKTS_512_TO_1024_BYTES",
+      "L7_PROTO"
+    ],
+    [
+      "TCP_FLAGS",
+      "L7_PROTO"
+    ],
+    [
+      "ICMP_TYPE",
+      "L7_PROTO"
+    ],
+    [
+      "DURATION_OUT",
+      "TCP_WIN_MAX_IN"
+    ],
+    [
+      "RETRANSMITTED_OUT_BYTES",
+      "TCP_WIN_MAX_IN"
+    ],
+    [
+      "MAX_TTL",
+      "TCP_WIN_MAX_IN"
+    ],
+    [
+      "PROTOCOL",
+      "TCP_WIN_MAX_IN"
+    ],
+    [
+      "DURATION_OUT",
+      "NUM_PKTS_128_TO_256_BYTES"
+    ],
+    [
+      "RETRANSMITTED_IN_PKTS",
+      "NUM_PKTS_128_TO_256_BYTES"
+    ],
+    [
+      "NUM_PKTS_1024_TO_1514_BYTES",
+      "NUM_PKTS_128_TO_256_BYTES"
+    ],
+    [
+      "DURATION_IN",
+      "NUM_PKTS_128_TO_256_BYTES"
+    ],
+    [
+      "CLIENT_TCP_FLAGS",
+      "NUM_PKTS_128_TO_256_BYTES"
+    ],
+    [
+      "DST_TO_SRC_AVG_THROUGHPUT",
+      "OUT_PKTS"
+    ],
+    [
+      "L7_PROTO",
+      "OUT_PKTS"
+    ],
+    [
+      "RETRANSMITTED_IN_PKTS",
+      "OUT_PKTS"
+    ],
+    [
+      "MAX_TTL",
+      "OUT_PKTS"
+    ],
+    [
+      "DST_TO_SRC_SECOND_BYTES",
+      "OUT_PKTS"
+    ],
+    [
+      "RETRANSMITTED_OUT_PKTS",
+      "SERVER_TCP_FLAGS"
+    ],
+    [
+      "MIN_TTL",
+      "SERVER_TCP_FLAGS"
+    ],
+    [
+      "NUM_PKTS_1024_TO_1514_BYTES",
+      "SERVER_TCP_FLAGS"
+    ],
+    [
+      "NUM_PKTS_512_TO_1024_BYTES",
+      "SERVER_TCP_FLAGS"
+    ],
+    [
+      "DURATION_OUT",
+      "SERVER_TCP_FLAGS"
+    ],
+    [
+      "RETRANSMITTED_IN_PKTS",
+      "ICMP_IPV4_TYPE"
+    ],
+    [
+      "NUM_PKTS_512_TO_1024_BYTES",
+      "IN_PKTS"
+    ],
+    [
+      "RETRANSMITTED_OUT_PKTS",
+      "IN_PKTS"
+    ],
+    [
+      "MIN_TTL",
+      "IN_PKTS"
+    ],
+    [
+      "ICMP_IPV4_TYPE",
+      "IN_PKTS"
+    ],
+    [
+      "ICMP_TYPE",
+      "IN_PKTS"
+    ],
+    [
+      "NUM_PKTS_1024_TO_1514_BYTES",
+      "NUM_PKTS_256_TO_512_BYTES"
+    ],
+    [
+      "DURATION_IN",
+      "NUM_PKTS_256_TO_512_BYTES"
+    ],
+    [
+      "DURATION_OUT",
+      "NUM_PKTS_256_TO_512_BYTES"
+    ],
+    [
+      "FLOW_DURATION_MILLISECONDS",
+      "NUM_PKTS_256_TO_512_BYTES"
+    ],
+    [
+      "NUM_PKTS_512_TO_1024_BYTES",
+      "NUM_PKTS_256_TO_512_BYTES"
+    ],
+    [
+      "RETRANSMITTED_OUT_PKTS",
+      "SRC_TO_DST_AVG_THROUGHPUT"
+    ],
+    [
+      "ICMP_TYPE",
+      "SRC_TO_DST_AVG_THROUGHPUT"
+    ],
+    [
+      "MIN_TTL",
+      "SRC_TO_DST_AVG_THROUGHPUT"
+    ],
+    [
+      "DNS_TTL_ANSWER",
+      "SRC_TO_DST_AVG_THROUGHPUT"
+    ],
+    [
+      "DST_TO_SRC_SECOND_BYTES",
+      "SRC_TO_DST_AVG_THROUGHPUT"
+    ],
+    [
+      "RETRANSMITTED_IN_PKTS",
+      "NUM_PKTS_UP_TO_128_BYTES"
+    ],
+    [
+      "ICMP_TYPE",
+      "NUM_PKTS_UP_TO_128_BYTES"
+    ],
+    [
+      "SERVER_TCP_FLAGS",
+      "NUM_PKTS_UP_TO_128_BYTES"
+    ],
+    [
+      "MIN_TTL",
+      "NUM_PKTS_UP_TO_128_BYTES"
+    ],
+    [
+      "CLIENT_TCP_FLAGS",
+      "NUM_PKTS_UP_TO_128_BYTES"
+    ],
+    [
+      "NUM_PKTS_256_TO_512_BYTES",
+      "LONGEST_FLOW_PKT"
+    ],
+    [
+      "OUT_PKTS",
+      "LONGEST_FLOW_PKT"
+    ],
+    [
+      "NUM_PKTS_1024_TO_1514_BYTES",
+      "LONGEST_FLOW_PKT"
+    ],
+    [
+      "DURATION_IN",
+      "LONGEST_FLOW_PKT"
+    ],
+    [
+      "ICMP_IPV4_TYPE",
+      "LONGEST_FLOW_PKT"
+    ],
+    [
+      "NUM_PKTS_1024_TO_1514_BYTES",
+      "MAX_IP_PKT_LEN"
+    ],
+    [
+      "DURATION_IN",
+      "MAX_IP_PKT_LEN"
+    ],
+    [
+      "NUM_PKTS_256_TO_512_BYTES",
+      "MAX_IP_PKT_LEN"
+    ],
+    [
+      "NUM_PKTS_512_TO_1024_BYTES",
+      "MAX_IP_PKT_LEN"
+    ],
+    [
+      "LONGEST_FLOW_PKT",
+      "MAX_IP_PKT_LEN"
+    ],
+    [
+      "MAX_TTL",
+      "SRC_TO_DST_SECOND_BYTES"
+    ],
+    [
+      "IN_BYTES",
+      "SRC_TO_DST_SECOND_BYTES"
+    ],
+    [
+      "MIN_IP_PKT_LEN",
+      "SRC_TO_DST_SECOND_BYTES"
+    ],
+    [
+      "MIN_TTL",
+      "TCP_FLAGS"
+    ],
+    [
+      "RETRANSMITTED_OUT_PKTS",
+      "TCP_FLAGS"
+    ],
+    [
+      "MAX_TTL",
+      "TCP_FLAGS"
+    ],
+    [
+      "RETRANSMITTED_IN_BYTES",
+      "TCP_WIN_MAX_OUT"
+    ],
+    [
+      "RETRANSMITTED_IN_PKTS",
+      "TCP_WIN_MAX_OUT"
+    ],
+    [
+      "NUM_PKTS_1024_TO_1514_BYTES",
+      "TCP_WIN_MAX_OUT"
+    ],
+    [
+      "DURATION_OUT",
+      "TCP_WIN_MAX_OUT"
+    ],
+    [
+      "MAX_TTL",
+      "TCP_WIN_MAX_OUT"
+    ],
+    [
+      "DST_TO_SRC_SECOND_BYTES",
+      "DST_TO_SRC_AVG_THROUGHPUT"
+    ],
+    [
+      "RETRANSMITTED_OUT_PKTS",
+      "DST_TO_SRC_AVG_THROUGHPUT"
+    ],
+    [
+      "CLIENT_TCP_FLAGS",
+      "DST_TO_SRC_AVG_THROUGHPUT"
+    ],
+    [
+      "MIN_TTL",
+      "DST_TO_SRC_AVG_THROUGHPUT"
+    ],
+    [
+      "MIN_IP_PKT_LEN",
+      "DST_TO_SRC_AVG_THROUGHPUT"
+    ],
+    [
+      "MIN_IP_PKT_LEN",
+      "IN_BYTES"
+    ],
+    [
+      "DST_TO_SRC_SECOND_BYTES",
+      "IN_BYTES"
+    ],
+    [
+      "FLOW_DURATION_MILLISECONDS",
+      "IN_BYTES"
+    ],
+    [
+      "DURATION_OUT",
+      "IN_BYTES"
+    ],
+    [
+      "OUT_BYTES",
+      "IN_BYTES"
+    ],
+    [
+      "RETRANSMITTED_IN_BYTES",
+      "CLIENT_TCP_FLAGS"
+    ],
+    [
+      "RETRANSMITTED_OUT_PKTS",
+      "CLIENT_TCP_FLAGS"
+    ],
+    [
+      "TCP_FLAGS",
+      "CLIENT_TCP_FLAGS"
+    ],
+    [
+      "RETRANSMITTED_OUT_BYTES",
+      "CLIENT_TCP_FLAGS"
+    ],
+    [
+      "MIN_TTL",
+      "CLIENT_TCP_FLAGS"
+    ],
+    [
+      "DURATION_OUT",
+      "FLOW_DURATION_MILLISECONDS"
+    ],
+    [
+      "DNS_QUERY_ID",
+      "DNS_QUERY_TYPE"
+    ],
+    [
+      "DURATION_OUT",
+      "OUT_BYTES"
+    ],
+    [
+      "FLOW_DURATION_MILLISECONDS",
+      "OUT_BYTES"
+    ],
+    [
+      "RETRANSMITTED_OUT_BYTES",
+      "RETRANSMITTED_OUT_PKTS"
+    ],
+    [
+      "RETRANSMITTED_IN_PKTS",
+      "RETRANSMITTED_IN_BYTES"
+    ],
+    [
+      "MIN_TTL",
+      "RETRANSMITTED_IN_BYTES"
+    ],
+    [
+      "RETRANSMITTED_IN_PKTS",
+      "ICMP_TYPE"
+    ],
+    [
+      "ICMP_IPV4_TYPE",
+      "ICMP_TYPE"
+    ],
+    [
+      "DURATION_OUT",
+      "DURATION_IN"
+    ],
+    [
+      "MIN_TTL",
+      "RETRANSMITTED_OUT_BYTES"
+    ],
+    [
+      "DNS_QUERY_TYPE",
+      "MIN_IP_PKT_LEN"
+    ],
+    [
+      "MAX_TTL",
+      "MIN_TTL"
+    ],
+    [
+      "OUT_BYTES",
+      "DST_TO_SRC_SECOND_BYTES"
+    ],
+    [
+      "FLOW_DURATION_MILLISECONDS",
+      "Label"
+    ],
+    [
+      "DURATION_IN",
+      "Label"
+    ],
+    [
+      "DURATION_OUT",
+      "Label"
+    ],
+    [
+      "SERVER_TCP_FLAGS",
+      "Label"
+    ],
+    [
+      "L7_PROTO",
+      "Label"
+    ],
+    [
+      "LONGEST_FLOW_PKT",
+      "Label"
+    ],
+    [
+      "MAX_IP_PKT_LEN",
+      "Label"
+    ],
+    [
+      "TCP_WIN_MAX_IN",
+      "Label"
+    ],
+    [
+      "NUM_PKTS_UP_TO_128_BYTES",
+      "Label"
+    ],
+    [
+      "OUT_PKTS",
+      "Label"
+    ]
+  ],
+  "orientation_votes": {
+    "CLIENT_TCP_FLAGS | L7_PROTO": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "DURATION_OUT | TCP_WIN_MAX_IN": {
+      "forward": 41,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "FLOW_DURATION_MILLISECONDS | NUM_PKTS_128_TO_256_BYTES": {
+      "forward": 46,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "NUM_PKTS_1024_TO_1514_BYTES | OUT_PKTS": {
+      "forward": 42,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "RETRANSMITTED_IN_BYTES | SERVER_TCP_FLAGS": {
+      "forward": 42,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "ICMP_IPV4_TYPE | RETRANSMITTED_IN_PKTS": {
+      "forward": 0,
+      "backward": 41,
+      "chosen": "v_to_u"
+    },
+    "RETRANSMITTED_OUT_PKTS | SERVER_TCP_FLAGS": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "IN_PKTS | SERVER_TCP_FLAGS": {
+      "forward": 1.5,
+      "backward": 40.5,
+      "chosen": "v_to_u"
+    },
+    "NUM_PKTS_1024_TO_1514_BYTES | NUM_PKTS_256_TO_512_BYTES": {
+      "forward": 39,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "DURATION_OUT | NUM_PKTS_128_TO_256_BYTES": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "MAX_TTL | NUM_PKTS_128_TO_256_BYTES": {
+      "forward": 47,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "DST_TO_SRC_AVG_THROUGHPUT | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 47,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "NUM_PKTS_UP_TO_128_BYTES | RETRANSMITTED_IN_PKTS": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "LONGEST_FLOW_PKT | NUM_PKTS_256_TO_512_BYTES": {
+      "forward": 5.0,
+      "backward": 43.0,
+      "chosen": "v_to_u"
+    },
+    "MAX_IP_PKT_LEN | NUM_PKTS_1024_TO_1514_BYTES": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "MAX_TTL | SRC_TO_DST_SECOND_BYTES": {
+      "forward": 42,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "NUM_PKTS_128_TO_256_BYTES | TCP_FLAGS": {
+      "forward": 0,
+      "backward": 47,
+      "chosen": "v_to_u"
+    },
+    "RETRANSMITTED_OUT_PKTS | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "MIN_TTL | TCP_FLAGS": {
+      "forward": 41,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "LONGEST_FLOW_PKT | OUT_PKTS": {
+      "forward": 19.0,
+      "backward": 29.0,
+      "chosen": "v_to_u"
+    },
+    "DST_TO_SRC_AVG_THROUGHPUT | L7_PROTO": {
+      "forward": 44.5,
+      "backward": 0.5,
+      "chosen": "u_to_v"
+    },
+    "FLOW_DURATION_MILLISECONDS | TCP_WIN_MAX_OUT": {
+      "forward": 46,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "DST_TO_SRC_AVG_THROUGHPUT | OUT_BYTES": {
+      "forward": 2,
+      "backward": 45,
+      "chosen": "v_to_u"
+    },
+    "DST_TO_SRC_SECOND_BYTES | IN_BYTES": {
+      "forward": 46,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "ICMP_TYPE | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "NUM_PKTS_512_TO_1024_BYTES | SERVER_TCP_FLAGS": {
+      "forward": 47,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "L7_PROTO | MIN_TTL": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "L7_PROTO | NUM_PKTS_512_TO_1024_BYTES": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "RETRANSMITTED_OUT_BYTES | TCP_WIN_MAX_IN": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "LONGEST_FLOW_PKT | NUM_PKTS_1024_TO_1514_BYTES": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "MAX_IP_PKT_LEN | RETRANSMITTED_OUT_PKTS": {
+      "forward": 0,
+      "backward": 47,
+      "chosen": "v_to_u"
+    },
+    "NUM_PKTS_128_TO_256_BYTES | RETRANSMITTED_IN_PKTS": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "IN_BYTES | MIN_IP_PKT_LEN": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "CLIENT_TCP_FLAGS | RETRANSMITTED_IN_BYTES": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "DST_TO_SRC_AVG_THROUGHPUT | DST_TO_SRC_SECOND_BYTES": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "DURATION_OUT | FLOW_DURATION_MILLISECONDS": {
+      "forward": 22.5,
+      "backward": 16.5,
+      "chosen": "u_to_v"
+    },
+    "CLIENT_TCP_FLAGS | IN_PKTS": {
+      "forward": 40,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "L7_PROTO | MIN_IP_PKT_LEN": {
+      "forward": 0,
+      "backward": 39,
+      "chosen": "v_to_u"
+    },
+    "MIN_TTL | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "DURATION_IN | LONGEST_FLOW_PKT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "SRC_TO_DST_AVG_THROUGHPUT | TCP_WIN_MAX_IN": {
+      "forward": 0,
+      "backward": 47,
+      "chosen": "v_to_u"
+    },
+    "DNS_TTL_ANSWER | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "L7_PROTO | TCP_FLAGS": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "RETRANSMITTED_IN_BYTES | TCP_WIN_MAX_OUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "OUT_BYTES | OUT_PKTS": {
+      "forward": 39,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "IN_PKTS | TCP_WIN_MAX_OUT": {
+      "forward": 32.0,
+      "backward": 13.0,
+      "chosen": "u_to_v"
+    },
+    "ICMP_TYPE | NUM_PKTS_UP_TO_128_BYTES": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "DURATION_IN | MAX_IP_PKT_LEN": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "MAX_TTL | TCP_WIN_MAX_IN": {
+      "forward": 47,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "L7_PROTO | NUM_PKTS_UP_TO_128_BYTES": {
+      "forward": 21.0,
+      "backward": 25.0,
+      "chosen": "v_to_u"
+    },
+    "DST_TO_SRC_SECOND_BYTES | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "NUM_PKTS_UP_TO_128_BYTES | SERVER_TCP_FLAGS": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "ICMP_IPV4_TYPE | LONGEST_FLOW_PKT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "MAX_IP_PKT_LEN | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 47,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "FLOW_DURATION_MILLISECONDS | LONGEST_FLOW_PKT": {
+      "forward": 46,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "MIN_TTL | NUM_PKTS_UP_TO_128_BYTES": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "IN_PKTS | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "LONGEST_FLOW_PKT | RETRANSMITTED_IN_BYTES": {
+      "forward": 0,
+      "backward": 44,
+      "chosen": "v_to_u"
+    },
+    "NUM_PKTS_UP_TO_128_BYTES | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 46,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "NUM_PKTS_128_TO_256_BYTES | RETRANSMITTED_IN_BYTES": {
+      "forward": 0,
+      "backward": 47,
+      "chosen": "v_to_u"
+    },
+    "DURATION_IN | NUM_PKTS_256_TO_512_BYTES": {
+      "forward": 47,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "DNS_QUERY_ID | DNS_QUERY_TYPE": {
+      "forward": 24.0,
+      "backward": 24.0,
+      "chosen": "tie_lex"
+    },
+    "IN_PKTS | NUM_PKTS_512_TO_1024_BYTES": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "DURATION_IN | IN_PKTS": {
+      "forward": 43,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "CLIENT_TCP_FLAGS | NUM_PKTS_512_TO_1024_BYTES": {
+      "forward": 0,
+      "backward": 46,
+      "chosen": "v_to_u"
+    },
+    "DURATION_OUT | OUT_BYTES": {
+      "forward": 45,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "L7_PROTO | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "RETRANSMITTED_IN_PKTS | TCP_WIN_MAX_OUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "NUM_PKTS_128_TO_256_BYTES | OUT_BYTES": {
+      "forward": 0,
+      "backward": 46,
+      "chosen": "v_to_u"
+    },
+    "DST_TO_SRC_AVG_THROUGHPUT | RETRANSMITTED_OUT_PKTS": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "MIN_TTL | SERVER_TCP_FLAGS": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "CLIENT_TCP_FLAGS | DST_TO_SRC_AVG_THROUGHPUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "NUM_PKTS_1024_TO_1514_BYTES | NUM_PKTS_128_TO_256_BYTES": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "IN_PKTS | MAX_IP_PKT_LEN": {
+      "forward": 37,
+      "backward": 2,
+      "chosen": "u_to_v"
+    },
+    "DURATION_OUT | NUM_PKTS_256_TO_512_BYTES": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "FLOW_DURATION_MILLISECONDS | OUT_PKTS": {
+      "forward": 42,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "MAX_IP_PKT_LEN | NUM_PKTS_256_TO_512_BYTES": {
+      "forward": 2.0,
+      "backward": 46.0,
+      "chosen": "v_to_u"
+    },
+    "FLOW_DURATION_MILLISECONDS | NUM_PKTS_256_TO_512_BYTES": {
+      "forward": 44,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "ICMP_TYPE | L7_PROTO": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "CLIENT_TCP_FLAGS | RETRANSMITTED_OUT_PKTS": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "CLIENT_TCP_FLAGS | NUM_PKTS_UP_TO_128_BYTES": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "LONGEST_FLOW_PKT | RETRANSMITTED_IN_PKTS": {
+      "forward": 0,
+      "backward": 41,
+      "chosen": "v_to_u"
+    },
+    "IN_PKTS | TCP_FLAGS": {
+      "forward": 0,
+      "backward": 40,
+      "chosen": "v_to_u"
+    },
+    "NUM_PKTS_UP_TO_128_BYTES | TCP_FLAGS": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "RETRANSMITTED_OUT_PKTS | TCP_FLAGS": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "NUM_PKTS_UP_TO_128_BYTES | RETRANSMITTED_OUT_PKTS": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "OUT_PKTS | PROTOCOL": {
+      "forward": 0,
+      "backward": 40,
+      "chosen": "v_to_u"
+    },
+    "OUT_PKTS | RETRANSMITTED_IN_BYTES": {
+      "forward": 0,
+      "backward": 40,
+      "chosen": "v_to_u"
+    },
+    "CLIENT_TCP_FLAGS | TCP_FLAGS": {
+      "forward": 20.0,
+      "backward": 28.0,
+      "chosen": "v_to_u"
+    },
+    "DST_TO_SRC_AVG_THROUGHPUT | MAX_IP_PKT_LEN": {
+      "forward": 45,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "IN_PKTS | RETRANSMITTED_OUT_PKTS": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "DNS_QUERY_TYPE | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "IN_PKTS | NUM_PKTS_UP_TO_128_BYTES": {
+      "forward": 47,
+      "backward": 1,
+      "chosen": "u_to_v"
+    },
+    "DURATION_IN | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "L7_PROTO | SERVER_TCP_FLAGS": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "NUM_PKTS_1024_TO_1514_BYTES | TCP_WIN_MAX_OUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "IN_PKTS | RETRANSMITTED_OUT_BYTES": {
+      "forward": 0,
+      "backward": 42,
+      "chosen": "v_to_u"
+    },
+    "MAX_IP_PKT_LEN | NUM_PKTS_512_TO_1024_BYTES": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "CLIENT_TCP_FLAGS | RETRANSMITTED_OUT_BYTES": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "L7_PROTO | RETRANSMITTED_IN_BYTES": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "IN_BYTES | PROTOCOL": {
+      "forward": 0,
+      "backward": 40,
+      "chosen": "v_to_u"
+    },
+    "RETRANSMITTED_OUT_BYTES | RETRANSMITTED_OUT_PKTS": {
+      "forward": 24,
+      "backward": 24,
+      "chosen": "tie_lex"
+    },
+    "DURATION_OUT | LONGEST_FLOW_PKT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "DST_TO_SRC_AVG_THROUGHPUT | MIN_TTL": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "DURATION_OUT | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "CLIENT_TCP_FLAGS | NUM_PKTS_1024_TO_1514_BYTES": {
+      "forward": 3.5,
+      "backward": 43.5,
+      "chosen": "v_to_u"
+    },
+    "DST_TO_SRC_AVG_THROUGHPUT | NUM_PKTS_128_TO_256_BYTES": {
+      "forward": 32.5,
+      "backward": 14.5,
+      "chosen": "u_to_v"
+    },
+    "MAX_TTL | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "LONGEST_FLOW_PKT | MAX_IP_PKT_LEN": {
+      "forward": 27.5,
+      "backward": 20.5,
+      "chosen": "u_to_v"
+    },
+    "ICMP_IPV4_TYPE | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "RETRANSMITTED_IN_BYTES | RETRANSMITTED_IN_PKTS": {
+      "forward": 1.5,
+      "backward": 46.5,
+      "chosen": "v_to_u"
+    },
+    "CLIENT_TCP_FLAGS | MIN_TTL": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "IN_PKTS | MIN_TTL": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "DST_TO_SRC_AVG_THROUGHPUT | MIN_IP_PKT_LEN": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "DST_TO_SRC_SECOND_BYTES | L7_PROTO": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "DURATION_OUT | TCP_WIN_MAX_OUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "MAX_TTL | TCP_WIN_MAX_OUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "SHORTEST_FLOW_PKT | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 45,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "L7_PROTO | NUM_PKTS_128_TO_256_BYTES": {
+      "forward": 5.5,
+      "backward": 41.5,
+      "chosen": "v_to_u"
+    },
+    "L7_PROTO | RETRANSMITTED_IN_PKTS": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "SRC_TO_DST_AVG_THROUGHPUT | TCP_WIN_MAX_OUT": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "ICMP_TYPE | RETRANSMITTED_IN_PKTS": {
+      "forward": 0,
+      "backward": 42,
+      "chosen": "v_to_u"
+    },
+    "CLIENT_TCP_FLAGS | DURATION_OUT": {
+      "forward": 0,
+      "backward": 43,
+      "chosen": "v_to_u"
+    },
+    "DST_TO_SRC_SECOND_BYTES | OUT_PKTS": {
+      "forward": 46,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "FLOW_DURATION_MILLISECONDS | IN_PKTS": {
+      "forward": 42,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "MAX_IP_PKT_LEN | PROTOCOL": {
+      "forward": 0,
+      "backward": 40,
+      "chosen": "v_to_u"
+    },
+    "DURATION_IN | TCP_WIN_MAX_OUT": {
+      "forward": 47,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "DURATION_OUT | IN_PKTS": {
+      "forward": 47,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "NUM_PKTS_512_TO_1024_BYTES | TCP_WIN_MAX_OUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "DST_TO_SRC_AVG_THROUGHPUT | OUT_PKTS": {
+      "forward": 27.5,
+      "backward": 20.5,
+      "chosen": "u_to_v"
+    },
+    "ICMP_IPV4_TYPE | IN_PKTS": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "MAX_IP_PKT_LEN | RETRANSMITTED_IN_BYTES": {
+      "forward": 0,
+      "backward": 44,
+      "chosen": "v_to_u"
+    },
+    "DST_TO_SRC_SECOND_BYTES | MAX_IP_PKT_LEN": {
+      "forward": 39,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "LONGEST_FLOW_PKT | MIN_TTL": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "OUT_PKTS | RETRANSMITTED_OUT_PKTS": {
+      "forward": 0,
+      "backward": 39,
+      "chosen": "v_to_u"
+    },
+    "NUM_PKTS_UP_TO_128_BYTES | PROTOCOL": {
+      "forward": 0,
+      "backward": 40,
+      "chosen": "v_to_u"
+    },
+    "LONGEST_FLOW_PKT | NUM_PKTS_128_TO_256_BYTES": {
+      "forward": 17.5,
+      "backward": 28.5,
+      "chosen": "v_to_u"
+    },
+    "NUM_PKTS_1024_TO_1514_BYTES | SERVER_TCP_FLAGS": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "DST_TO_SRC_AVG_THROUGHPUT | FLOW_DURATION_MILLISECONDS": {
+      "forward": 0,
+      "backward": 47,
+      "chosen": "v_to_u"
+    },
+    "IN_BYTES | OUT_BYTES": {
+      "forward": 0,
+      "backward": 43,
+      "chosen": "v_to_u"
+    },
+    "L7_PROTO | TCP_WIN_MAX_OUT": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "RETRANSMITTED_IN_PKTS | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "IN_BYTES | SRC_TO_DST_SECOND_BYTES": {
+      "forward": 37.0,
+      "backward": 11.0,
+      "chosen": "u_to_v"
+    },
+    "MIN_IP_PKT_LEN | SRC_TO_DST_SECOND_BYTES": {
+      "forward": 45,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "NUM_PKTS_512_TO_1024_BYTES | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "DURATION_IN | NUM_PKTS_128_TO_256_BYTES": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "CLIENT_TCP_FLAGS | TCP_WIN_MAX_OUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "L7_PROTO | OUT_PKTS": {
+      "forward": 24.5,
+      "backward": 23.5,
+      "chosen": "u_to_v"
+    },
+    "RETRANSMITTED_OUT_PKTS | TCP_WIN_MAX_OUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "ICMP_TYPE | OUT_PKTS": {
+      "forward": 45,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "DURATION_IN | DURATION_OUT": {
+      "forward": 0,
+      "backward": 39,
+      "chosen": "v_to_u"
+    },
+    "L7_PROTO | NUM_PKTS_256_TO_512_BYTES": {
+      "forward": 6,
+      "backward": 42,
+      "chosen": "v_to_u"
+    },
+    "TCP_FLAGS | TCP_WIN_MAX_OUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "DST_TO_SRC_AVG_THROUGHPUT | NUM_PKTS_512_TO_1024_BYTES": {
+      "forward": 0,
+      "backward": 46,
+      "chosen": "v_to_u"
+    },
+    "NUM_PKTS_UP_TO_128_BYTES | RETRANSMITTED_OUT_BYTES": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "FLOW_DURATION_MILLISECONDS | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 47,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "DST_TO_SRC_AVG_THROUGHPUT | RETRANSMITTED_IN_PKTS": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "NUM_PKTS_1024_TO_1514_BYTES | NUM_PKTS_UP_TO_128_BYTES": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "MAX_IP_PKT_LEN | RETRANSMITTED_IN_PKTS": {
+      "forward": 0,
+      "backward": 41,
+      "chosen": "v_to_u"
+    },
+    "DURATION_OUT | SERVER_TCP_FLAGS": {
+      "forward": 44,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "CLIENT_TCP_FLAGS | RETRANSMITTED_IN_PKTS": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "OUT_PKTS | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "DST_TO_SRC_AVG_THROUGHPUT | NUM_PKTS_1024_TO_1514_BYTES": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "CLIENT_TCP_FLAGS | NUM_PKTS_128_TO_256_BYTES": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "SRC_TO_DST_AVG_THROUGHPUT | TCP_FLAGS": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "NUM_PKTS_128_TO_256_BYTES | RETRANSMITTED_OUT_PKTS": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "IN_PKTS | RETRANSMITTED_IN_PKTS": {
+      "forward": 0,
+      "backward": 46,
+      "chosen": "v_to_u"
+    },
+    "NUM_PKTS_256_TO_512_BYTES | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "PROTOCOL | TCP_WIN_MAX_IN": {
+      "forward": 46,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "IN_BYTES | MAX_TTL": {
+      "forward": 0,
+      "backward": 41,
+      "chosen": "v_to_u"
+    },
+    "ICMP_TYPE | MAX_IP_PKT_LEN": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "DURATION_IN | NUM_PKTS_UP_TO_128_BYTES": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "DST_TO_SRC_AVG_THROUGHPUT | RETRANSMITTED_OUT_BYTES": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "NUM_PKTS_512_TO_1024_BYTES | NUM_PKTS_UP_TO_128_BYTES": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "NUM_PKTS_UP_TO_128_BYTES | TCP_WIN_MAX_IN": {
+      "forward": 0,
+      "backward": 41,
+      "chosen": "v_to_u"
+    },
+    "L7_PROTO | MAX_TTL": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "RETRANSMITTED_OUT_BYTES | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "OUT_BYTES | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "L7_PROTO | LONGEST_FLOW_PKT": {
+      "forward": 27.0,
+      "backward": 20.0,
+      "chosen": "u_to_v"
+    },
+    "MIN_TTL | RETRANSMITTED_OUT_BYTES": {
+      "forward": 47,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "ICMP_TYPE | LONGEST_FLOW_PKT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "NUM_PKTS_1024_TO_1514_BYTES | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "RETRANSMITTED_IN_PKTS | SERVER_TCP_FLAGS": {
+      "forward": 41,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "DURATION_OUT | NUM_PKTS_UP_TO_128_BYTES": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "L7_PROTO | TCP_WIN_MAX_IN": {
+      "forward": 0,
+      "backward": 41,
+      "chosen": "v_to_u"
+    },
+    "DST_TO_SRC_AVG_THROUGHPUT | RETRANSMITTED_IN_BYTES": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "FLOW_DURATION_MILLISECONDS | NUM_PKTS_UP_TO_128_BYTES": {
+      "forward": 46,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "MAX_TTL | TCP_FLAGS": {
+      "forward": 39,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "ICMP_IPV4_TYPE | OUT_PKTS": {
+      "forward": 45,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "MAX_IP_PKT_LEN | OUT_PKTS": {
+      "forward": 18.5,
+      "backward": 29.5,
+      "chosen": "v_to_u"
+    },
+    "IN_PKTS | MAX_TTL": {
+      "forward": 0,
+      "backward": 40,
+      "chosen": "v_to_u"
+    },
+    "MAX_TTL | NUM_PKTS_UP_TO_128_BYTES": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "DURATION_IN | L7_PROTO": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "DNS_QUERY_TYPE | MIN_IP_PKT_LEN": {
+      "forward": 41,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "L7_PROTO | RETRANSMITTED_OUT_BYTES": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "DURATION_OUT | MAX_IP_PKT_LEN": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "NUM_PKTS_UP_TO_128_BYTES | OUT_PKTS": {
+      "forward": 23.5,
+      "backward": 19.5,
+      "chosen": "u_to_v"
+    },
+    "IN_BYTES | RETRANSMITTED_OUT_BYTES": {
+      "forward": 0,
+      "backward": 43,
+      "chosen": "v_to_u"
+    },
+    "IN_PKTS | RETRANSMITTED_IN_BYTES": {
+      "forward": 0,
+      "backward": 44,
+      "chosen": "v_to_u"
+    },
+    "ICMP_IPV4_TYPE | MAX_IP_PKT_LEN": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "LONGEST_FLOW_PKT | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 47,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "L7_PROTO | PROTOCOL": {
+      "forward": 0,
+      "backward": 40,
+      "chosen": "v_to_u"
+    },
+    "ICMP_TYPE | IN_PKTS": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "NUM_PKTS_UP_TO_128_BYTES | TCP_WIN_MAX_OUT": {
+      "forward": 3.5,
+      "backward": 44.5,
+      "chosen": "v_to_u"
+    },
+    "L7_PROTO | RETRANSMITTED_OUT_PKTS": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "IN_PKTS | NUM_PKTS_1024_TO_1514_BYTES": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "MAX_TTL | MIN_TTL": {
+      "forward": 25.0,
+      "backward": 23.0,
+      "chosen": "u_to_v"
+    },
+    "DST_TO_SRC_SECOND_BYTES | NUM_PKTS_128_TO_256_BYTES": {
+      "forward": 47,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "DST_TO_SRC_AVG_THROUGHPUT | LONGEST_FLOW_PKT": {
+      "forward": 45,
+      "backward": 1,
+      "chosen": "u_to_v"
+    },
+    "MAX_IP_PKT_LEN | MIN_TTL": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "LONGEST_FLOW_PKT | NUM_PKTS_UP_TO_128_BYTES": {
+      "forward": 17.0,
+      "backward": 27.0,
+      "chosen": "v_to_u"
+    },
+    "LONGEST_FLOW_PKT | RETRANSMITTED_OUT_PKTS": {
+      "forward": 0,
+      "backward": 47,
+      "chosen": "v_to_u"
+    },
+    "MIN_TTL | RETRANSMITTED_IN_BYTES": {
+      "forward": 40,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "PROTOCOL | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 47,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "CLIENT_TCP_FLAGS | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "LONGEST_FLOW_PKT | PROTOCOL": {
+      "forward": 0,
+      "backward": 40,
+      "chosen": "v_to_u"
+    },
+    "RETRANSMITTED_IN_BYTES | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "OUT_PKTS | RETRANSMITTED_IN_PKTS": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "FLOW_DURATION_MILLISECONDS | L7_PROTO": {
+      "forward": 47,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "L7_PROTO | MAX_IP_PKT_LEN": {
+      "forward": 27.0,
+      "backward": 20.0,
+      "chosen": "u_to_v"
+    },
+    "NUM_PKTS_512_TO_1024_BYTES | OUT_PKTS": {
+      "forward": 45,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "FLOW_DURATION_MILLISECONDS | OUT_BYTES": {
+      "forward": 45,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "DURATION_OUT | IN_BYTES": {
+      "forward": 44,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "ICMP_IPV4_TYPE | L7_PROTO": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "FLOW_DURATION_MILLISECONDS | IN_BYTES": {
+      "forward": 46,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "DST_TO_SRC_SECOND_BYTES | OUT_BYTES": {
+      "forward": 12.5,
+      "backward": 35.5,
+      "chosen": "v_to_u"
+    },
+    "DURATION_IN | OUT_PKTS": {
+      "forward": 40,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "DURATION_OUT | L7_PROTO": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "NUM_PKTS_256_TO_512_BYTES | NUM_PKTS_512_TO_1024_BYTES": {
+      "forward": 0,
+      "backward": 39,
+      "chosen": "v_to_u"
+    },
+    "ICMP_IPV4_TYPE | ICMP_TYPE": {
+      "forward": 24.0,
+      "backward": 24.0,
+      "chosen": "tie_lex"
+    },
+    "MIN_TTL | TCP_WIN_MAX_OUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "NUM_PKTS_128_TO_256_BYTES | RETRANSMITTED_OUT_BYTES": {
+      "forward": 0,
+      "backward": 47,
+      "chosen": "v_to_u"
+    },
+    "IN_BYTES | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 47,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "MIN_IP_PKT_LEN | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "ICMP_IPV4_TYPE | NUM_PKTS_UP_TO_128_BYTES": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "MAX_IP_PKT_LEN | NUM_PKTS_UP_TO_128_BYTES": {
+      "forward": 13.0,
+      "backward": 31.0,
+      "chosen": "v_to_u"
+    },
+    "MAX_TTL | OUT_PKTS": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "DURATION_OUT | OUT_PKTS": {
+      "forward": 46,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "SERVER_TCP_FLAGS | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "DST_TO_SRC_AVG_THROUGHPUT | TCP_FLAGS": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "DST_TO_SRC_AVG_THROUGHPUT | MAX_TTL": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "SRC_TO_DST_AVG_THROUGHPUT | SRC_TO_DST_SECOND_BYTES": {
+      "forward": 0,
+      "backward": 47,
+      "chosen": "v_to_u"
+    },
+    "NUM_PKTS_128_TO_256_BYTES | SRC_TO_DST_AVG_THROUGHPUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "DST_TO_SRC_AVG_THROUGHPUT | DURATION_OUT": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "NUM_PKTS_UP_TO_128_BYTES | RETRANSMITTED_IN_BYTES": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "L7_PROTO | OUT_BYTES": {
+      "forward": 0,
+      "backward": 46,
+      "chosen": "v_to_u"
+    },
+    "FLOW_DURATION_MILLISECONDS | MAX_IP_PKT_LEN": {
+      "forward": 46,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "MIN_TTL | NUM_PKTS_128_TO_256_BYTES": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "RETRANSMITTED_OUT_BYTES | TCP_WIN_MAX_OUT": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    },
+    "NUM_PKTS_128_TO_256_BYTES | NUM_PKTS_512_TO_1024_BYTES": {
+      "forward": 0,
+      "backward": 46,
+      "chosen": "v_to_u"
+    },
+    "L7_PROTO | NUM_PKTS_1024_TO_1514_BYTES": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "SERVER_TCP_FLAGS | TCP_WIN_MAX_OUT": {
+      "forward": 39.5,
+      "backward": 6.5,
+      "chosen": "u_to_v"
+    },
+    "LONGEST_FLOW_PKT | NUM_PKTS_512_TO_1024_BYTES": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "DST_TO_SRC_AVG_THROUGHPUT | DURATION_IN": {
+      "forward": 0,
+      "backward": 48,
+      "chosen": "v_to_u"
+    },
+    "IN_PKTS | L7_PROTO": {
+      "forward": 48,
+      "backward": 0,
+      "chosen": "u_to_v"
+    }
+  }
+}

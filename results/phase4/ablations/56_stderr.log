@@ -1,0 +1,23 @@
+
+[load] nf-unsw-nb15-v2
+[load] 500,000 rows x 38 features
+[load] 197 consensus edges
+[compute] marginal entropies
+[compute] conditional entropies for 197 edges
+
+[result] 9/197 edges have min ratio < 0.1
+[result] = 4.6% of consensus edges look deterministic
+
+[load] nf-cse-cic-ids2018-v2
+[load] 500,000 rows x 38 features
+[load] 255 consensus edges
+[compute] marginal entropies
+[compute] conditional entropies for 255 edges
+
+[result] 6/255 edges have min ratio < 0.1
+[result] = 2.4% of consensus edges look deterministic
+
+[written] /home/pg708/ml/results/phase4/ablations/56_determinism.json
+[written] /home/pg708/ml/results/phase4/ablations/56_determinism_log.md
+
+[done] ablation 5.6

@@ -1,0 +1,14 @@
+[sbatch] starting on hal0243.amarel.rutgers.edu at Sun May 10 11:16:03 EDT 2026
+[sbatch] job=53438357 cpus=8
+
+=== [1] Building cap=7 BN for nf-unsw-nb15-v2 ===
+
+=== [1] Building cap=7 BN for nf-cse-cic-ids2018-v2 ===
+
+=== [2] Sampling synth from cap=7 BN for nf-unsw-nb15-v2 ===
+
+=== [2] Sampling synth from cap=7 BN for nf-cse-cic-ids2018-v2 ===
+
+=== [3] Training within-fidelity classifiers ===
+
+[sbatch] done at Sun May 10 11:20:01 EDT 2026

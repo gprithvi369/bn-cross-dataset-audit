@@ -1,0 +1,578 @@
+{
+  "generated_at": "2026-05-10T15:20:00.841231Z",
+  "ablation_label": "cap7",
+  "n_seeds": 10,
+  "synth_dir": "/home/pg708/ml/results/phase4/ablations/54_cap7/synthetic_data",
+  "raw_results": [
+    {
+      "scenario_id": 0,
+      "dataset": "nf-unsw-nb15-v2",
+      "classifier": "RandomForest",
+      "seed": 0,
+      "metrics": {
+        "f1_binary": 0.5006220747674626,
+        "f1_macro": 0.7272962001995744,
+        "accuracy": 0.91571,
+        "auc": 0.9069782297934952
+      },
+      "fit_seconds": 15.812496900558472
+    },
+    {
+      "scenario_id": 1,
+      "dataset": "nf-unsw-nb15-v2",
+      "classifier": "RandomForest",
+      "seed": 1,
+      "metrics": {
+        "f1_binary": 0.4841404358353511,
+        "f1_macro": 0.7188469783275295,
+        "accuracy": 0.91478,
+        "auc": 0.9017693271938719
+      },
+      "fit_seconds": 15.841533899307251
+    },
+    {
+      "scenario_id": 2,
+      "dataset": "nf-unsw-nb15-v2",
+      "classifier": "RandomForest",
+      "seed": 2,
+      "metrics": {
+        "f1_binary": 0.4981640883645338,
+        "f1_macro": 0.7263514253270591,
+        "accuracy": 0.91663,
+        "auc": 0.902720856329512
+      },
+      "fit_seconds": 16.16908073425293
+    },
+    {
+      "scenario_id": 3,
+      "dataset": "nf-unsw-nb15-v2",
+      "classifier": "RandomForest",
+      "seed": 3,
+      "metrics": {
+        "f1_binary": 0.5141272931044653,
+        "f1_macro": 0.7345639606792055,
+        "accuracy": 0.91763,
+        "auc": 0.905169773095136
+      },
+      "fit_seconds": 15.740866899490356
+    },
+    {
+      "scenario_id": 4,
+      "dataset": "nf-unsw-nb15-v2",
+      "classifier": "RandomForest",
+      "seed": 4,
+      "metrics": {
+        "f1_binary": 0.4844303561439493,
+        "f1_macro": 0.7196635090581582,
+        "accuracy": 0.91705,
+        "auc": 0.903076673440184
+      },
+      "fit_seconds": 15.629011154174805
+    },
+    {
+      "scenario_id": 5,
+      "dataset": "nf-unsw-nb15-v2",
+      "classifier": "RandomForest",
+      "seed": 5,
+      "metrics": {
+        "f1_binary": 0.48166167664670656,
+        "f1_macro": 0.718245388679937,
+        "accuracy": 0.9169,
+        "auc": 0.901828988992738
+      },
+      "fit_seconds": 15.82302212715149
+    },
+    {
+      "scenario_id": 6,
+      "dataset": "nf-unsw-nb15-v2",
+      "classifier": "RandomForest",
+      "seed": 6,
+      "metrics": {
+        "f1_binary": 0.49684005833738454,
+        "f1_macro": 0.7258641297658244,
+        "accuracy": 0.9172,
+        "auc": 0.9012607163626953
+      },
+      "fit_seconds": 15.446504592895508
+    },
+    {
+      "scenario_id": 7,
+      "dataset": "nf-unsw-nb15-v2",
+      "classifier": "RandomForest",
+      "seed": 7,
+      "metrics": {
+        "f1_binary": 0.4855901609251667,
+        "f1_macro": 0.719907305969915,
+        "accuracy": 0.91593,
+        "auc": 0.904077393434903
+      },
+      "fit_seconds": 15.683582067489624
+    },
+    {
+      "scenario_id": 8,
+      "dataset": "nf-unsw-nb15-v2",
+      "classifier": "RandomForest",
+      "seed": 8,
+      "metrics": {
+        "f1_binary": 0.4971356208164988,
+        "f1_macro": 0.7258354573548247,
+        "accuracy": 0.91661,
+        "auc": 0.9018847351946372
+      },
+      "fit_seconds": 14.543531894683838
+    },
+    {
+      "scenario_id": 9,
+      "dataset": "nf-unsw-nb15-v2",
+      "classifier": "RandomForest",
+      "seed": 9,
+      "metrics": {
+        "f1_binary": 0.4833579881656805,
+        "f1_macro": 0.7188740576384732,
+        "accuracy": 0.91618,
+        "auc": 0.9027386046740408
+      },
+      "fit_seconds": 14.326164245605469
+    },
+    {
+      "scenario_id": 10,
+      "dataset": "nf-unsw-nb15-v2",
+      "classifier": "HistGradientBoosting",
+      "seed": 0,
+      "metrics": {
+        "f1_binary": 0.5842410400562192,
+        "f1_macro": 0.7654154103413713,
+        "accuracy": 0.90534,
+        "auc": 0.8419059990742352
+      },
+      "fit_seconds": 9.307851314544678
+    },
+    {
+      "scenario_id": 11,
+      "dataset": "nf-unsw-nb15-v2",
+      "classifier": "HistGradientBoosting",
+      "seed": 1,
+      "metrics": {
+        "f1_binary": 0.5779481562614093,
+        "f1_macro": 0.7630093865175696,
+        "accuracy": 0.90752,
+        "auc": 0.8396319218403001
+      },
+      "fit_seconds": 9.301800012588501
+    },
+    {
+      "scenario_id": 12,
+      "dataset": "nf-unsw-nb15-v2",
+      "classifier": "HistGradientBoosting",
+      "seed": 2,
+      "metrics": {
+        "f1_binary": 0.5948338227158603,
+        "f1_macro": 0.7704453927829645,
+        "accuracy": 0.90479,
+        "auc": 0.8431130157023023
+      },
+      "fit_seconds": 8.76291799545288
+    },
+    {
+      "scenario_id": 13,
+      "dataset": "nf-unsw-nb15-v2",
+      "classifier": "HistGradientBoosting",
+      "seed": 3,
+      "metrics": {
+        "f1_binary": 0.5912638523565176,
+        "f1_macro": 0.768826164028142,
+        "accuracy": 0.90521,
+        "auc": 0.844820201913853
+      },
+      "fit_seconds": 9.254362344741821
+    },
+    {
+      "scenario_id": 14,
+      "dataset": "nf-unsw-nb15-v2",
+      "classifier": "HistGradientBoosting",
+      "seed": 4,
+      "metrics": {
+        "f1_binary": 0.5873130293746621,
+        "f1_macro": 0.7678978140956683,
+        "accuracy": 0.9084,
+        "auc": 0.8427245062743763
+      },
+      "fit_seconds": 9.3968026638031
+    },
+    {
+      "scenario_id": 15,
+      "dataset": "nf-unsw-nb15-v2",
+      "classifier": "HistGradientBoosting",
+      "seed": 5,
+      "metrics": {
+        "f1_binary": 0.6040062981105668,
+        "f1_macro": 0.7764465146049175,
+        "accuracy": 0.90946,
+        "auc": 0.8390670214373952
+      },
+      "fit_seconds": 8.754757404327393
+    },
+    {
+      "scenario_id": 16,
+      "dataset": "nf-unsw-nb15-v2",
+      "classifier": "HistGradientBoosting",
+      "seed": 6,
+      "metrics": {
+        "f1_binary": 0.5948171260183741,
+        "f1_macro": 0.7709847878288836,
+        "accuracy": 0.9065,
+        "auc": 0.8419495957768168
+      },
+      "fit_seconds": 9.360868215560913
+    },
+    {
+      "scenario_id": 17,
+      "dataset": "nf-unsw-nb15-v2",
+      "classifier": "HistGradientBoosting",
+      "seed": 7,
+      "metrics": {
+        "f1_binary": 0.5840778770502734,
+        "f1_macro": 0.7656816375217734,
+        "accuracy": 0.90643,
+        "auc": 0.8448572516091051
+      },
+      "fit_seconds": 9.293169260025024
+    },
+    {
+      "scenario_id": 18,
+      "dataset": "nf-unsw-nb15-v2",
+      "classifier": "HistGradientBoosting",
+      "seed": 8,
+      "metrics": {
+        "f1_binary": 0.589838156809997,
+        "f1_macro": 0.7682085959605076,
+        "accuracy": 0.90547,
+        "auc": 0.8379225621494326
+      },
+      "fit_seconds": 9.361380338668823
+    },
+    {
+      "scenario_id": 19,
+      "dataset": "nf-unsw-nb15-v2",
+      "classifier": "HistGradientBoosting",
+      "seed": 9,
+      "metrics": {
+        "f1_binary": 0.5878962536023055,
+        "f1_macro": 0.7677569126221113,
+        "accuracy": 0.90705,
+        "auc": 0.8443342417379373
+      },
+      "fit_seconds": 9.34811806678772
+    },
+    {
+      "scenario_id": 20,
+      "dataset": "nf-cse-cic-ids2018-v2",
+      "classifier": "RandomForest",
+      "seed": 0,
+      "metrics": {
+        "f1_binary": 0.22913669064748202,
+        "f1_macro": 0.5918766892458079,
+        "accuracy": 0.91428,
+        "auc": 0.7394219162997016
+      },
+      "fit_seconds": 32.67385482788086
+    },
+    {
+      "scenario_id": 21,
+      "dataset": "nf-cse-cic-ids2018-v2",
+      "classifier": "RandomForest",
+      "seed": 1,
+      "metrics": {
+        "f1_binary": 0.19661636945587563,
+        "f1_macro": 0.575075434086624,
+        "accuracy": 0.91215,
+        "auc": 0.724236315715
+      },
+      "fit_seconds": 32.35112524032593
+    },
+    {
+      "scenario_id": 22,
+      "dataset": "nf-cse-cic-ids2018-v2",
+      "classifier": "RandomForest",
+      "seed": 2,
+      "metrics": {
+        "f1_binary": 0.19777184421324004,
+        "f1_macro": 0.5758525974089109,
+        "accuracy": 0.91287,
+        "auc": 0.7268077173247331
+      },
+      "fit_seconds": 32.557551860809326
+    },
+    {
+      "scenario_id": 23,
+      "dataset": "nf-cse-cic-ids2018-v2",
+      "classifier": "RandomForest",
+      "seed": 3,
+      "metrics": {
+        "f1_binary": 0.21219915487782473,
+        "f1_macro": 0.583425423225052,
+        "accuracy": 0.91424,
+        "auc": 0.7400617267763009
+      },
+      "fit_seconds": 32.96348333358765
+    },
+    {
+      "scenario_id": 24,
+      "dataset": "nf-cse-cic-ids2018-v2",
+      "classifier": "RandomForest",
+      "seed": 4,
+      "metrics": {
+        "f1_binary": 0.20780879401569058,
+        "f1_macro": 0.5809354701254196,
+        "accuracy": 0.91316,
+        "auc": 0.7344140411537734
+      },
+      "fit_seconds": 33.18665027618408
+    },
+    {
+      "scenario_id": 25,
+      "dataset": "nf-cse-cic-ids2018-v2",
+      "classifier": "RandomForest",
+      "seed": 5,
+      "metrics": {
+        "f1_binary": 0.19422669003043438,
+        "f1_macro": 0.57401877278157,
+        "accuracy": 0.91263,
+        "auc": 0.7185695790726894
+      },
+      "fit_seconds": 33.24494385719299
+    },
+    {
+      "scenario_id": 26,
+      "dataset": "nf-cse-cic-ids2018-v2",
+      "classifier": "RandomForest",
+      "seed": 6,
+      "metrics": {
+        "f1_binary": 0.19541704857928505,
+        "f1_macro": 0.5744973550051748,
+        "accuracy": 0.91222,
+        "auc": 0.7238583285267822
+      },
+      "fit_seconds": 33.04159355163574
+    },
+    {
+      "scenario_id": 27,
+      "dataset": "nf-cse-cic-ids2018-v2",
+      "classifier": "RandomForest",
+      "seed": 7,
+      "metrics": {
+        "f1_binary": 0.21922030825022665,
+        "f1_macro": 0.5868234684078037,
+        "accuracy": 0.91388,
+        "auc": 0.7351681928015454
+      },
+      "fit_seconds": 32.724703788757324
+    },
+    {
+      "scenario_id": 28,
+      "dataset": "nf-cse-cic-ids2018-v2",
+      "classifier": "RandomForest",
+      "seed": 8,
+      "metrics": {
+        "f1_binary": 0.19316192056031703,
+        "f1_macro": 0.5734378297322835,
+        "accuracy": 0.91245,
+        "auc": 0.7231257581032301
+      },
+      "fit_seconds": 29.935860633850098
+    },
+    {
+      "scenario_id": 29,
+      "dataset": "nf-cse-cic-ids2018-v2",
+      "classifier": "RandomForest",
+      "seed": 9,
+      "metrics": {
+        "f1_binary": 0.20640439158279963,
+        "f1_macro": 0.580263601619929,
+        "accuracy": 0.91326,
+        "auc": 0.7204957954930968
+      },
+      "fit_seconds": 30.117671728134155
+    },
+    {
+      "scenario_id": 30,
+      "dataset": "nf-cse-cic-ids2018-v2",
+      "classifier": "HistGradientBoosting",
+      "seed": 0,
+      "metrics": {
+        "f1_binary": 0.35396583168943313,
+        "f1_macro": 0.6268567122902238,
+        "accuracy": 0.82643,
+        "auc": 0.7256236768742526
+      },
+      "fit_seconds": 11.784610033035278
+    },
+    {
+      "scenario_id": 31,
+      "dataset": "nf-cse-cic-ids2018-v2",
+      "classifier": "HistGradientBoosting",
+      "seed": 1,
+      "metrics": {
+        "f1_binary": 0.3411818857770067,
+        "f1_macro": 0.6164243004809159,
+        "accuracy": 0.81393,
+        "auc": 0.7204648085216061
+      },
+      "fit_seconds": 11.803250551223755
+    },
+    {
+      "scenario_id": 32,
+      "dataset": "nf-cse-cic-ids2018-v2",
+      "classifier": "HistGradientBoosting",
+      "seed": 2,
+      "metrics": {
+        "f1_binary": 0.34245266324544327,
+        "f1_macro": 0.6171374207373974,
+        "accuracy": 0.81421,
+        "auc": 0.7178201256248897
+      },
+      "fit_seconds": 11.813029527664185
+    },
+    {
+      "scenario_id": 33,
+      "dataset": "nf-cse-cic-ids2018-v2",
+      "classifier": "HistGradientBoosting",
+      "seed": 3,
+      "metrics": {
+        "f1_binary": 0.37750230673566815,
+        "f1_macro": 0.6444353536728497,
+        "accuracy": 0.84483,
+        "auc": 0.7233322183452835
+      },
+      "fit_seconds": 11.659154415130615
+    },
+    {
+      "scenario_id": 34,
+      "dataset": "nf-cse-cic-ids2018-v2",
+      "classifier": "HistGradientBoosting",
+      "seed": 4,
+      "metrics": {
+        "f1_binary": 0.359039285049339,
+        "f1_macro": 0.6298127494581646,
+        "accuracy": 0.82787,
+        "auc": 0.7233983787221123
+      },
+      "fit_seconds": 11.742848634719849
+    },
+    {
+      "scenario_id": 35,
+      "dataset": "nf-cse-cic-ids2018-v2",
+      "classifier": "HistGradientBoosting",
+      "seed": 5,
+      "metrics": {
+        "f1_binary": 0.3640944881889764,
+        "f1_macro": 0.6357929485618421,
+        "accuracy": 0.83848,
+        "auc": 0.7200134535836351
+      },
+      "fit_seconds": 11.749631881713867
+    },
+    {
+      "scenario_id": 36,
+      "dataset": "nf-cse-cic-ids2018-v2",
+      "classifier": "HistGradientBoosting",
+      "seed": 6,
+      "metrics": {
+        "f1_binary": 0.3566604397183503,
+        "f1_macro": 0.6263216698719537,
+        "accuracy": 0.82092,
+        "auc": 0.7399845172753643
+      },
+      "fit_seconds": 11.596965074539185
+    },
+    {
+      "scenario_id": 37,
+      "dataset": "nf-cse-cic-ids2018-v2",
+      "classifier": "HistGradientBoosting",
+      "seed": 7,
+      "metrics": {
+        "f1_binary": 0.3621542265492196,
+        "f1_macro": 0.6336661918199473,
+        "accuracy": 0.8349,
+        "auc": 0.7199193201638976
+      },
+      "fit_seconds": 11.471404075622559
+    },
+    {
+      "scenario_id": 38,
+      "dataset": "nf-cse-cic-ids2018-v2",
+      "classifier": "HistGradientBoosting",
+      "seed": 8,
+      "metrics": {
+        "f1_binary": 0.37927269673301417,
+        "f1_macro": 0.6476863636912208,
+        "accuracy": 0.85218,
+        "auc": 0.7176474676522214
+      },
+      "fit_seconds": 11.21069073677063
+    },
+    {
+      "scenario_id": 39,
+      "dataset": "nf-cse-cic-ids2018-v2",
+      "classifier": "HistGradientBoosting",
+      "seed": 9,
+      "metrics": {
+        "f1_binary": 0.35441898833852037,
+        "f1_macro": 0.6275444025237957,
+        "accuracy": 0.82783,
+        "auc": 0.7159727609138402
+      },
+      "fit_seconds": 11.322125673294067
+    }
+  ],
+  "comparison": [
+    {
+      "dataset": "nf-cse-cic-ids2018-v2",
+      "classifier": "HistGradientBoosting",
+      "ablation_label": "cap7",
+      "real_self_f1": 0.9699024109820005,
+      "production_synth_f1": 0.4018005553978418,
+      "ablation_synth_f1": 0.35907428120249707,
+      "ablation_synth_f1_std": 0.011967742132963656,
+      "f1_drop_production_pp": 56.81018555841586,
+      "f1_drop_ablation_pp": 61.08281297795034,
+      "f1_recovery_pp": -4.272627419534475
+    },
+    {
+      "dataset": "nf-cse-cic-ids2018-v2",
+      "classifier": "RandomForest",
+      "ablation_label": "cap7",
+      "real_self_f1": 0.9699774302085438,
+      "production_synth_f1": 0.2470623812513591,
+      "ablation_synth_f1": 0.20519632122131756,
+      "ablation_synth_f1_std": 0.011474623479879655,
+      "f1_drop_production_pp": 72.29150489571848,
+      "f1_drop_ablation_pp": 76.47811089872262,
+      "f1_recovery_pp": -4.186606003004154
+    },
+    {
+      "dataset": "nf-unsw-nb15-v2",
+      "classifier": "HistGradientBoosting",
+      "ablation_label": "cap7",
+      "real_self_f1": 0.9401441214478148,
+      "production_synth_f1": 0.5871854063362387,
+      "ablation_synth_f1": 0.5896235612356185,
+      "ablation_synth_f1_std": 0.006841659476060369,
+      "f1_drop_production_pp": 35.29587151115761,
+      "f1_drop_ablation_pp": 35.05205602121963,
+      "f1_recovery_pp": 0.24381548993798186
+    },
+    {
+      "dataset": "nf-unsw-nb15-v2",
+      "classifier": "RandomForest",
+      "ablation_label": "cap7",
+      "real_self_f1": 0.9451123745270502,
+      "production_synth_f1": 0.5016829548517039,
+      "ablation_synth_f1": 0.49260697531071995,
+      "ablation_synth_f1_std": 0.009948836246652305,
+      "f1_drop_production_pp": 44.342941967534635,
+      "f1_drop_ablation_pp": 45.25053992163303,
+      "f1_recovery_pp": -0.9075979540983936
+    }
+  ]
+}
