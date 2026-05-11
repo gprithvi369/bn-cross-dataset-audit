@@ -24,48 +24,47 @@ import time
 import warnings
 from pathlib import Path
 
-# Suppress pgmpy FutureWarnings everywhere we can. (Workers still print
-# them — that's a known limitation of joblib subprocesses.)
+# suppress pgmpy FutureWarnings everywhere we can (workers still print them — known joblib limitation)
 warnings.filterwarnings("ignore", category=FutureWarning)
 os.environ.setdefault("PYTHONWARNINGS", "ignore::FutureWarning")
 
 import pandas as pd
 from pgmpy.estimators import PC
 
-LABEL_COLS = ["Label", "Attack", "Attack_original"]
-DATA_DIR = Path("/home/pg708/ml/data/processed")
+LABEL_COLS=["Label", "Attack", "Attack_original"]
+DATA_DIR=Path("/home/pg708/ml/data/processed")
 
 
 def main():
-    ap = argparse.ArgumentParser()
+    ap=argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=500_000)
     ap.add_argument("--depth", type=int, default=3)
     ap.add_argument("--dataset", default="nf-unsw-nb15-v2")
     ap.add_argument("--out", required=True)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--alpha", type=float, default=0.01)
-    args = ap.parse_args()
+    args=ap.parse_args()
 
-    out_path = Path(args.out)
+    out_path=Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    data_path = DATA_DIR / f"{args.dataset}_discretized.parquet"
+    data_path=DATA_DIR/f"{args.dataset}_discretized.parquet"
     print(f"[load] {data_path}", file=sys.stderr)
-    t0 = time.time()
-    df = pd.read_parquet(data_path)
-    t1 = time.time()
+    t0=time.time()
+    df=pd.read_parquet(data_path)
+    t1=time.time()
     print(f"[load done] {len(df):,} rows × {df.shape[1]} cols in {t1-t0:.1f}s", file=sys.stderr)
 
-    # Subsample if requested
-    if args.n < len(df):
+    # optionally subsample for timing experiments at smaller N
+    if args.n<len(df):
         print(f"[subsample] taking {args.n:,} rows (seed={args.seed})", file=sys.stderr)
-        df = df.sample(n=args.n, random_state=args.seed).reset_index(drop=True)
+        df=df.sample(n=args.n, random_state=args.seed).reset_index(drop=True)
     else:
         print(f"[subsample] using all {len(df):,} rows", file=sys.stderr)
 
-    feature_df = df.drop(columns=[c for c in LABEL_COLS if c in df.columns])
-    n_features = feature_df.shape[1]
-    n_rows = feature_df.shape[0]
+    feature_df=df.drop(columns=[c for c in LABEL_COLS if c in df.columns])
+    n_features=feature_df.shape[1]
+    n_rows=feature_df.shape[0]
     print(f"[fit input] {n_rows:,} rows × {n_features} feature cols", file=sys.stderr)
     print(
         f"[fit start] PC-Stable (parallel), chi_square, "
@@ -73,9 +72,9 @@ def main():
         file=sys.stderr,
     )
 
-    fit_start = time.time()
-    est = PC(data=feature_df)
-    cpdag = est.estimate(
+    fit_start=time.time()
+    est=PC(data=feature_df)
+    cpdag=est.estimate(
         variant="parallel",
         ci_test="chi_square",
         return_type="cpdag",
@@ -84,21 +83,21 @@ def main():
         n_jobs=-1,
         show_progress=True,
     )
-    fit_elapsed = time.time() - fit_start
+    fit_elapsed=time.time()-fit_start
 
-    # Compute edge stats
-    edges = list(cpdag.edges())
-    skeleton_edges = sorted({frozenset((u, v)) for u, v in edges if u != v})
-    skeleton_edges_list = [list(e) for e in skeleton_edges]
-    n_skeleton = len(skeleton_edges)
-    n_directed_entries = len(edges)
-    n_undirected = n_directed_entries - n_skeleton  # both-directions = undirected
-    n_oriented = 2 * n_skeleton - n_directed_entries  # one-direction = oriented
+    # compute edge stats for timing result summary
+    edges=list(cpdag.edges())
+    skeleton_edges=sorted({frozenset((u, v)) for u, v in edges if u!=v})
+    skeleton_edges_list=[list(e) for e in skeleton_edges]
+    n_skeleton=len(skeleton_edges)
+    n_directed_entries=len(edges)
+    n_undirected=n_directed_entries-n_skeleton  # both-directions = undirected
+    n_oriented=2*n_skeleton-n_directed_entries  # one-direction = oriented
 
-    max_edges = n_features * (n_features - 1) // 2
-    density = n_skeleton / max_edges if max_edges > 0 else 0.0
+    max_edges=n_features*(n_features-1)//2
+    density=n_skeleton/max_edges if max_edges>0 else 0.0
 
-    result = {
+    result={
         "config": {
             "dataset": args.dataset,
             "n_rows": n_rows,
@@ -109,8 +108,8 @@ def main():
         },
         "timing": {
             "fit_seconds": fit_elapsed,
-            "fit_minutes": fit_elapsed / 60.0,
-            "fit_hours": fit_elapsed / 3600.0,
+            "fit_minutes": fit_elapsed/60.0,
+            "fit_hours": fit_elapsed/3600.0,
         },
         "structure": {
             "n_skeleton_edges": n_skeleton,
@@ -133,5 +132,5 @@ def main():
     print(f"[written] {out_path}", file=sys.stderr)
 
 
-if __name__ == "__main__":
+if __name__=="__main__":
     main()
